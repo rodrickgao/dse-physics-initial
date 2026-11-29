@@ -5,9 +5,9 @@ import { useContentMotion } from '../lib/use-content-motion';
 import { questionLabelFromKey } from '../lib/data';
 import { readSaved } from '../lib/study-state';
 import { readSearchSession, saveSearchSession } from '../lib/search-session';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Search } from 'lucide-react';
 
-export function QuestionBankView({ language, navigate, initialQuery = '', openQuestion, openKnowledge }) {
+export function QuestionBankView({ language, navigate, initialQuery = '', lastQuestion, openQuestion, openKnowledge }) {
   const en=language==='eng', membership=useMembership();
   const params=new URLSearchParams(location.hash.split('?')[1]||'');
   const [query,setQuery]=useState(()=>params.get('q')??initialQuery);
@@ -41,10 +41,10 @@ export function QuestionBankView({ language, navigate, initialQuery = '', openQu
   const sources=[['all',en?'All':'全部'],['past-paper',en?'Past papers':'真题'],['textbook',en?'Exercises':'课本习题'],['examples',en?'Examples':'课本例题'],['knowledge',en?'Knowledge':'知识点']];
   const sourceLabel=id=>sources.find(s=>s[0]===id)?.[1]||'';
   const open=entry=>{saveSearchSession(membership.userId,{key:entry.key,hash:location.hash,scroll:scrollY,limit});entry.source==='knowledge'?openKnowledge(entry.sequence):openQuestion(entry.key);};
-  const last=readSaved(`dse-last-study-${membership.userId}`,null);
+  const last=lastQuestion ? { key: lastQuestion } : readSaved(`dse-last-study-${membership.userId}`,null);
   return <div className="question-bank-view page-enter">
     <div className="view-heading"><h1>{en?'Question bank':'题库'}</h1></div>
-    <form className="bank-search" onSubmit={event=>{event.preventDefault();setSearch(query);}}><input data-tour="bank-search" type="search" id="bank-search" aria-label={en?'Describe what you want to practise':'描述你想练习的内容'} placeholder={en?'Describe a topic, situation or question you want to practise':'想练什么？描述知识点、情境或解题方法'} value={query} onChange={event=>updateQuery(event.target.value)}/>{query&&<button type="button" onClick={()=>updateQuery('')} aria-label={en?'Clear search':'清空搜索'}>×</button>}</form>
+    <form className="bank-search" onSubmit={event=>{event.preventDefault();setSearch(query);}}><Search aria-hidden="true" strokeWidth={1.8}/><input data-tour="bank-search" type="search" id="bank-search" aria-label={en?'Describe what you want to practise':'描述你想练习的内容'} placeholder={en?'Search by topic, situation or method':'搜索知识点、情境或解题方法'} value={query} onChange={event=>updateQuery(event.target.value)}/>{query&&<button type="button" onClick={()=>updateQuery('')} aria-label={en?'Clear search':'清空搜索'}>×</button>}</form>
     {query.trim()?<section ref={resultsRef} className="bank-search-results" aria-live="polite" aria-busy={!failed&&!ready} style={{minHeight:!failed&&!ready?resultsHeight.current||undefined:undefined}}>
       {failed?<p role="alert">{en?'Search could not be loaded.':'搜索加载失败。'}<button onClick={()=>setRetry(v=>v+1)}>{en?'Retry':'重试'}</button></p>:!ready?<p className="search-loading" role="status">{en?'Searching…':'正在搜索…'}</p>:<>
         <p className="search-summary">{en?'Sorted by relevance':'按相关程度排序'} · {data?.total || 0} {en?'results':'条结果'}</p>
@@ -56,9 +56,9 @@ export function QuestionBankView({ language, navigate, initialQuery = '', openQu
     </section>:<>
       {last?.key&&<button className="bank-continue" onClick={()=>openQuestion(last.key)}><span>{en?'Continue learning':'继续上次学习'} · {questionLabelFromKey(last.key)}</span><ArrowRight/></button>}
       <ol className="question-bank-options bank-learning-path" aria-label={en?'Learning sequence':'学习顺序'}>{[
-        {id:'examples',title:en?'Textbook examples':'课本例题',detail:en?'Learn the method with worked examples.':'看懂例题，学习解题方法。'},
-        {id:'exercises',title:en?'Textbook exercises':'课本习题',detail:en?'Practise independently and consolidate each topic.':'独立练习，巩固章节知识。'},
-        {id:'papers',title:en?'Past papers':'真题',detail:en?'Apply what you have learnt to exam questions.':'运用所学，练习考试题目。'}
+        {id:'examples',title:en?'Textbook examples':'课本例题',detail:en?'Learn the method.':'学习解题方法。'},
+        {id:'exercises',title:en?'Textbook exercises':'课本习题',detail:en?'Practise by topic.':'按章节练习。'},
+        {id:'papers',title:en?'Past papers':'真题',detail:en?'Apply what you know.':'用历届真题检验所学。'}
       ].map(({id,title,detail},index)=><li key={id}><button data-tour={`bank-${id}`} className="question-bank-option" onClick={()=>navigate(id)}><span className="bank-step-number" aria-hidden="true">{index+1}</span><span className="bank-step-copy"><strong>{title}</strong><span>{detail}</span></span></button></li>)}</ol>
     </>}
   </div>;

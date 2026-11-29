@@ -1,4 +1,4 @@
-import { MEMBERSHIP_ENABLED } from '../lib/access-policy';
+import { WelcomeView } from './WelcomeView';
 import { LoginSupport } from './SupportView';
 import { BrandLogo } from '../components/BrandLogo';
 import { rememberedAccounts, forgetAccount } from '../lib/remembered-accounts';
@@ -9,14 +9,13 @@ import { api } from '../lib/api';
 import { useContentMotion } from '../lib/use-content-motion';
 
 function LoginBrand() {
-  return <><h1 className="login-brand-name">高多多物理 · ddphysics</h1><div className="login-brand-logos" aria-hidden="true"><div className="login-logo-chinese"><BrandLogo language="chn"/></div><div className="login-logo-english"><BrandLogo language="eng"/></div></div></>;
+  return <><span className="login-brand-name">高多多物理 · ddphysics</span><div className="login-brand-logos" aria-hidden="true"><div className="login-logo-chinese"><BrandLogo language="chn"/></div><div className="login-logo-english"><BrandLogo language="eng"/></div></div></>;
 }
 
 export function LoginView({ language, onLogin, mailMode }) {
   const [screen, setScreen] = useState('welcome');
-  const [brandReady, setBrandReady] = useState(false);
-  const welcomeStage = useRef(null);
   const authTitle = useRef(null);
+  const welcomeLogin = useRef(null);
   const [accounts, setAccounts] = useState(rememberedAccounts);
   const [accountsOpen, setAccountsOpen] = useState(false);
   const emailField = useRef(null);
@@ -36,20 +35,15 @@ export function LoginView({ language, onLogin, mailMode }) {
   const registering = screen === 'register';
   const formMotion = useRef(null);
   useContentMotion(formMotion, mode, screen);
-  useEffect(() => {
-    if (screen !== 'welcome') return;
-    window.scrollTo({ top: 0, behavior: 'instant' });
-    let active = true;
-    // Decode both logos before the single reveal so delayed images cannot pop in.
-    const images = [...welcomeStage.current.querySelectorAll('img')];
-    Promise.all(images.map(image => image.decode().catch(() => {})))
-      .then(() => { if (active) setBrandReady(true); });
-    return () => { active = false; };
-  }, [screen]);
   function openAuth(next) {
     setScreen(next); setMode('code'); setPassword(''); setError(''); setAccountsOpen(false);
     window.scrollTo({ top: 0, behavior: 'instant' });
     requestAnimationFrame(() => authTitle.current?.focus({ preventScroll: true }));
+  }
+  function backToWelcome() {
+    setScreen('welcome');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    requestAnimationFrame(() => welcomeLogin.current?.focus({ preventScroll: true }));
   }
   useEffect(() => { if (!seconds) return; const timer = setTimeout(() => setSeconds(seconds - 1), 1000); return () => clearTimeout(timer); }, [seconds]);
   async function send() {
@@ -62,8 +56,8 @@ export function LoginView({ language, onLogin, mailMode }) {
     try { const result = await api(mode === 'password' ? 'auth/password' : 'auth/verify', mode === 'password' ? { email, password } : { email, code }); await onLogin(result.user); }
     catch (e) { setError(e.message); } finally { setBusy(false); }
   }
-  if (screen === 'welcome') return <main className="auth-page login-page welcome-page" data-brand-ready={brandReady}><section ref={welcomeStage} className="login-brand-stage"><LoginBrand/><ul className="login-brand-highlights"><li>由神科 BBA（IBGM）学霸打造。</li><li>{MEMBERSHIP_ENABLED?'纯干货，不卖焦虑。':'全部功能免费，纯干货，不卖焦虑。'}</li><li>2400道题，281个知识点，不漏每一个细节。</li><li>错题自动整理到错题本，随时练习。</li></ul><div className="welcome-actions-slot"><div className="welcome-actions"><Button type="button" onClick={() => openAuth('login')}>登录<ArrowRight aria-hidden="true"/></Button><Button type="button" onClick={() => openAuth('register')}>注册<ArrowRight aria-hidden="true"/></Button></div></div></section></main>;
-  return <main className="auth-page login-page login-form-page"><section className="login-brand-stage"><LoginBrand/></section><section className="auth-card" key={screen}><div className="login-form-heading"><h2 ref={authTitle} tabIndex={-1}>{registering ? '注册 ddphysics' : '登录 ddphysics'}</h2></div><form ref={formMotion} onSubmit={submit}>{!registering && <div className="login-methods"><button type="button" aria-pressed={mode === 'password'} onClick={() => { setMode('password'); setError(''); }}>密码登录</button><button type="button" aria-pressed={mode === 'code'} onClick={() => { setMode('code'); setPassword(''); setError(''); }}>验证码登录</button></div>}{<><div className="login-email-field" onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setAccountsOpen(false); }} onKeyDown={event => { if (event.key === 'Escape') { event.preventDefault(); emailField.current?.focus(); setAccountsOpen(false); } }}>
+  if (screen === 'welcome') return <WelcomeView language={language} onAuth={openAuth} loginButton={welcomeLogin} />;
+  return <main className="auth-page login-page login-form-page"><section className="login-brand-stage"><button type="button" className="login-return" onClick={backToWelcome} aria-label={language === 'eng' ? 'Back to DDPhysics home' : '返回高多多物理首页'}><LoginBrand/></button></section><section className="auth-card" key={screen}><div className="login-form-heading"><h1 ref={authTitle} tabIndex={-1}>{registering ? '注册 ddphysics' : '登录 ddphysics'}</h1></div><form ref={formMotion} onSubmit={submit}>{!registering && <div className="login-methods"><button type="button" aria-pressed={mode === 'password'} onClick={() => { setMode('password'); setError(''); }}>密码登录</button><button type="button" aria-pressed={mode === 'code'} onClick={() => { setMode('code'); setPassword(''); setError(''); }}>验证码登录</button></div>}{<><div className="login-email-field" onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setAccountsOpen(false); }} onKeyDown={event => { if (event.key === 'Escape') { event.preventDefault(); emailField.current?.focus(); setAccountsOpen(false); } }}>
 <label htmlFor="login-email">邮箱地址</label>
 <div className="login-email-input"><input ref={emailField} id="login-email" type="email" autoComplete="email" placeholder="you@example.com" required value={email} aria-expanded={showAccounts} aria-controls={showAccounts ? 'login-account-suggestions' : undefined} onFocus={() => setAccountsOpen(true)} onClick={() => setAccountsOpen(true)} onKeyDown={event => { if(event.key === 'ArrowDown' && showAccounts) { event.preventDefault(); event.currentTarget.closest('.login-email-field').querySelector('.remembered-email')?.focus(); } }} onChange={e => { setEmail(e.target.value); setPreview(''); setMessage(''); setAllAccounts(false); setAccountsOpen(true); }} />{accounts.length > 0 && <button type="button" className="login-accounts-toggle" aria-label={language === 'eng' ? 'Choose a saved email' : '选择之前登录的邮箱'} aria-expanded={showAccounts} aria-controls={showAccounts ? 'login-account-suggestions' : undefined} onPointerDown={event => event.preventDefault()} onClick={() => { emailField.current?.focus(); setAllAccounts(true); setAccountsOpen(!showAccounts); }}><ChevronDown aria-hidden="true" /></button>}</div>
 {showAccounts && <div id="login-account-suggestions" className="login-account-suggestions" onPointerDown={event => { if (event.target.closest('button')) event.preventDefault(); }} role="group" aria-label="之前登录的账号">{matchingAccounts.map(item => <div key={item}><button type="button" className="remembered-email" onClick={() => chooseAccount(item)}>{item}</button><button type="button" className="forget-account" aria-label={'移除记录 ' + item} onClick={() => { setAccounts(forgetAccount(item)); emailField.current?.focus(); }}>×</button></div>)}</div>}

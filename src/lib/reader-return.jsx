@@ -1,7 +1,8 @@
+import { isSupervision } from './supervision';
 import {useEffect} from 'react';
 const storage='dse-reader-return-v1';
-const read=()=>{try{return JSON.parse(sessionStorage.getItem(storage)||'null');}catch{return null;}};
-const write=value=>{try{sessionStorage.setItem(storage,JSON.stringify(value));}catch{}};
+const read=()=>{if(isSupervision)return null;try{return JSON.parse(sessionStorage.getItem(storage)||'null');}catch{return null;}};
+const write=value=>{if(isSupervision)return;try{sessionStorage.setItem(storage,JSON.stringify(value));}catch{}};
 export function rememberReader(userId){
  const flow=document.querySelector('.study-flow[aria-busy="false"]');
  const key=flow?.dataset.question||flow?.dataset.exercise||flow?.dataset.example;

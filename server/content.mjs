@@ -130,7 +130,7 @@ export function createContent({ db, clock, membership, membershipEnabled = MEMBE
       const row=db.prepare('SELECT body FROM protected_dna WHERE language=? AND id=?').get(url.searchParams.get('language')||'chn',url.searchParams.get('id'));
       if(!row)fail(404,'找不到此标注。');return JSON.parse(row.body);
     },
-    handle(req,res,url,user) {
+    handle(req,res,url,user,reader=user) {
       if(!url.pathname.startsWith('/api/content/'))return false;
       if(req.method!=='GET')fail(405,'只支持 GET。');
       const route=url.pathname.slice('/api/content/'.length), lang=url.searchParams.get('language')||'chn';
@@ -138,15 +138,15 @@ export function createContent({ db, clock, membership, membershipEnabled = MEMBE
       res.setHeader('Cache-Control','private, no-store');res.setHeader('Vary','Cookie');
       const send=data=>{res.end(JSON.stringify(data));return true;};
       if(route==='report') {
-        validate(url,['language','year','page']);limit(req,res,user,'detail');
+        validate(url,['language','year','page']);limit(req,res,reader,'detail');
         const year=integer(url,'year',0,2100),page=integer(url,'page',0,1000);
         const source=context.window.DSE_SITE_DATA.years.find(y=>Number(y.year)===year&&y.language===lang);
         const q=source?.papers[3]?.questions[page];if(!q)fail(404,'找不到报告页。');
         return send({images:(q.question||[]).map(p=>`assets/${source.id}/${p}`)});
       }
-      if(route==='question') {validate(url,['language','id']);limit(req,res,user,'detail');return send(detail(url.searchParams.get('id'),lang,user));}
+      if(route==='question') {validate(url,['language','id']);limit(req,res,reader,'detail');return send(detail(url.searchParams.get('id'),lang,user));}
       if(route==='directory') {
-        validate(url,['language','source','id','chapter','offset','limit']);limit(req,res,user,'directory');
+        validate(url,['language','source','id','chapter','offset','limit']);limit(req,res,reader,'directory');
         const value=directories[`${url.searchParams.get('source')}:${lang}`];if(!value)fail(400,'无效目录。');
         const chapter=url.searchParams.get('chapter')||value.questions.find(q=>q.id===url.searchParams.get('id'))?.chapter;
         const size=integer(url,'limit',50,50),offset=integer(url,'offset',0,10000);if(size<1)fail(400,'无效分页。');
@@ -154,7 +154,7 @@ export function createContent({ db, clock, membership, membershipEnabled = MEMBE
         return send({...value,questions:selected.slice(offset,offset+size),hasMore:offset+size<selected.length});
       }
       if(route==='search') {
-        validate(url,['language','q','source','offset','limit']);limit(req,res,user,'search');
+        validate(url,['language','q','source','offset','limit']);limit(req,res,reader,'search');
         const query=url.searchParams.get('q')||'';if(query.length>200)fail(400,'搜索内容过长。');
         const size=integer(url,'limit',30,50), offset=integer(url,'offset',0,10000);if(size<1)fail(400,'无效分页。');
         const source=url.searchParams.get('source')||'all';if(!['all','past-paper','textbook','examples','knowledge'].includes(source))fail(400,'无效题目类型。');
@@ -162,10 +162,10 @@ export function createContent({ db, clock, membership, membershipEnabled = MEMBE
         return send({results:ranked.slice(offset,offset+size).map(publicRow),total:ranked.length,hasMore:offset+size<ranked.length});
       }
       if(route==='links') {
-        validate(url,['language','id']);const id=url.searchParams.get('id');if(!trialQuestion(id))requirePremium(user);limit(req,res,user,'links');if(!questions.has(id))fail(404,'找不到题目。');return send({...links(id,user),linksAvailable:true});
+        validate(url,['language','id']);const id=url.searchParams.get('id');if(!trialQuestion(id))requirePremium(user);limit(req,res,reader,'links');if(!questions.has(id))fail(404,'找不到题目。');return send({...links(id,user),linksAvailable:true});
       }
       if(route==='related') {
-        validate(url,['language','points','offset','limit']);limit(req,res,user,'links');
+        validate(url,['language','points','offset','limit']);limit(req,res,reader,'links');
         const ids=(url.searchParams.get('points')||'').split(',');if(ids.length>12||ids.some(id=>!/^\d+$/.test(id)||!points.has(Number(id))))fail(400,'知识点参数不正确。');
         const size=integer(url,'limit',30,50), offset=integer(url,'offset',0,10000);if(size<1)fail(400,'无效分页。');
         if(!ids.every(id=>trialPoint(Number(id))))requirePremium(user);
@@ -173,7 +173,7 @@ export function createContent({ db, clock, membership, membershipEnabled = MEMBE
         return send({results:rows.slice(offset,offset+size).map(q=>({key:q.key,id:q.key,source:q.source||'past-paper',relationship:q.points.some(p=>wanted.has(p))?'direct':'background',chapter:q.key.split('-').slice(1,-1).join('-'),number:q.key.split('-').at(-1)})),hasMore:offset+size<rows.length});
       }
       if(route==='mistake-summary') {
-        validate(url,['language','point']);if(!user)fail(401,'请先登录。');limit(req,res,user,'links');
+        validate(url,['language','point']);if(!user)fail(401,'请先登录。');limit(req,res,reader,'links');
         const saved=db.prepare('SELECT question_key, marked_at FROM mistakes WHERE user_id=?').all(user.id);
         const owned=saved.map(r=>questions.get(r.question_key)).filter(Boolean);
         const entries=owned.map(q=>({key:q.key,source:q.source,exerciseChapter:q.exerciseChapter,network:premium(user)?links(q.key,user):{links:[]},primaryChapterCode:q.primaryChapterCode,sortChapter:q.chapterCode,paperIndex:q.key.includes('paper-1a')?0:1,question:{kind:q.kind}}));
@@ -188,7 +188,7 @@ export function createContent({ db, clock, membership, membershipEnabled = MEMBE
         return send(summary);
       }
       if(route==='recommendations') {
-        validate(url,['language','batch']);if(!user)fail(401,'请先登录。');limit(req,res,user,'similar');const batch=integer(url,'batch',0,10000);
+        validate(url,['language','batch']);if(!user)fail(401,'请先登录。');limit(req,res,reader,'similar');const batch=integer(url,'batch',0,10000);
         return send(learning.snapshot(user.id,lang,8,{trialOnly:!premium(user)}).recommendations);
       }
       fail(404,'找不到此操作。');

@@ -1,0 +1,228 @@
+@media screen {
+  .app-shell {
+    --study-surface: #fff;
+    --study-ink: #18243c;
+    --study-rule: #e2e8f3;
+    --study-equation: #eff4ff;
+    --study-highlight: #3159b1;
+    --study-result: #e9f6f2;
+    --study-result-ink: #135c49;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei UI", sans-serif;
+  }
+  .dark .app-shell {
+    --study-surface: #172337;
+    --study-ink: #e8efff;
+    --study-rule: #344564;
+    --study-equation: #1d3152;
+    --study-highlight: #b8ccff;
+    --study-result: #183a36;
+    --study-result-ink: #a6e5d4;
+  }
+  .app-shell :is(.home-view .welcome-row h1, .view-heading h1) {
+    font-size: clamp(2rem, 3.5vw, 3.25rem);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -.04em;
+  }
+  .app-shell .content:has(>.home-view) { max-width: 88rem; }
+  .app-shell .home-view .welcome-row { margin-bottom: 0; }
+  .app-shell .home-view .study-dashboard { margin-top: 1.45rem; gap: clamp(.85rem, 2vw, 1.45rem); }
+  .app-shell .home-view .continue-study {
+    margin: 0;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    border: 1px solid #263f79;
+    border-radius: 1.45rem;
+    background: radial-gradient(ellipse at 100% 12%, #284885, transparent 68%), #111f3e;
+    color: #f5f8ff;
+  }
+  .app-shell .home-view .continue-study h2 { font-size: clamp(1.5rem, 2.8vw, 2.4rem); line-height: 1.15; letter-spacing: -.035em; }
+  .app-shell .home-view .continue-study p { margin-top: .55rem; color: #bfcdec; font-size: 1rem; }
+  .app-shell .home-view .continue-study > button {
+    min-height: 44px;
+    padding: .68rem 1.12rem;
+    border-radius: 999px;
+    background: #c8d9ff;
+    color: #1a2a51;
+    font-size: .95rem;
+    font-weight: 650;
+    transition: background-color .18s ease;
+  }
+  .app-shell .home-view .continue-study > button:hover { background: #eef4ff; }
+  .app-shell .home-view .section-grid { margin: 0; gap: clamp(.7rem, 1.8vw, 1.25rem); grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .app-shell .home-view .library-card {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    min-height: 9rem;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: .45rem;
+    padding: clamp(1rem, 2vw, 1.55rem);
+    border: 1px solid var(--border);
+    border-radius: 1.15rem;
+    background: var(--card);
+    color: var(--foreground);
+    text-align: left;
+    box-shadow: none;
+    transition: background-color .2s ease, border-color .2s ease;
+  }
+  .app-shell .home-view .library-card:hover { background: var(--accent); border-color: var(--primary); }
+  .app-shell .home-view .library-card .library-icon {
+    display: grid;
+    place-items: center;
+    width: 2.3rem;
+    height: 2.3rem;
+    border-radius: .65rem;
+    margin-bottom: .2rem;
+    background: var(--secondary);
+    color: var(--primary);
+  }
+  .app-shell .home-view .library-card .library-icon svg { width: 1.15rem; height: 1.15rem; }
+  .app-shell .home-view .library-card strong { font-size: clamp(1.05rem, 2vw, 1.32rem); font-weight: 660; line-height: 1.24; }
+  .app-shell .home-view .library-detail { color: var(--muted-foreground); font-size: .95rem; line-height: 1.5; }
+  .app-shell .home-view .student-learning-guide { margin: 0; padding: clamp(1rem, 2.5vw, 1.65rem); }
+  .app-shell .home-view .student-learning-guide h2 { font-size: 1.2rem; line-height: 1.3; letter-spacing: -.015em; }
+  .app-shell .home-view .student-learning-guide .qdna-note { margin-bottom: 0; }
+
+  .app-shell .question-bank-view .bank-search {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: 0 .8rem 0 1rem;
+    min-height: 3.5rem;
+    border-radius: 1rem;
+    background: var(--card);
+  }
+  .app-shell .question-bank-view .bank-search > svg { flex: none; width: 1.25rem; color: var(--primary); }
+  .app-shell .question-bank-view .bank-search > input { min-width: 0; padding: .65rem 0; border: 0; background: transparent; font-size: 1rem; }
+  .app-shell .question-bank-view .bank-search > button { flex: none; min-width: 44px; min-height: 44px; }
+  .app-shell .bank-learning-path { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.75rem, 1.65vw, 1.25rem); }
+  .app-shell .bank-learning-path .question-bank-option {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: .85rem;
+    min-height: 9.5rem;
+    height: 100%;
+    padding: clamp(1rem, 2vw, 1.6rem);
+    border-radius: 1.15rem;
+  }
+  .app-shell .bank-learning-path .question-bank-option:hover { background: var(--accent); }
+  .app-shell .bank-learning-path .bank-step-number { width: 2.2rem; height: 2.2rem; font-size: 1rem; }
+  .app-shell .bank-learning-path .question-bank-option strong { font-size: 1.17rem; }
+  .app-shell .bank-learning-path .bank-step-copy { gap: .28rem; }
+
+  .app-shell .study-flow {
+    padding: clamp(.8rem, 2.2vw, 2rem);
+    background: var(--study-surface);
+    color: var(--study-ink);
+    border-radius: 1.15rem;
+  }
+  .app-shell .study-flow .study-stage { min-width: 0; }
+  .app-shell .study-flow .study-stage h3 {
+    margin: 0 0 1rem;
+    gap: .65rem;
+    font-size: clamp(1.12rem, 1.9vw, 1.45rem);
+    font-weight: 680;
+    line-height: 1.3;
+    letter-spacing: -.022em;
+  }
+  .app-shell .study-flow .study-stage h3 > span {
+    display: grid;
+    place-items: center;
+    width: 1.85rem;
+    height: 1.85rem;
+    border-radius: .55rem;
+    color: var(--study-highlight);
+    background: var(--study-equation);
+    font-weight: 650; line-height: 1;
+    font-family: inherit;
+    font-size: .9rem;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0;
+  }
+  .app-shell .study-flow .study-stage + .study-stage { border-color: var(--study-rule); }
+  .app-shell .study-flow .stage-toggle { min-height: 44px; padding-inline: 1.15rem; margin-block: 1rem; border-radius: 999px; font-size: .95rem; }
+  .app-shell .study-flow .study-stage:has(> .worked-solution) { margin-block: .7rem 0; }
+  .app-shell .study-flow .study-stage:has(> .worked-solution) + .study-stage,
+  .app-shell .study-flow .study-stage:has(> .worked-solution) > .study-stage {
+    margin-top: 1.4rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--study-rule);
+  }
+  .app-shell .study-flow .study-content,
+  .app-shell .study-flow .study-content :is(table, td) { background: var(--study-surface); color: var(--study-ink); }
+  .app-shell .study-flow .study-content.official-content:not(.worked-solution) { color: var(--destructive); }
+  .app-shell .study-flow .study-source-note { background: transparent; color: var(--muted-foreground); }
+  .app-shell .study-flow .worked-solution {
+    max-width: 53rem;
+    font-family: inherit;
+    font-size: clamp(1rem, 1.4vw, 1.13rem);
+    line-height: 1.68;
+  }
+  .app-shell .study-flow .worked-solution > p { margin: 0 0 .6rem; }
+  .app-shell .study-flow .worked-solution > .solution-part {
+    margin-top: .8rem;
+    padding: .65rem .85rem;
+    border-inline-start: 2px solid var(--study-rule);
+  }
+  .app-shell .study-flow .worked-solution .solution-part-label {
+    display: inline-block;
+    min-width: 1.55em;
+    margin-inline-end: .38em;
+    color: var(--study-highlight);
+    font-size: .87em;
+    font-weight: 680;
+    white-space: nowrap;
+  }
+  .app-shell .study-flow .worked-solution > .solution-equation {
+    padding: .72rem .9rem;
+    border-inline-start: 2px solid var(--study-highlight);
+    border-radius: .3rem .65rem .65rem .3rem;
+    background: var(--study-equation);
+    font-family: "Cambria Math", Cambria, "Times New Roman", "Songti SC", SimSun, serif;
+    font-size: 1.12em;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+  .app-shell .study-flow .worked-solution :is(.solution-equation, .solution-part):has(math) { overflow-x: auto; }
+  .app-shell .study-flow .worked-solution > .solution-result {
+    width: fit-content;
+    max-width: 100%;
+    margin-top: .75rem;
+    padding: .48rem .85rem;
+    border: 0;
+    border-radius: .55rem;
+    background: var(--study-result);
+    color: var(--study-result-ink);
+    font-weight: 670;
+  }
+  @media (max-width: 950px) {
+    .app-shell .home-view .section-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 820px) {
+    .app-shell .bank-learning-path { grid-template-columns: 1fr; }
+    .app-shell .bank-learning-path .question-bank-option { grid-template-columns: auto minmax(0, 1fr); align-items: center; align-content: center; min-height: 5.5rem; }
+  }
+  @media (max-width: 600px) {
+    .app-shell .home-view .section-grid { grid-template-columns: 1fr; }
+    .app-shell .home-view .library-card { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .16rem .65rem; min-height: 4.5rem; }
+    .app-shell .home-view .library-card .library-icon { grid-row: span 2; margin: 0; }
+    .app-shell .home-view .continue-study { padding: 1.3rem; border-radius: 1rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .app-shell .home-view :is(.library-card, .continue-study > button) { transition: none; }
+  }
+}
+
+
+@media (prefers-reduced-motion: no-preference) {
+  .app-shell .study-flow:not([data-motion-active]) :where(.stage-toggle, .study-stage) + .study-stage {
+    animation: study-stage-enter .24s var(--motion-ease) both;
+  }
+  .app-shell [data-motion-active] .study-flow .study-stage { animation: none; }
+}
+@keyframes study-stage-enter {
+  from { opacity: .25; transform: translateY(.25rem); }
+  to { opacity: 1; transform: translateY(0); }
+}

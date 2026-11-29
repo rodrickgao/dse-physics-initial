@@ -1,5 +1,6 @@
 import { MEMBERSHIP_ENABLED } from '../src/lib/access-policy.js';
 import { createProgressStore } from './progress-store.mjs';
+import { createStudentView } from './student-view.mjs';
 import { createAdminReports } from './admin-reports.mjs';
 import { questionStatsWorkbook } from './question-stats-export.mjs';
 import { createWeeklyReportScheduler } from './weekly-report-scheduler.mjs';
@@ -11,6 +12,7 @@ import { createQuestionStatus } from './question-status.mjs';
 import { createQdnaLearning } from './qdna-learning.mjs';
 import { createContentLimiter } from './content-limits.mjs';
 import { weeklyReportEmail } from './weekly-report-email.mjs';
+import { inlineEmailImages } from './email/layout.mjs';
 import { createContent } from './content.mjs';
 import { createTutoring } from './tutoring.mjs';
 import { openDatabase, databaseQueries } from './database.mjs';
@@ -52,6 +54,7 @@ export function createApi({ membershipEnabled = MEMBERSHIP_ENABLED, directory, m
   const archive = createMistakeArchive({ db, clock, fail, transaction, record: management.record, questions, statusStore });
   const tutoring = createTutoring({ db, clock, fail });
   const progress = createProgressStore({ db, clock, fail, archive, management, statusStore, token });
+  const studentView = createStudentView({ get, fail, progress, content, learning, tutoring, management, membershipEnabled, questions });
   const reports = createAdminReports({ db, clock, fail, management, learning, membershipEnabled });
   const paymentNotifications = createPaymentNotifications({db,clock,sendMail:membershipEnabled?paymentNotifier:undefined});
   const payments = createPaymentOrders({ db, clock, fail, transaction, management, notifications:paymentNotifications });
@@ -90,6 +93,9 @@ export function createApi({ membershipEnabled = MEMBERSHIP_ENABLED, directory, m
       if (req.headers['sec-fetch-site'] === 'cross-site') fail(403, '來源驗證失敗。');
       const url = new URL(req.url, 'http://localhost');
       const path = url.pathname;
+      if (path === '/api/admin/student-view' || path.startsWith('/api/admin/student-view/')) {
+        return studentView(req, res, url, session(req, true));
+      }
       if (!membershipEnabled && ['POST','PUT','DELETE'].includes(req.method) && ['/api/orders','/api/admin/orders/review','/api/admin/membership'].includes(path)) fail(410, '全站已免费开放，付款与会员变更暂时停用。');
       let body = {};
       if (['POST', 'PUT', 'DELETE'].includes(req.method)) {
@@ -175,7 +181,7 @@ export function createApi({ membershipEnabled = MEMBERSHIP_ENABLED, directory, m
         if(kind==='dashboard'){const result=learning.dashboard(studentId,{language,offset,limit:size,trialOnly:!recommendationAccess});return send(admin?result:studentLearningView(result,{recommendationAccess}));}
         if(kind==='knowledge'){const status=url.searchParams.get('status')||'ALL';if(!['ALL','MASTERED','WRONG','UNMARKED'].includes(status))fail(400,'状态不正确。');const result=learning.knowledge(studentId,url.searchParams.get('id'),{language,status,offset,limit:size,trialOnly:!recommendationAccess});if(!result)fail(404,'找不到知识点。');return send(admin?result:studentLearningView(result,{recommendationAccess}));}
         if(admin&&kind==='overview'){const type=url.searchParams.get('type')||'questions';if(!['questions','knowledge'].includes(type))fail(400,'统计类型不正确。');return send(learning.adminOverview({language,type,offset,limit:size}));}
-        if(admin&&kind==='weekly'){const end=number('end',clock(),clock()),start=number('start',end-7*86400000,end);if(start>=end||end-start>31*86400000)fail(400,'周报时间范围不正确。');const report=weeklyForStudent(studentId,{language,start,end});const email=await weeklyReportEmail({from:'preview@local.invalid',to:'preview@local.invalid',report});return send({report,email:{subject:email.subject,html:email.html,text:email.text}});}
+        if(admin&&kind==='weekly'){const end=number('end',clock(),clock()),start=number('start',end-7*86400000,end);if(start>=end||end-start>31*86400000)fail(400,'周报时间范围不正确。');const report=weeklyForStudent(studentId,{language,start,end});const email=await weeklyReportEmail({from:'preview@local.invalid',to:'preview@local.invalid',report});return send({report,email:{subject:email.subject,html:inlineEmailImages(email),text:email.text}});}
         fail(404,'找不到此操作。');
       }
       if (path === '/api/admin/content/dna'  && req.method === 'GET') return send(content.adminDna(url));

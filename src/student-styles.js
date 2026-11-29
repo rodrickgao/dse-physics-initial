@@ -31,3 +31,7 @@ import './views/login.css';
 import './interaction-polish.css';
 import './views/ask-teacher.css';
 import './views/active-interface.css';
+import './views/welcome.css';
+import './study-presentation.css';
+import './typography.css';
+import './supervision.css';

@@ -1,3 +1,4 @@
+import { studyApiUrl } from './supervision.js';
 import exampleKnowledge from './example-navigation.json' with { type: 'json' };
 export function exampleEntries(points=[],language='chn') {
  const pointMap=new Map(points.map(p=>[Number(p.sequence),p]));
@@ -13,7 +14,7 @@ export function relatedExamples(sequences) {
 export async function loadExample(id, language='eng') {
  const match=/^ex-(E?[1-5](?:A|B)?\d{2})-\d+$/.exec(id);
  if(!match)throw new Error('Invalid example');
- const response=await fetch(`/api/content/question?${new URLSearchParams({id,language})}`,{cache:'no-store'});
+ const response=await fetch(studyApiUrl(`content/question?${new URLSearchParams({id,language})}`),{cache:'no-store'});
  if(!response.ok)throw new Error('Example unavailable');
  return response.json();
 }

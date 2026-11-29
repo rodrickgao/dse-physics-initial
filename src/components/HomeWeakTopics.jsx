@@ -1,3 +1,4 @@
+import { isSupervision } from '../lib/supervision';
 import {useEffect,useId,useRef,useState} from 'react';
 import {X} from 'lucide-react';
 import {api} from '../lib/api';
@@ -30,8 +31,8 @@ export function HomeWeakTopics({language,revision,openKnowledge}) {
   {error&&<p role="alert">{error} <button onClick={()=>setRetry(v=>v+1)} disabled={busy!==null}>{en?'Retry':'重试'}</button></p>}
   {!currentData?!error&&<p role="status">{en?'Loading…':'正在加载…'}</p>:points.length?<>
    <div ref={contentRef} id={listId} className="student-weak-points">{shown.map(p=><div className="home-weak-topic" data-review-topic={p.knowledge_id} key={p.topic_key}>
-    <a href={`/#textbook?knowledge=${encodeURIComponent(p.knowledge_id)}&weakRevision=${p.revision}`} onClick={openKnowledge?e=>{if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();openKnowledge(Number(p.knowledge_id),{weakRevision:p.revision});}:undefined}>{p.number} · {p.name}</a>
-    {p.can_dismiss&&<button className="weak-topic-dismiss" disabled={busy!==null} onClick={()=>dismiss(p)} aria-label={`${en?'Hide topic':'隐藏知识点'} ${p.number} · ${p.name}`} title={en?'Understood · Hide':'已理解，隐藏'}><X aria-hidden="true"/></button>}
+    <a href={`#textbook?knowledge=${encodeURIComponent(p.knowledge_id)}${isSupervision ? '' : `&weakRevision=${p.revision}`}`} onClick={openKnowledge?e=>{if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();openKnowledge(Number(p.knowledge_id),{weakRevision:p.revision});}:undefined}>{p.number} · {p.name}</a>
+    {!isSupervision && p.can_dismiss&&<button className="weak-topic-dismiss" disabled={busy!==null} onClick={()=>dismiss(p)} aria-label={`${en?'Hide topic':'隐藏知识点'} ${p.number} · ${p.name}`} title={en?'Understood · Hide':'已理解，隐藏'}><X aria-hidden="true"/></button>}
    </div>)}</div>
    {points.length>3&&<div className="student-topic-disclosure"><button ref={toggle} aria-expanded={expanded} aria-controls={listId} onClick={()=>{setExpanded(!expanded);if(expanded)requestAnimationFrame(()=>toggle.current?.scrollIntoView({block:'nearest',behavior:'instant'}));}}><span aria-hidden="true">{expanded?'▴':'▸'}</span> {expanded?(en?'Show fewer':'收起'):(en?`Show all ${points.length} topics`:`展开全部 ${points.length} 个知识点`)}</button></div>}
   </>:<p className="qdna-note">{en?'No topics to review.':'暂无薄弱知识点。'}</p>}

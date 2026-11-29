@@ -1,0 +1,62 @@
+:root {
+  --dd-font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", "PingFang SC",
+    "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+  --dd-font-reading: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", "PingFang TC",
+    "Microsoft JhengHei UI", "Microsoft JhengHei", "Noto Sans CJK TC", "Microsoft YaHei UI", system-ui, sans-serif;
+  --dd-font-math: "Cambria Math", "STIX Two Math", "Latin Modern Math", math, serif;
+}
+body, .app-shell, .physics-welcome, .auth-page.login-page, .management-shell, body .admin-login {
+  font-family: var(--dd-font-ui);
+}
+button, input, select, textarea { font-family: inherit; }
+
+@media screen {
+  .app-shell :is(.view-heading h1, .welcome-row h1, .tutoring-view > h1),
+  .management-shell > main > header > h1,
+  .admin-login h1 {
+    font-weight: 680;
+    letter-spacing: -.035em;
+  }
+  :lang(zh) :is(.app-shell .view-heading h1, .app-shell .welcome-row h1, .app-shell .tutoring-view > h1,
+    .app-shell .study-flow .study-stage h3, .management-shell > main > header > h1, .admin-login h1) {
+    letter-spacing: 0;
+  }
+  .physics-welcome[lang="zh-CN"] .physics-hero h1 { letter-spacing: -.025em; }
+  .app-shell :is(.nav-item, .question-chip-grid button, .account-settings),
+  .management-shell .admin-page-nav button { font-weight: 600; }
+  .app-shell :is(.question-chip-grid, .dse-countdown-group, .study-stage h3 > span),
+  .management-shell :is(.metrics, .pagination) { font-variant-numeric: tabular-nums; }
+  .app-shell .question-header h2 {
+    font-size: clamp(1.38rem, 2.4vw, 2rem);
+    font-weight: 680;
+    line-height: 1.27;
+  }
+  .app-shell .question-header p { line-height: 1.5; }
+  .app-shell .study-flow .study-content,
+  .app-shell .study-flow .study-content.worked-solution,
+  .app-shell :is(.knowledge-content, .knowledge-notation, .knowledge-comparison-table) {
+    font-family: var(--dd-font-reading);
+    font-size: clamp(1.0625rem, 1.45vw, 1.25rem);
+    line-height: 1.72;
+    font-weight: 400;
+    letter-spacing: normal;
+  }
+  .app-shell .study-flow .worked-solution > .solution-equation { font-family: inherit; font-size: 1.02em; }
+  .app-shell .study-flow .study-content math {
+    font-family: var(--dd-font-math);
+    font-size: 1.05em;
+    vertical-align: middle;
+  }
+  .app-shell .study-flow .study-content :is(sup, sub) { font-weight: 550; }
+  .app-shell .study-flow .study-content .study-nuclide { font-size: 1.14em; margin-inline: .1em; }
+  .app-shell .study-flow .study-content > .study-nuclide-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .6rem clamp(.9rem, 3vw, 1.65rem);
+    margin-block: .7rem 1rem;
+    padding: .55rem 0;
+    overflow: visible;
+  }
+  .app-shell .study-content .study-nuclide-line .study-nuclide { margin-inline: 0; font-size: 1.4em; }
+}

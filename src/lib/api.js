@@ -1,8 +1,12 @@
+import { isSupervision, studyApiUrl } from './supervision.js';
 import { translate, getUiLanguage } from './ui-translations';
 import { simplifyApiMessage as message } from './api-messages';
 export async function api(path, body, method = 'POST') {
+  if (isSupervision && body !== undefined) {
+    throw Object.assign(new Error(getUiLanguage() === 'eng' ? 'Student view is read-only.' : '学生视角为只读。'), { status: 405 });
+  }
   let response;
-  try { response = await fetch(`/api/${path}`, { credentials: 'same-origin', ...(body === undefined ? {} : { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }) }); }
+  try { response = await fetch(studyApiUrl(path), { credentials: 'same-origin', ...(body === undefined ? {} : { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }) }); }
   catch { throw new Error(getUiLanguage()==='eng'?'Connection interrupted. Please try again.':'网络连接中断，请重试。'); }
   let data;
   try { data = await response.json(); } catch { throw Object.assign(new Error(getUiLanguage()==='eng'?'The service is temporarily unavailable. Please try again.':'服务暂时不可用，请稍后重试。'),{status:response.status}); }

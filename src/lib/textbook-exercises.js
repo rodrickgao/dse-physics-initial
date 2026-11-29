@@ -1,3 +1,4 @@
+import { studyApiUrl } from './supervision.js';
 import { exerciseNumber } from './exercise-numbering.js';
 const requests = new Map();
 export function clearExerciseCache() { requests.clear(); }
@@ -10,12 +11,12 @@ function load(url) {
 }
 export function loadExerciseIndex(language, id = '') {
   if (!['eng', 'chn'].includes(language)) return Promise.reject(new Error('Invalid language'));
-  return load(`/api/content/directory?${new URLSearchParams({source:"textbook",language,id})}`);
+  return load(studyApiUrl(`content/directory?${new URLSearchParams({source:"textbook",language,id})}`));
 }
 export function loadExercise(language, id) {
   const match = /^tb-(E?[1-5](?:A|B)?\d{2})-\d+$/.exec(id);
   if (!match || !['eng', 'chn'].includes(language)) return Promise.reject(new Error('Invalid exercise'));
-  return fetch(`/api/content/question?${new URLSearchParams({id,language})}`,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Exercise unavailable');return r.json();});
+  return fetch(studyApiUrl(`content/question?${new URLSearchParams({id,language})}`),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Exercise unavailable');return r.json();});
 }
 export function relatedExercises(index, sequences) {
   const wanted = new Set(sequences.map(Number));

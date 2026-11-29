@@ -1,3 +1,5 @@
+import { isSupervision } from '../lib/supervision';
+import { studyApiUrl } from '../lib/supervision';
 import { QuestionMarks } from '../components/QuestionMarks';
 import { NavigatorToggle } from '../components/NavigatorToggle';
 import { SearchReturn } from '../components/SearchReturn';
@@ -26,7 +28,7 @@ function ReportPage({year,language,page}) {
  const contentRef=useRef(null);
  const [state,setState]=useState(null);
  useContentMotion(contentRef,`${year}:${language}:${page}`,'',{initial:true,ready:Boolean(state&&!state.error)});
- useEffect(()=>{let live=true;setState(null);fetch(`/api/content/report?${new URLSearchParams({year,language,page})}`,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error();return r.json();}).then(data=>{if(live)setState(data);}).catch(()=>{if(live)setState({error:true});});return()=>{live=false;};},[year,language,page]);
+ useEffect(()=>{let live=true;setState(null);fetch(studyApiUrl(`content/report?${new URLSearchParams({year,language,page})}`),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error();return r.json();}).then(data=>{if(live)setState(data);}).catch(()=>{if(live)setState({error:true});});return()=>{live=false;};},[year,language,page]);
  return state?.error?<p role="alert">{language==='eng'?'Report unavailable. Please retry.':'报告暂时无法加载，请重试。'}</p>:!state?<p role="status">{language==='eng'?'Loading…':'正在加载…'}</p>:<div ref={contentRef} className="scan-stack">{state.images.map(src=><img key={src} src={src} alt="Report"/>)}</div>;
 }
 export function PapersView({ mastered = {}, setProgress, saving, directoryVersion, onDirectory, onYearOpen, language, mistakes, setMistake, targetKey, clearTarget, initialQuery = "", openKnowledge, onQuestionChange, onAsk, onBank }) {
@@ -96,7 +98,7 @@ export function PapersView({ mastered = {}, setProgress, saving, directoryVersio
   const paperKeys = useMemo(() => year && paperIndex < 3 ? paper.questions.map((item, index) => networkKey(year.year, paperIndex, questionIdentity(item, index))) : [], [year, paper, paperIndex]);
   const paperMastered = paperKeys.length > 0 && paperKeys.every(itemKey => mastered[itemKey]);
   const [network,setNetwork]=useState({links:[]});
-  useEffect(()=>{let live=true;setNetwork({links:[]});if(key&&yearOpened)fetch(`/api/content/links?${new URLSearchParams({id:key,language})}`).then(r=>{if(!r.ok)throw new Error();return r.json();}).then(data=>{if(live)setNetwork(data);}).catch(()=>{});return()=>{live=false;};},[key,language,yearOpened,membership.revision]);
+  useEffect(()=>{let live=true;setNetwork({links:[]});if(key&&yearOpened)fetch(studyApiUrl(`content/links?${new URLSearchParams({id:key,language})}`)).then(r=>{if(!r.ok)throw new Error();return r.json();}).then(data=>{if(live)setNetwork(data);}).catch(()=>{});return()=>{live=false;};},[key,language,yearOpened,membership.revision]);
   const allResults = useMemo(() => searchReady ? searchIndex.results.filter(entry => !yearOpened || entry.yearIndex === yearIndex) : [], [searchIndex, searchReady, query, yearOpened, yearIndex]);
   const results = allResults.slice(0, resultLimit);
   useEffect(() => { if (reportedDirectoryVersion.current !== directoryVersion) { reportedDirectoryVersion.current = directoryVersion; return; } if (yearOpened && key && !targetKey) onQuestionChange?.(key); }, [key, targetKey, onQuestionChange, yearOpened, directoryVersion]);
@@ -116,7 +118,7 @@ export function PapersView({ mastered = {}, setProgress, saving, directoryVersio
   return (
     <div ref={contentRef} className="papers-view page-enter">
       <div className="view-heading">
-        <div className="paper-year-heading"><nav className="study-breadcrumb" aria-label="当前位置"><button onClick={onBank}>题库</button><span>›</span><button onClick={returnToDirectory}>真题库</button>{yearOpened && <><span>›</span><span>{year.year}</span></>}</nav>{!yearOpened && <h1>真题库</h1>}{yearOpened && <SourceDownload language={language} year={year.year} paper={["paper-1a", "paper-1b", "paper-2"][paperIndex]} />}{yearOpened && paperKeys.length > 0 && <Button className="paper-master-all" variant="outline" disabled={saving} aria-pressed={paperMastered} data-complete={paperMastered} title={`${year.year} · ${titleForPaper(paper, paperIndex, language)} · ${paperKeys.length} ${language === 'eng' ? 'questions' : '道题'}`} onClick={() => setProgress(paperKeys, paperMastered ? 'clear' : 'mastered')}><Check />{paperMastered ? '全卷已掌握' : '标记全卷已掌握'}</Button>}</div>
+        <div className="paper-year-heading"><nav className="study-breadcrumb" aria-label="当前位置"><button onClick={onBank}>题库</button><span>›</span><button onClick={returnToDirectory}>真题库</button>{yearOpened && <><span>›</span><span>{year.year}</span></>}</nav>{!yearOpened && <h1>真题库</h1>}{yearOpened && <SourceDownload language={language} year={year.year} paper={["paper-1a", "paper-1b", "paper-2"][paperIndex]} />}{yearOpened && !isSupervision && paperKeys.length > 0 && <Button className="paper-master-all" variant="outline" disabled={saving} aria-pressed={paperMastered} data-complete={paperMastered} title={`${year.year} · ${titleForPaper(paper, paperIndex, language)} · ${paperKeys.length} ${language === 'eng' ? 'questions' : '道题'}`} onClick={() => setProgress(paperKeys, paperMastered ? 'clear' : 'mastered')}><Check />{paperMastered ? '全卷已掌握' : '标记全卷已掌握'}</Button>}</div>
       </div>
 
       {!yearOpened && <section data-tour="paper-years" className="year-directory" aria-label="真题年份目录">{years.map((item,index)=>({item,index})).sort((a,b)=>a.item.year-b.item.year).map(({item,index})=><button className="year-directory-card" key={item.id} onClick={()=>selectYear(index)} aria-label={item.year+' 年真题'}><strong>{item.year}</strong><ArrowRight aria-hidden="true" /></button>)}</section>}
@@ -133,7 +135,7 @@ export function PapersView({ mastered = {}, setProgress, saving, directoryVersio
           <div className="reader-utilities"><SearchReturn language={language} questionKey={key}/></div><header className="question-header" id="current-question" tabIndex={-1}>
             <div><p>{year.year} · {titleForPaper(paper, paperIndex, language)}</p><h2>{question.label}</h2></div>
             <div className="question-header-actions">
-              {key && <><Button variant="outline" onClick={onAsk}>问这道题</Button><QuestionMarks language={language} questionKey={key} mastered={mastered} mistakes={mistakes} saving={saving} setProgress={setProgress} setMistake={setMistake}/></>}
+              {key && <>{onAsk && <Button variant="outline" onClick={onAsk}>问这道题</Button>}<QuestionMarks language={language} questionKey={key} mastered={mastered} mistakes={mistakes} saving={saving} setProgress={setProgress} setMistake={setMistake}/></>}
             </div>
           </header>
           <div className="question-body">

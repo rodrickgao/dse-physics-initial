@@ -1,198 +1,135 @@
-/* Student page only: preserve the content and cascading selectors. */
-.app-shell .tutoring-view {
-  --ask-heading: color-mix(in srgb, var(--foreground) 82%, var(--primary));
-  --ask-label: color-mix(in srgb, var(--foreground) 66%, var(--muted-foreground));
-  --ask-field: color-mix(in srgb, var(--card) 88%, var(--background));
+.app-shell .tutoring-view.ask-view { max-width: 52rem; }
+.app-shell .ask-view > h1 {
+  margin: 0 0 1.25rem;
+  font-size: clamp(2rem, 3.5vw, 3.25rem);
+  line-height: 1.14;
 }
-
-.app-shell .tutoring-view > h1 {
-  margin: 0 0 22px;
-  color: var(--ask-heading);
-  font-size: 32px;
-  font-weight: 600;
-  line-height: 1.35;
-  letter-spacing: -.02em;
-}
-
-.app-shell .tutoring-form,
-.app-shell .tutoring-thread {
-  border-color: color-mix(in srgb, var(--border) 88%, var(--card));
-  border-radius: 18px;
-  background: var(--card);
-  box-shadow: 0 3px 16px rgb(28 49 83 / 3%);
-}
-
-.app-shell .tutoring-form {
+.app-shell .ask-view .tutoring-form {
   margin: 0;
-  padding: 30px;
-}
-
-.app-shell .tutoring-form label {
-  min-width: 0;
-  gap: 9px;
-  margin-bottom: 22px;
-  color: var(--ask-label);
-  font-size: 15px;
-  font-weight: 500;
-  line-height: 1.5;
-}
-
-.app-shell .tutoring-form :is(input, select, textarea) {
-  min-width: 0;
-  max-width: 100%;
-  padding: 13px 15px;
+  padding: clamp(1rem, 3vw, 1.85rem);
   border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--ask-field);
-  color: var(--foreground);
-  font-size: 17px;
+  border-radius: 1.2rem;
+  box-shadow: none;
+}
+.ask-composer-fields { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+.app-shell .ask-view .tutoring-form label {
+  min-width: 0;
+  gap: .5rem;
+  margin: 0;
+  font-size: .94rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.app-shell .ask-view .tutoring-form :is(select, textarea) {
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  padding: .7rem .85rem;
+  font-size: 1rem;
   font-weight: 400;
   line-height: 1.55;
-  transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+  border-radius: .65rem;
+  background: var(--background);
+  color: var(--foreground);
 }
-
-.app-shell .tutoring-form select {
-  min-height: 49px;
+.app-shell .ask-view .tutoring-form textarea { min-height: 8rem; resize: vertical; }
+.app-shell .ask-view .tutoring-form select {
+  min-height: 44px;
+  appearance: none;
+  padding-inline-end: 2rem;
+  background:
+    linear-gradient(45deg, transparent 48%, var(--muted-foreground) 50% 66%, transparent 68%) right 16px center / 6px 6px no-repeat,
+    linear-gradient(-45deg, transparent 48%, var(--muted-foreground) 50% 66%, transparent 68%) right 11px center / 6px 6px no-repeat,
+    var(--background);
 }
-
-.app-shell .tutoring-form select:has(option:checked[value=""]) {
-  color: var(--muted-foreground);
-}
-
-.app-shell .tutoring-form textarea {
-  min-height: 184px;
-  line-height: 1.75;
-  resize: vertical;
-}
-
-.app-shell .tutoring-form textarea::placeholder {
-  color: var(--muted-foreground);
-  opacity: .9;
-  font-weight: 400;
-}
-
-.app-shell .tutoring-form :is(input, select, textarea):focus-visible {
+.app-shell .ask-view .tutoring-form :is(select, textarea):focus-visible {
+  border-color: var(--primary);
   outline: 2px solid transparent;
-  outline-offset: 2px;
-  border-color: color-mix(in srgb, var(--primary) 65%, var(--border));
-  background: var(--card);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 12%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 18%, transparent);
 }
-
-.app-shell .tutoring-form button {
-  font-size: 16px;
-  font-weight: 500;
-}
-
-.app-shell .tutoring-form > button:last-child {
-  min-height: 43px;
-  padding-inline: 21px;
-  border-radius: 10px;
-}
-
-.app-shell .tutoring-form > small {
-  display: block;
-  margin: -8px 0 15px;
-  color: var(--muted-foreground);
-  font-size: 13px;
-}
-
-.app-shell .tutoring-view .ask-context {
-  padding: 13px 16px;
-  border: 1px solid var(--border);
-  border-radius: 11px;
-  background: var(--ask-field);
-}
-
-.app-shell .tutoring-view .ask-context strong {
-  min-width: 0;
-  color: var(--ask-heading);
-  font-size: 16px;
-  font-weight: 500;
-  line-height: 1.6;
-  overflow-wrap: anywhere;
-}
-
-.app-shell .tutoring-view > h2 {
-  margin: 34px 0 14px;
-  color: var(--ask-heading);
-  font-size: 21px;
-  font-weight: 550;
-  line-height: 1.5;
-}
-
-.app-shell .tutoring-thread {
-  margin: 14px 0;
-}
-
-.app-shell .tutoring-thread-heading {
-  align-items: flex-start;
-  gap: 14px;
-}
-
-.app-shell .tutoring-thread-heading > strong {
-  min-width: 0;
-  color: var(--ask-heading);
-  font-size: 17px;
-  font-weight: 500;
-  line-height: 1.6;
-  overflow-wrap: anywhere;
-}
-
-.app-shell .tutoring-thread-heading > span {
-  flex-shrink: 0;
-  padding: 4px 9px;
-  border-radius: 6px;
-  background: var(--secondary);
-  color: var(--secondary-foreground);
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 1.5;
-}
-
-.app-shell .tutoring-thread > button {
-  padding: 7px 0;
+.ask-context-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  margin-top: .45rem;
+  padding: .45rem .25rem;
+  min-height: 44px;
+  border: 0;
+  border-radius: .55rem;
+  background: transparent;
   color: var(--primary);
-  font-size: 14px;
-  font-weight: 400;
+  text-align: start;
+  font-size: .94rem;
+  font-weight: 600;
+  cursor: pointer;
 }
-
-.app-shell .tutoring-thread small {
-  font-size: 12px;
-  font-weight: 400;
+.ask-context-toggle:hover { text-decoration: underline; text-underline-offset: .18em; }
+.ask-context-toggle svg, .ask-context > svg { flex: none; width: 1rem; height: 1rem; color: var(--primary); }
+.ask-context-chevron { transition: rotate .18s var(--motion-ease); }
+.ask-context-toggle[aria-expanded=true] .ask-context-chevron { rotate: 180deg; }
+.app-shell .ask-view .ask-context {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  margin: .75rem 0 0;
+  padding: 0 .68rem;
+  border: 1px solid var(--border);
+  border-radius: .65rem;
+  background: var(--background);
 }
-
-.app-shell .tutoring-thread .tutoring-message {
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 1.8;
+.app-shell .ask-view .ask-context strong { min-width: 0; font-size: .93rem; font-weight: 600; overflow-wrap: anywhere; }
+.ask-context .ask-context-toggle { flex: none; margin: 0 0 0 auto; padding-inline: .45rem; }
+.ask-context-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .8rem 1rem;
+  padding: .85rem;
+  margin: 0 0 .5rem;
+  border: 1px solid var(--border);
+  border-radius: .75rem;
 }
-
-.app-shell .tutoring-thread .teacher-reply {
-  padding: 17px 19px;
-  border-left-width: 2px;
-  border-left-color: color-mix(in srgb, var(--primary) 45%, var(--border));
-  border-radius: 0 10px 10px 0;
-  background: var(--ask-field);
+.ask-context-fields [role] { font-size: .875rem; }
+.ask-context-fields .ask-preview { justify-self: start; color: var(--primary); }
+.ask-form-footer {
+  display: flex;
+  align-items: center;
+  gap: .5rem .9rem;
+  flex-wrap: wrap;
+  margin-top: .6rem;
 }
-
-.app-shell .tutoring-thread .teacher-reply > strong {
-  color: var(--ask-heading);
-  font-size: 14px;
-  font-weight: 500;
+.ask-form-footer > button { min-height: 44px; padding-inline: 1.15rem; border-radius: 999px; font-size: .94rem; }
+.ask-status { margin: 0; font-size: .875rem; color: var(--muted-foreground); }
+.ask-status[role=alert] { color: var(--destructive); }
+.ask-history { margin-top: clamp(1.65rem, 4vw, 2.5rem); }
+.ask-history > h2 { margin: 0 0 .55rem; font-size: 1.3rem; font-weight: 670; }
+.ask-history > p { margin: .45rem 0; color: var(--muted-foreground); font-size: .97rem; }
+.app-shell .ask-view .tutoring-thread {
+  padding: 1rem 0;
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
 }
-
-@media (max-width: 700px) {
-  .app-shell .tutoring-view > h1 { font-size: 28px; margin-bottom: 18px; }
-  .app-shell .tutoring-form { padding: 20px; }
-  .app-shell .tutoring-form label { font-size: 14px; margin-bottom: 19px; }
-  .app-shell .tutoring-form :is(input, select, textarea) { font-size: 16px; padding: 12px; }
-  .app-shell .tutoring-form textarea { min-height: 170px; }
-  .app-shell .tutoring-view > h2 { font-size: 19px; }
-  .app-shell .tutoring-thread-heading > strong { font-size: 16px; }
-  .app-shell .tutoring-thread-heading > span { align-self: flex-start; }
+.app-shell .ask-view .tutoring-thread-heading { flex-direction: row; align-items: baseline; gap: .45rem 1rem; flex-wrap: wrap; }
+.ask-view .tutoring-thread-heading :is(strong, button) { min-width: 0; font-size: 1rem; font-weight: 640; overflow-wrap: anywhere; }
+.ask-view .tutoring-thread-heading button { min-height: 36px; padding: 0; color: var(--primary); text-align: start; }
+.ask-view .tutoring-thread-heading button:hover { text-decoration: underline; }
+.ask-view .tutoring-thread-heading > span, .ask-view time { color: var(--muted-foreground); font-size: .875rem; }
+.ask-view time { display: block; }
+.app-shell .ask-view .tutoring-message { margin: .45rem 0 .65rem; font-size: 1.05rem; line-height: 1.65; }
+.app-shell .ask-view .teacher-reply {
+  padding: .7rem .95rem;
+  border: 0;
+  border-inline-start: 2px solid var(--primary);
+  border-radius: .4rem;
+  background: var(--accent);
 }
-
+.ask-view .teacher-reply strong { font-size: .94rem; }
+@media (max-width: 580px) {
+  .ask-context-fields { grid-template-columns: minmax(0, 1fr); }
+}
 @media (prefers-reduced-motion: reduce) {
-  .app-shell .tutoring-form :is(input, select, textarea) { transition: none; }
+  .ask-context-chevron { transition: none; }
 }

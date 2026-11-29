@@ -24,16 +24,25 @@ import { entriesByLanguage } from "./lib/data";
 import { pageHash, readRoute, exerciseBookFromHash, readSaved, writeSaved } from "./lib/study-state";
 import { api } from "./lib/api";
 import { LoginView } from "./views/LoginView";
+import { SupervisionBar, SupervisedProfile } from './components/Supervision';
+import { isSupervision } from './lib/supervision';
 import { ProfileView } from "./views/ProfileView";
 
 
 const MISTAKE_STORAGE_KEY = "dse-physics-mistakes-v1";
 const THEME_STORAGE_KEY = "dse-physics-theme-v1";
+const studentViewPages = new Set(['home', 'bank', 'ask', 'papers', 'textbook', 'exercises', 'examples', 'mistakes']);
+const activeRoute = hash => {
+  const route = readRoute(hash);
+  return isSupervision && !studentViewPages.has(route.page) ? { page: 'home', question: '' } : route;
+};
+
 export function App() {
   const [sidebarCollapsed,setSidebarCollapsed]=useState(()=>readSaved('dse-sidebar-collapsed-v1',false)===true);
   const toggleSidebar=()=>setSidebarCollapsed(previous=>{const next=!previous;writeSaved('dse-sidebar-collapsed-v1',next);return next;});
   const [user, setUser] = useState(null);
-  const focusTimer = useFocusTimer(user?.id);
+  const focusTimer = useFocusTimer(isSupervision ? null : user?.id);
+  const [supervision, setSupervision] = useState(null);
   const [editingProfile, setEditingProfile] = useState(false);
   const [authReady, setAuthReady] = useState(false);
   const [authError, setAuthError] = useState('');
@@ -53,7 +62,9 @@ export function App() {
     try {
       const result = await api('auth/session'); setMailMode(result.mailMode);
       if (result.user) { const saved = await api('mistakes'); setMistakes(saved.mistakes); setMastered(saved.mastered || {}); }
-      rememberAccount(result.user); setUser(result.user); setAuthReady(true);
+      if (isSupervision) setSupervision({ lastQuestion: result.lastQuestion, focusMinutes: result.focusMinutes });
+      else rememberAccount(result.user);
+      setUser(result.user); setAuthReady(true);
     } catch (e) { setAuthError(e.message); }
   }
   useEffect(() => { initialize(); }, []);
@@ -69,6 +80,7 @@ export function App() {
     catch (e) { setSyncError(e.message); }
   }
   async function saveMistakes(path, body, method) {
+    if (isSupervision) return false;
     mutation.current++; progressRevision.current++; setSaving(true); setSyncError('');
     const operation = saveQueue.current.then(async () => {
       try { const result = await api(path, body, method); setMistakes(result.mistakes); setMastered(result.mastered || {}); return result; }
@@ -83,9 +95,9 @@ export function App() {
       writeSaved(MISTAKE_STORAGE_KEY, {}); setLegacy([]);
     }
   }
-  useEffect(() => { if(user?.role === 'student' && user.profileComplete) return startPageVisits(editingProfile ? 'profile' : undefined); }, [user?.id,user?.profileComplete,editingProfile]);
-  useEffect(() => { enableActivity(user?.role === 'student' && user.profileComplete); return () => enableActivity(false); }, [user?.id, user?.profileComplete]);
-  const [page, setPage] = useState(() => readRoute(location.hash).page);
+  useEffect(() => { if(!isSupervision && user?.role === 'student' && user.profileComplete) return startPageVisits(editingProfile ? 'profile' : undefined); }, [user?.id,user?.profileComplete,editingProfile]);
+  useEffect(() => { enableActivity(!isSupervision && user?.role === 'student' && user.profileComplete); return () => enableActivity(false); }, [user?.id, user?.profileComplete]);
+  const [page, setPage] = useState(() => activeRoute(location.hash).page);
   const [language, setLanguage] = useState(() => { try { const saved = localStorage.getItem("dse-physics-language-v1"); return ["eng", "chn"].includes(saved) ? saved : "chn"; } catch { return "chn"; } });
   setUiLanguage(language);
   const [dark, setDark] = useState(() => document.documentElement.classList.contains("dark"));
@@ -107,11 +119,14 @@ export function App() {
         }
         if(session.user.id!==user?.id){progressRevision.current++;location.reload();return;}
         const saved=await api('mistakes');
+        if (isSupervision && live) setSupervision(previous => previous?.lastQuestion === session.lastQuestion && previous?.focusMinutes === session.focusMinutes
+          ? previous : { lastQuestion: session.lastQuestion, focusMinutes: session.focusMinutes });
         if (!live || mutation.current || progressRevision.current!==revision) return;
         setMistakes(previous=>JSON.stringify(previous)===JSON.stringify(saved.mistakes)?previous:saved.mistakes);
         setMastered(previous=>JSON.stringify(previous)===JSON.stringify(saved.mastered||{})?previous:saved.mastered||{});
       } catch(error) {
-        if(live&&error.status===401&&progressRevision.current===revision&&!mutation.current){
+        if(live&&[401,403,404].includes(error.status)&&(isSupervision||error.status===401)&&progressRevision.current===revision&&!mutation.current){
+          if (isSupervision) setAuthError(error.message);
           progressRevision.current++;setUser(null);setMistakes({});setMastered({});setEditingProfile(false);
         }
         // Keep cached progress during a temporary connection failure.
@@ -137,16 +152,16 @@ export function App() {
   const dataReady = Boolean(window.DSE_SITE_DATA && window.DSE_TEXTBOOK_DATA && window.DSE_STATISTICS);
   const pageMotion = useRef(null);
   useContentMotion(pageMotion, `${editingProfile ? 'profile' : page}:${language}`, '', { initial: true, ready: Boolean(authReady && user?.profileComplete && dataReady) });
-  const navigate = useCallback((next, question = '', options = {}) => { setEditingProfile(false); if(next==='textbook'&&options.knowledge)setKnowledgeTarget(Number(options.knowledge)); if (next === 'ask' && readRoute(location.hash).page !== 'ask') setAskTarget(currentTeacherContext(readRoute(location.hash).page)); setPage(next); if (["exercises", "examples"].includes(next)) {setExerciseTarget(question);setExerciseBook(options.book || '');} if (next !== "papers") setPaperQuery(""); if (next === 'papers') { setPaperTarget(question); if (!question) setPaperDirectoryVersion(v => v + 1); } const hash = pageHash(next, question, options); if (location.hash !== hash) history.pushState({ page: next }, "", hash); if (!question) window.scrollTo({ top: 0, behavior: "instant" }); }, []);
-  useEffect(() => { const handler = () => { const route = readRoute(location.hash); setEditingProfile(false); setPage(route.page); if(route.page === "textbook") setKnowledgeTarget(Number(new URLSearchParams(location.hash.split("?")[1]).get("knowledge")) || null); if (["exercises", "examples"].includes(route.page)) {setExerciseTarget(route.question);setExerciseBook(exerciseBookFromHash(location.hash));} if (route.page === 'papers') { setPaperTarget(route.question || ''); if (!route.question) setPaperDirectoryVersion(v => v + 1); } }; addEventListener("popstate", handler); addEventListener('hashchange', handler); return () => { removeEventListener("popstate", handler); removeEventListener('hashchange', handler); }; }, []);
-  useEffect(() => { try { localStorage.setItem("dse-physics-language-v1", language); } catch { /* Reading remains available in private browsers. */ } document.documentElement.lang = language === "eng" ? "en" : "zh-CN"; }, [language]);
-  const toggleDark = () => { const next = !dark; setDark(next); document.documentElement.classList.toggle("dark", next); try { localStorage.setItem(THEME_STORAGE_KEY, next ? "dark" : "light"); } catch { /* Session-only preference. */ } };
+  const navigate = useCallback((next, question = '', options = {}) => { if (isSupervision && !studentViewPages.has(next)) return; setEditingProfile(false); if(next==='textbook'&&options.knowledge)setKnowledgeTarget(Number(options.knowledge)); if (!isSupervision && next === 'ask' && readRoute(location.hash).page !== 'ask') setAskTarget(currentTeacherContext(readRoute(location.hash).page)); setPage(next); if (["exercises", "examples"].includes(next)) {setExerciseTarget(question);setExerciseBook(options.book || '');} if (next !== "papers") setPaperQuery(""); if (next === 'papers') { setPaperTarget(question); if (!question) setPaperDirectoryVersion(v => v + 1); } const hash = pageHash(next, question, options); if (location.hash !== hash) history.pushState({ page: next }, "", hash); if (!question) window.scrollTo({ top: 0, behavior: "instant" }); }, []);
+  useEffect(() => { const handler = () => { const route = activeRoute(location.hash); setEditingProfile(false); setPage(route.page); if (route.page === "ask") setAskTarget(null); if(route.page === "textbook") setKnowledgeTarget(Number(new URLSearchParams(location.hash.split("?")[1]).get("knowledge")) || null); if (["exercises", "examples"].includes(route.page)) {setExerciseTarget(route.question);setExerciseBook(exerciseBookFromHash(location.hash));} if (route.page === 'papers') { setPaperTarget(route.question || ''); if (!route.question) setPaperDirectoryVersion(v => v + 1); } }; addEventListener("popstate", handler); addEventListener('hashchange', handler); return () => { removeEventListener("popstate", handler); removeEventListener('hashchange', handler); }; }, []);
+  useEffect(() => { try { if (!isSupervision) localStorage.setItem("dse-physics-language-v1", language); } catch { /* Reading remains available in private browsers. */ } document.documentElement.lang = language === "eng" ? "en" : "zh-CN"; }, [language]);
+  const toggleDark = () => { const next = !dark; setDark(next); document.documentElement.classList.toggle("dark", next); try { if (!isSupervision) localStorage.setItem(THEME_STORAGE_KEY, next ? "dark" : "light"); } catch { /* Session-only preference. */ } };
   const setMistake = (key, marked) => saveMistakes('mistakes', { key, marked }, 'PUT');
   const openPaper = (key) => { if(key.startsWith('knowledge-')){openKnowledge(Number(key.slice(10)));return;} if(key.startsWith('ex-')){navigate('examples',key);return;} if (key.startsWith('tb-')) { navigate('exercises', key); return; } lastPaper.current = key; navigate("papers", key); };
   const rememberQuestion = useCallback((key) => { track('question_view', key); lastPaper.current = key; writeSaved('dse-physics-last-question-v1', key); if(user?.id)writeSaved(`dse-last-study-${user.id}`,{key}); if (readRoute(location.hash).page === 'papers') history.replaceState({}, '', pageHash('papers', key)); }, [user?.id]);
   const openExercise = (key, book = '') => navigate("exercises", key, {book});
   useEffect(()=>{
-    if (!user?.id) return;
+    if (isSupervision || !user?.id) return;
     const key=['exercises','examples'].includes(page)?exerciseTarget:page==='papers'?paperTarget:'';
     if(key) writeSaved(`dse-last-study-${user.id}`,{key});
   },[user?.id,page,exerciseTarget,paperTarget]);
@@ -156,11 +171,72 @@ export function App() {
   const clearPaperTarget = useCallback(() => setPaperTarget(""), []);
   const clearKnowledgeTarget = useCallback(() => setKnowledgeTarget(null), []);
   const navigationPage = ['papers', 'exercises', 'examples'].includes(page) ? 'bank' : page;
-  const withLanguage = content => <>{user && <button className="top-support" type="button" onClick={()=>navigate('support')} aria-label={language==='eng'?'Technical support':'技术支持'} title={language==='eng'?'Technical support':'技术支持'}><CircleHelp aria-hidden="true" strokeWidth={1.75}/></button>}<LanguageSwitch language={language} setLanguage={setLanguage}/>{content}</>;
+  const withLanguage = content => <>{user && !isSupervision && <button className="top-support" type="button" onClick={()=>navigate('support')} aria-label={language==='eng'?'Technical support':'技术支持'} title={language==='eng'?'Technical support':'技术支持'}><CircleHelp aria-hidden="true" strokeWidth={1.75}/></button>}<LanguageSwitch language={language} setLanguage={setLanguage}/>{content}</>;
   if (page === 'admin') { location.replace('/admin.html'); return null; }
+  if (isSupervision && !user) {
+    const en = language === 'eng';
+    return withLanguage(<><SupervisionBar language={language}/><main className="supervision-unavailable">
+      {authError ? <><p role="alert">{authError}</p><Button onClick={initialize}>{en ? 'Retry' : '重试'}</Button></> :
+        <p role="status">{en ? 'Loading student view…' : '正在加载学生视角…'}</p>}
+    </main></>);
+  }
   if (!authReady) return withLanguage(<div className="account-loading"><p role={authError ? 'alert' : 'status'}>{authError || '正在加载账号…'}</p>{authError && <Button onClick={initialize}>重试连线</Button>}</div>);
   if (!user) return withLanguage(<LoginView language={language} setLanguage={setLanguage} onLogin={loggedIn} mailMode={mailMode} />);
-  if (user.role === 'student' && !user.profileComplete) return withLanguage(<MembershipProvider userId={user.id}><ProfileView logoutError={syncError} key={user.id} user={user} mistakes={mistakes} language={language} openPaper={key => { setEditingProfile(false); openPaper(key); }} openKnowledge={sequence => { setEditingProfile(false); openKnowledge(sequence); }} onSaved={next => { setUser(next); setEditingProfile(false); }} onLogout={logout} onCancel={user.profileComplete ? () => { setEditingProfile(false); navigate("home"); } : undefined} /></MembershipProvider>);
+  if (!isSupervision && user.role === 'student' && !user.profileComplete) return withLanguage(<MembershipProvider userId={user.id}><ProfileView logoutError={syncError} key={user.id} user={user} mistakes={mistakes} language={language} openPaper={key => { setEditingProfile(false); openPaper(key); }} openKnowledge={sequence => { setEditingProfile(false); openKnowledge(sequence); }} onSaved={next => { setUser(next); setEditingProfile(false); }} onLogout={logout} onCancel={user.profileComplete ? () => { setEditingProfile(false); navigate("home"); } : undefined} /></MembershipProvider>);
+  if (isSupervision && !user.profileComplete) {
+    return withLanguage(<><SupervisionBar user={user} language={language}/><main className="supervision-unavailable">
+      <SupervisedProfile user={user} language={language} focusMinutes={supervision?.focusMinutes ?? 0}/>
+    </main></>);
+  }
   if (!dataReady) return withLanguage(<div className="fatal-state">Study data could not be loaded.</div>);
-  return withLanguage(<MembershipProvider userId={user.id}><div className={cn("app-shell active-interface",sidebarCollapsed&&"sidebar-collapsed")}><a className="skip-link" href="#main-content" onClick={(e) => { e.preventDefault(); document.getElementById("main-content")?.focus(); }}>{"跳至主要内容"}</a><Sidebar collapsed={sidebarCollapsed} toggleCollapsed={toggleSidebar} focusTimer={focusTimer} page={navigationPage} navigate={navigate} dark={dark} toggleDark={toggleDark} language={language} mistakeCount={Object.keys(mistakes).length} /><div className="app-main"><Topbar user={user} onSelectQuestion={openPaper} language={language} setLanguage={setLanguage} submitSearch={submitSearch} page={page} /><div className="account-bar"><MembershipStatus/><LearningTour key={user.id} userId={user.id} page={editingProfile?'profile':page} language={language} navigate={navigate}/>{user.avatarUrl && <img className="account-avatar" src={user.avatarUrl} alt="我的头像" />}<span>{user.role === "admin" ? "开发者" : user.nickname || user.email}</span>{user.role === "student" && <button data-tour="profile-settings" className="account-settings" disabled={saving} onClick={() => setEditingProfile(true)}><Settings aria-hidden="true" />个人设置</button>}{saving && <span role="status">正在保存…</span>}{user.role === "admin" && <button onClick={() => navigate("admin")}>统计后台</button>}{user.role === "admin" && <button disabled={saving} onClick={logout}>退出登录</button>}</div><main data-tour="page-root" data-tour-page={editingProfile?'profile':page} id="main-content" tabIndex={-1} className="content" ref={pageMotion} data-motion-surface="page">{editingProfile ? <ProfileView embedded logoutError={syncError} user={user} language={language} onSaved={next=>{setUser(next);setEditingProfile(false);}} onLogout={logout} onCancel={()=>setEditingProfile(false)}/> : <><PomodoroView timer={focusTimer} language={language} visible={page === "focus"} />{syncError && <p className="account-error" role="alert">{syncError}</p>}{legacy.length > 0 && user.role === 'student' && <div className="import-banner"><span>此浏览器有 {legacy.length} 道旧错题。确认属于自己后，可导入目前账号。</span><Button disabled={saving} onClick={importLegacy}>导入我的错题</Button><Button variant="ghost" onClick={() => setLegacy([])}>稍后处理</Button></div>}<StudyPages page={page} navigate={navigate} user={user} askTarget={askTarget} language={language} openPaper={openPaper} openKnowledge={openKnowledge} mastered={mastered} mistakes={mistakes} openExercise={openExercise} exerciseBook={exerciseBook} exerciseTarget={exerciseTarget} saving={saving} setProgress={setProgress} setMistake={setMistake} paperDirectoryVersion={paperDirectoryVersion} paperTarget={paperTarget} clearPaperTarget={clearPaperTarget} paperQuery={paperQuery} rememberQuestion={rememberQuestion} knowledgeTarget={knowledgeTarget} clearKnowledgeTarget={clearKnowledgeTarget} bankQuery={bankQuery} saveMistakes={saveMistakes}/></>}</main></div><FocusCountdown mobile timer={focusTimer} language={language} onOpen={() => navigate("focus")} /><MobileNavigation page={navigationPage} language={language} navigate={navigate}/></div></MembershipProvider>);
+  return withLanguage(<MembershipProvider userId={user.id}>
+    <div className={cn('app-shell', 'active-interface', sidebarCollapsed && 'sidebar-collapsed', isSupervision && 'supervision-view')}>
+      <a className="skip-link" href="#main-content" onClick={e => { e.preventDefault(); document.getElementById('main-content')?.focus(); }}>跳至主要内容</a>
+      <Sidebar collapsed={sidebarCollapsed} toggleCollapsed={toggleSidebar} focusTimer={focusTimer} page={navigationPage}
+        navigate={navigate} dark={dark} toggleDark={toggleDark} language={language} mistakeCount={Object.keys(mistakes).length}/>
+      <div className="app-main">
+        {isSupervision && <SupervisionBar user={user} language={language}/>}
+        <Topbar user={user} onSelectQuestion={openPaper} language={language} setLanguage={setLanguage} submitSearch={submitSearch} page={page}/>
+        <div className="account-bar">
+          <MembershipStatus/>
+          {!isSupervision && <LearningTour key={user.id} userId={user.id} page={editingProfile ? 'profile' : page} language={language} navigate={navigate}/>}
+          {user.avatarUrl && <img className="account-avatar" src={user.avatarUrl} alt={isSupervision ? '' : '我的头像'}/>}
+          {!isSupervision && <span>{user.role === 'admin' ? '开发者' : user.nickname || user.email}</span>}
+          {user.role === 'student' && <button data-tour="profile-settings" className="account-settings" disabled={saving}
+            onClick={() => setEditingProfile(value => isSupervision ? !value : true)}>
+            <Settings aria-hidden="true"/>
+            {isSupervision
+              ? (editingProfile ? (language === 'eng' ? 'Back to study' : '返回学习') : (language === 'eng' ? 'View profile' : '查看资料'))
+              : '个人设置'}
+          </button>}
+          {saving && <span role="status">正在保存…</span>}
+          {user.role === 'admin' && <button onClick={() => navigate('admin')}>统计后台</button>}
+          {user.role === 'admin' && <button disabled={saving} onClick={logout}>退出登录</button>}
+        </div>
+        <main data-tour="page-root" data-tour-page={editingProfile ? 'profile' : page} id="main-content"
+          tabIndex={-1} className="content" ref={pageMotion} data-motion-surface="page">
+          {editingProfile ? isSupervision
+            ? <SupervisedProfile user={user} language={language} focusMinutes={supervision?.focusMinutes ?? 0}/>
+            : <ProfileView embedded logoutError={syncError} user={user} language={language}
+                onSaved={next => { setUser(next); setEditingProfile(false); }} onLogout={logout} onCancel={() => setEditingProfile(false)}/>
+            : <>
+                {!isSupervision && <PomodoroView timer={focusTimer} language={language} visible={page === 'focus'}/>}
+                {syncError && <p className="account-error" role="alert">{syncError}</p>}
+                {!isSupervision && legacy.length > 0 && user.role === 'student' && <div className="import-banner">
+                  <span>此浏览器有 {legacy.length} 道旧错题。确认属于自己后，可导入目前账号。</span>
+                  <Button disabled={saving} onClick={importLegacy}>导入我的错题</Button><Button variant="ghost" onClick={() => setLegacy([])}>稍后处理</Button>
+                </div>}
+                <StudyPages lastQuestion={supervision?.lastQuestion} page={page} navigate={navigate} user={user} askTarget={askTarget}
+                  language={language} openPaper={openPaper} openKnowledge={openKnowledge} mastered={mastered} mistakes={mistakes}
+                  openExercise={openExercise} exerciseBook={exerciseBook} exerciseTarget={exerciseTarget} saving={saving}
+                  setProgress={setProgress} setMistake={setMistake} paperDirectoryVersion={paperDirectoryVersion} paperTarget={paperTarget}
+                  clearPaperTarget={clearPaperTarget} paperQuery={paperQuery} rememberQuestion={rememberQuestion} knowledgeTarget={knowledgeTarget}
+                  clearKnowledgeTarget={clearKnowledgeTarget} bankQuery={bankQuery} saveMistakes={saveMistakes}/>
+              </>}
+        </main>
+      </div>
+      {!isSupervision && <FocusCountdown mobile timer={focusTimer} language={language} onOpen={() => navigate('focus')}/>}
+      <MobileNavigation page={navigationPage} language={language} navigate={navigate}/>
+    </div>
+  </MembershipProvider>);
 }

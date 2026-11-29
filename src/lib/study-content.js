@@ -1,3 +1,4 @@
+import { studyApiUrl } from './supervision.js';
 import { MEMBERSHIP_ENABLED } from './access-policy.js';
 import { loadExercise, clearExerciseCache } from './textbook-exercises.js';
 import { loadExample } from './textbook-examples.js';
@@ -7,7 +8,7 @@ export function clearStudyCache() { cache.clear(); }
 export const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 export async function loadStudyQuestion(id, language) {
-  const response=await fetch(`/api/content/question?${new URLSearchParams({id,language})}`,{credentials:'same-origin',cache:'no-store'});
+  const response=await fetch(studyApiUrl(`content/question?${new URLSearchParams({id,language})}`),{credentials:'same-origin',cache:'no-store'});
   if(!response.ok) throw new Error(response.status===429?'请求过于频繁，请稍后重试。':'Study content could not be loaded');
   return response.json();
 }

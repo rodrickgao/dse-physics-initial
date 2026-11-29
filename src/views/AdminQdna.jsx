@@ -1,12 +1,44 @@
-import {useEffect,useState} from 'react';
+import {useEffect,useRef,useState} from 'react';
 import {adminApi as api} from '../lib/admin-api';
 
-export function AdminWeeklyPreview({studentId,language,revision}) {
- const en=language==='eng',[data,setData]=useState(null),[busy,setBusy]=useState(false),[error,setError]=useState('');
- useEffect(()=>{setData(null);setError('');},[studentId,language,revision]);
- async function load(){setBusy(true);setError('');try{setData(await api(`admin/learning/weekly?${new URLSearchParams({studentId,language})}`));}catch(e){setError(e.message);}finally{setBusy(false);}}
- return <section><button disabled={busy} onClick={load}>{busy?(en?'Loading…':'加载中…'):(en?'Preview weekly report':'预览本周周报')}</button>{error&&<p role="alert">{error}</p>}{data&&<details open><summary>{data.email.subject}</summary><div className="qdna-weekly-preview">{data.email.text}</div></details>}</section>;
+export function AdminWeeklyPreview({ studentId, language, revision }) {
+  const en = language === 'eng';
+  const [data, setData] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const sequence = useRef(0);
+  useEffect(() => {
+    setData(null);
+    setBusy(false);
+    setError('');
+    return () => { sequence.current += 1; };
+  }, [studentId, language, revision]);
+
+  async function load() {
+    const request = ++sequence.current;
+    setBusy(true);
+    setError('');
+    try {
+      const result = await api(`admin/learning/weekly?${new URLSearchParams({ studentId, language })}`);
+      if (request === sequence.current) setData(result);
+    } catch (err) {
+      if (request === sequence.current) setError(err.message);
+    } finally {
+      if (request === sequence.current) setBusy(false);
+    }
+  }
+
+  return <section className="admin-weekly-mail">
+    <button disabled={busy} onClick={load}>{busy ? (en ? 'Loading…' : '加载中…') : (en ? 'Preview weekly report' : '预览本周周报')}</button>
+    {error && <p role="alert">{error}</p>}
+    {data && <details open>
+      <summary>{data.email.subject}</summary>
+      <iframe className="admin-email-frame" title={en ? 'Weekly report email preview' : '周报邮件排版预览'} sandbox="" srcDoc={data.email.html}/>
+      <details className="admin-email-plain"><summary>{en ? 'Plain text' : '纯文本版本'}</summary><div className="qdna-weekly-preview">{data.email.text}</div></details>
+    </details>}
+  </section>;
 }
+
 export function AdminQdnaOverview({language='chn',revision}) {
  const en=language==='eng',[type,setType]=useState('questions'),[offset,setOffset]=useState(0),[data,setData]=useState(null),[error,setError]=useState(''),[retry,setRetry]=useState(0);
  useEffect(()=>{let live=true;setData(null);setError('');api(`admin/learning/overview?${new URLSearchParams({language,type,offset,limit:20})}`).then(r=>{if(live)setData(r);}).catch(e=>{if(live)setError(e.message);});return()=>{live=false;};},[language,type,offset,revision,retry]);

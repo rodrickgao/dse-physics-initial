@@ -1,34 +1,82 @@
-import { readFileSync } from 'node:fs';
-const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-// Presentation only: the shared learning service supplies analysis and rankings.
-export function qdnaWeeklyEmail({from,to,report}) {
- const en=report.language==='eng',pick=(zh,english)=>en?english:zh;
- const subject=pick('你的 DDPhysics 学习周报','Your DDPhysics weekly report');
- const date=t=>new Date(t).toLocaleDateString(en?'en-HK':'zh-CN',{timeZone:'Asia/Hong_Kong'});
- const period=`${date(report.start)} – ${date(report.end)}`,url=path=>new URL(path,'https://ddphysics.com').href;
- const activity=pick(`本周新增已掌握：${report.activity.newly_mastered} 题；新增错题：${report.activity.newly_wrong} 题。`,`Newly mastered: ${report.activity.newly_mastered}; newly added to Wrong Book: ${report.activity.newly_wrong}.`);
- const note=pick('根据你目前的错题标记整理。','Based on your current mistake marks.');
- const emptyFocus=pick('暂无待复习知识点，继续学习吧。','No topics currently qualify for review. Keep marking questions as you learn.');
- const emptyQuestions=report.recommendations_trial_only?pick('必修一推荐免费；其他章节推荐为会员专享。可先标记必修一错题。','Compulsory 1 recommendations are free; other chapters require membership. Start by marking Compulsory 1 mistakes.'):report.recommendations_locked?pick('会员专享 · 智能推荐练习','Members only · Recommended practice'):report.personalized?pick('暂时没有匹配的新题，可回网站复习错题。','No matching new questions remain. You can review saved mistakes on the site.'):pick('相关标记数据不足，暂不提供个性化推荐。可先浏览题库并标记已掌握题目和错题。','There is not enough related marking data for personalised recommendations yet. Browse the question bank and mark mastered questions and mistakes.');
- const focus=report.focus_areas.map(r=>r.name);
- const questions=report.recommended_questions.map(q=>`${q.question_title} · ${q.primary_knowledge?.name || q.chapter || ''}\n${url(q.question_url)}`);
- const headings=[pick('本周学习记录','This week'),pick('需要复习的知识点','Topics to review'),pick('对应练习','Practice questions'),pick('进入错题库','Open Mistake Book')];
- const text=[subject,period,`${report.name},`,headings[0],activity,headings[1],focus.join('\n')||emptyFocus,note,headings[2],questions.join('\n\n')||emptyQuestions,headings[3],url('/#mistakes')].filter(Boolean).join('\n\n');
- const heading = label => `<h2 style="margin:0 0 16px;font-size:18px;line-height:26px;color:#172d4d;font-weight:700">${label}</h2>`;
- const muted = value => `<p style="margin:0;color:#697a90;font-size:14px;line-height:24px">${escape(value)}</p>`;
- const html=`<!doctype html><html lang="${en?'en':'zh-CN'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>${subject}</title><style>body,table,td,a{-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%}table{border-collapse:collapse}a:focus-visible{outline:2px solid #245dcc;outline-offset:3px}@media only screen and (max-width:480px){.outer{padding:12px 8px!important}.pad{padding-left:22px!important;padding-right:22px!important}.title{font-size:26px!important}.stat{font-size:30px!important}}</style></head>
- <body style="margin:0;padding:0;background:#f1f4f9;color:#223650;font-family:Arial,'Microsoft YaHei',sans-serif">
- <div style="display:none;font-size:1px;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;mso-hide:all">${escape(pick('回顾本周学习，找到下一步复习重点。','Your week in review, and what to practise next.'))}</div>
- <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#f1f4f9"><tr><td class="outer" align="center" style="padding:32px 12px">
- <!--[if mso]><table role="presentation" width="600"><tr><td><![endif]-->
- <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border:1px solid #e2e8f1">
- <tr><td class="pad" bgcolor="#173f87" style="padding:28px 36px;color:#ffffff"><table role="presentation" width="100%"><tr><td style="font-size:22px;font-weight:700;letter-spacing:-.5px;color:#ffffff"><img src="cid:signature@ddphysics.com" alt="${en?'ddphysics':'高多多物理'}" width="190" style="display:block;width:190px;max-width:100%;height:auto;border:0;background:#173f87"/></td><td align="right" style="font-size:11px;letter-spacing:1.5px;color:#c9dbfa">${pick('学习周报','WEEKLY REVIEW')}</td></tr></table></td></tr>
- <tr><td class="pad" style="padding:30px 36px 24px">${report.preview?`<p style="margin:0 0 14px;font-size:12px;color:#79879b">${pick('示例预览 · 非真实学生数据','Sample preview · not real student data')}</p>`:''}<p style="margin:0 0 10px;font-size:13px;color:#6c7e96">${escape(period)}</p><h1 class="title" style="margin:0 0 12px;font-size:30px;line-height:1.35;letter-spacing:-.5px;color:#172d4d">${pick('你的本周学习回顾','Your week in physics.')}</h1><p style="margin:0;font-size:15px;line-height:25px;color:#61728a">${escape(report.name)}${pick('，这是你的学习回顾。',' — here is your learning review.')}</p></td></tr>
- <tr><td class="pad" style="padding:0 36px 28px">${heading(headings[0])}<table role="presentation" width="100%"><tr><td width="48%" bgcolor="#edf7f2" style="padding:20px 16px;border-radius:10px"><p class="stat" style="margin:0 0 6px;font-size:36px;line-height:40px;font-weight:700;color:#237353">${report.activity.newly_mastered}</p><p style="margin:0;font-size:13px;line-height:20px;color:#416c5c">${pick('新标记已掌握','Newly marked mastered')}</p></td><td width="4%"></td><td width="48%" bgcolor="#fff2f1" style="padding:20px 16px;border-radius:10px"><p class="stat" style="margin:0 0 6px;font-size:36px;line-height:40px;font-weight:700;color:#bb5355">${report.activity.newly_wrong}</p><p style="margin:0;font-size:13px;line-height:20px;color:#8c6568">${pick('新加入错题库','Newly saved mistakes')}</p></td></tr></table></td></tr>
- <tr><td class="pad" style="padding:0 36px"><table role="presentation" width="100%"><tr><td style="border-top:1px solid #e8edf4;padding:26px 0">${heading(headings[1])}${focus.length?focus.map((name,i)=>`<p style="margin:0 0 10px;font-size:16px;line-height:26px;color:#223650"><span style="color:#8a9bb2;font-size:13px">0${i+1}&nbsp;&nbsp;</span>${escape(name)}</p>`).join(''):muted(emptyFocus)}<p style="margin:12px 0 0;font-size:12px;line-height:20px;color:#8491a3">${note}</p></td></tr></table></td></tr>
- <tr><td class="pad" style="padding:0 36px 28px">${heading(headings[2])}${questions.length?`<table role="presentation" width="100%">${report.recommended_questions.map(q=>`<tr><td style="border-bottom:1px solid #e8edf4"><a href="${escape(url(q.question_url))}" style="display:block;padding:14px 0;color:#245dcc;text-decoration:none;font-size:15px;line-height:24px"><strong>${escape(q.question_title)}</strong><br><span style="font-size:13px;color:#697a90">${escape(q.primary_knowledge?.name || q.chapter || '')}</span></a></td><td width="28" align="right" style="border-bottom:1px solid #e8edf4"><a href="${escape(url(q.question_url))}" aria-label="${escape(q.question_title)}" style="font-size:22px;color:#245dcc;text-decoration:none">&#8594;</a></td></tr>`).join('')}</table>`:muted(emptyQuestions)}</td></tr>
- <tr><td class="pad" style="padding:0 36px 34px"><table role="presentation" width="100%"><tr><td align="center" bgcolor="#245dcc" style="border-radius:8px;mso-padding-alt:14px 24px"><a href="${escape(url('/#mistakes'))}" style="display:block;padding:14px 24px;font-size:16px;line-height:24px;font-weight:700;color:#ffffff;text-decoration:none;border-radius:8px">${headings[3]}</a></td></tr></table></td></tr>
- </table><!--[if mso]></td></tr></table><![endif]--><p style="margin:20px 0 0;font-size:12px;line-height:20px;color:#8a97aa">DDPhysics &nbsp;·&nbsp; ${pick('让每一道错题，都有下一步。','A next step for every mistake.')}</p>
- </td></tr></table></body></html>`;
- return {from,to,subject,html,text,attachments:[{filename:`signature-${en?'eng':'chn-blue'}.png`,content:readFileSync(new URL(`../assets/brand/signature-${en?'eng':'chn-blue'}.png`,import.meta.url)),contentType:'image/png',cid:'signature@ddphysics.com',contentDisposition:'inline'}]};
+import { emailBrandAttachment, emailButton, emailLayout, emailMetrics, escapeEmail } from './email/layout.mjs';
+
+const site = 'https://ddphysics.com';
+const historyUrl = site + '/#mistakes';
+const heading = label => `<h2 style="margin:0 0 9px;color:#182642;font-size:19px;line-height:27px;font-weight:700;">${escapeEmail(label)}</h2>`;
+const muted = value => `<p style="margin:0;color:#4f607a;font-size:14px;line-height:23px;">${escapeEmail(value)}</p>`;
+
+function practiceUrl(path) {
+  try {
+    const url = new URL(path, site);
+    if (url.origin === site) return url.href;
+  } catch { /* Keep malformed recommendation links within the site. */ }
+  return site + '/#bank';
+}
+
+function reviewRows(items) {
+  return `<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">${items.map(({ title, detail, url }, i) =>
+    `<tr><td style="padding:11px 0;${i ? 'border-top:1px solid #e9eef5;' : ''}"><div style="font-size:15px;line-height:23px;font-weight:650;color:#182642;">${url
+      ? `<a href="${escapeEmail(url)}" style="color:#2458bf;text-decoration:underline;">${escapeEmail(title)}</a>`
+      : escapeEmail(title)}</div>${detail ? muted(detail) : ''}</td></tr>`).join('')}</table>`;
+}
+
+function weeklySection(label, body) {
+  return `<tr><td class="mail-gutter" style="padding:21px 30px;border-top:1px solid #e9eef5;">${heading(label)}${body}</td></tr>`;
+}
+
+export function renderWeeklyEmail({ from, to, en = false, subject, title, period, name, preview, stats, sections, action, href = historyUrl }) {
+  const preheader = stats.map(({ label, value }) => `${label} ${value}`).join(' · ');
+  const content = `<tr><td class="mail-gutter" bgcolor="#f7f9fe" style="padding:24px 30px 26px;">
+${preview ? `<p style="margin:0 0 8px;color:#4f607a;font-size:13px;line-height:19px;">${en ? 'Sample data' : '示例数据'}</p>` : ''}
+<p style="margin:0 0 5px;color:#4f607a;font-size:14px;line-height:22px;">${escapeEmail(period)}</p>
+<h1 class="mail-title" style="margin:0;color:#16264b;font-size:33px;line-height:41px;font-weight:700;">${escapeEmail(title)}</h1>
+${name ? `<p style="margin:8px 0 17px;color:#4f607a;font-size:15px;line-height:23px;">${escapeEmail(name)}${en ? ', here is your week in review.' : '，这是你的学习记录。'}</p>` : ''}
+${emailMetrics(stats.slice(0, 2))}
+${stats.length > 2 ? `<div style="height:12px;line-height:12px;">&nbsp;</div>${emailMetrics(stats.slice(2))}` : ''}
+</td></tr>
+${sections.map(({ label, items, empty }) => weeklySection(label, items.length ? reviewRows(items) : muted(empty))).join('')}
+<tr><td class="mail-gutter" style="padding:18px 30px 25px;border-top:1px solid #e9eef5;">${emailButton(action, href)}</td></tr>`;
+  const text = [
+    subject, period, name, stats.map(({ label, value }) => `${label}${en ? ': ' : '：'}${value}`).join('\n'),
+    ...sections.map(({ label, items, empty }) => label + '\n' + (items.length
+      ? items.map(({ title: rowTitle, detail, url }) => [rowTitle, detail, url].filter(Boolean).join('\n')).join('\n\n') : empty)),
+    action + '\n' + href,
+  ].filter(Boolean).join('\n\n');
+  return { from, to, subject, text, html: emailLayout({ language: en ? 'en' : 'zh-CN', subject, preheader, content }), attachments: [emailBrandAttachment()] };
+}
+
+// The learning service owns the metrics and rankings. This template only presents them.
+export function qdnaWeeklyEmail({ from, to, report }) {
+  const en = report.language === 'eng';
+  const pick = (zh, english) => en ? english : zh;
+  const formatter = new Intl.DateTimeFormat(en ? 'en-HK' : 'zh-CN', { timeZone: 'Asia/Hong_Kong', year: 'numeric', month: 'short', day: 'numeric' });
+  const period = formatter.formatRange(new Date(report.start), new Date(report.end));
+  const emptyPractice = report.recommendations_trial_only
+    ? pick('先标记必修一的错题，即可获得必修一的练习推荐。', 'Mark mistakes in Compulsory 1 to get practice recommendations for that book.')
+    : report.recommendations_locked
+      ? pick('个性化练习为会员专享。', 'Personalised practice is available to members.')
+      : report.personalized
+        ? pick('暂时没有匹配的新题，可以先复习错题。', 'You can review your saved mistakes while you wait for new matches.')
+        : pick('多标记一些题目后，周报会提供个性化练习。', 'Mark more questions to get personalised practice.');
+  return renderWeeklyEmail({
+    from, to, en, period, preview: report.preview, name: report.name,
+    subject: pick('你的 DDPhysics 学习周报', 'Your DDPhysics weekly report'),
+    title: pick('物理学习周报', 'Your week in physics'),
+    stats: [
+      { label: pick('本周新增已掌握', 'Newly mastered'), value: report.activity.newly_mastered },
+      { label: pick('新增错题', 'New mistakes'), value: report.activity.newly_wrong },
+    ],
+    sections: [
+      { label: pick('复习重点', 'Topics to review'),
+        items: report.focus_areas.map(topic => ({ title: topic.name, detail: topic.chapter })),
+        empty: pick('本周暂无需要优先复习的知识点。', 'No topics are currently flagged for review.') },
+      { label: pick('下一步练习', 'Practice next'),
+        items: report.recommended_questions.map(question => ({
+          title: question.question_title, detail: question.primary_knowledge?.name || question.chapter,
+          url: practiceUrl(question.question_url),
+        })),
+        empty: emptyPractice },
+    ],
+    action: pick('打开错题库', 'Open Mistake Book'),
+  });
 }

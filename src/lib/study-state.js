@@ -1,3 +1,4 @@
+import { isSupervision } from './supervision.js';
 import { MEMBERSHIP_ENABLED } from './access-policy.js';
 export const PRIMARY_YEAR = 2012;
 export const PAGES = ['home', 'support', 'bank', 'ask', 'papers', 'textbook', 'exercises', 'examples', 'mistakes', 'focus', 'membership', 'payment', 'receipt', 'activating', 'member-success', 'admin'].filter(page=>MEMBERSHIP_ENABLED||!['membership','payment','receipt','activating','member-success'].includes(page));
@@ -19,10 +20,12 @@ export function pageHash(page, question = '', options = {}) {
 }
 
 export function readSaved(key, fallback) {
+  if (isSupervision) return fallback;
   try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
 }
 
 export function writeSaved(key, value) {
+  if (isSupervision) return false;
   try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; }
 }
 

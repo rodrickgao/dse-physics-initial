@@ -1,0 +1,171 @@
+:root {
+  --admin-ink: #18263e;
+  --admin-subtle: #4c5f7c;
+  --admin-rule: #dfe6f1;
+  --admin-surface: #fff;
+  --admin-selected: #eaf1ff;
+  color: var(--admin-ink);
+  background: #f5f7fc;
+  font: 1rem/1.55 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei UI", sans-serif;
+}
+body { font-family: inherit; }
+.management-shell { grid-template-columns: 13.5rem minmax(0, 1fr); }
+.management-shell > aside {
+  gap: .75rem;
+  padding: 1.25rem .9rem;
+  border-inline-end: 1px solid var(--admin-rule);
+  background: var(--admin-surface);
+  color: var(--admin-ink);
+}
+.management-shell .admin-brand { width: fit-content; margin: 0 .65rem 1rem; border-radius: .5rem; }
+.management-shell .admin-brand .signature-logo,
+.admin-login .signature-logo { width: 8rem; height: auto; filter: none; }
+.management-shell .admin-page-nav { display: grid; gap: .22rem; }
+.management-shell .admin-page-nav button {
+  display: flex;
+  align-items: center;
+  gap: .68rem;
+  min-height: 44px;
+  padding: .6rem .65rem;
+  background: transparent;
+  color: var(--admin-subtle);
+  font-size: .94rem;
+  font-weight: 550;
+}
+.management-shell .admin-page-nav button:hover,
+.management-shell .admin-page-nav button.active { background: var(--admin-selected); color: #24498f; }
+.management-shell .admin-page-nav button.active { font-weight: 690; }
+.admin-page-nav svg { flex: none; width: 1.1rem; height: 1.1rem; }
+.admin-nav-count {
+  margin-inline-start: auto;
+  min-width: 1.5rem;
+  padding: .1rem .3rem;
+  border-radius: 999px;
+  background: #fbe9eb;
+  color: #9b283e;
+  text-align: center;
+  font-size: .8rem;
+  font-variant-numeric: tabular-nums;
+}
+.admin-page-select { display: none; }
+.management-shell .sidebar-bottom { gap: .15rem; padding-top: 1rem; border-top: 1px solid var(--admin-rule); }
+.management-shell .sidebar-bottom :is(a, button) {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  width: fit-content;
+  padding: .45rem .65rem;
+  border-radius: .55rem;
+  color: var(--admin-subtle);
+  font-size: .9rem;
+  font-weight: 550;
+}
+.management-shell .sidebar-bottom :is(a, button):hover { background: var(--admin-selected); }
+body .management-shell > main { max-width: 92rem; padding: 3.7rem clamp(1.3rem, 3.5vw, 3.5rem) 3rem; }
+.management-shell > main > header { margin: 0 0 1.55rem; gap: .75rem; }
+.management-shell > main > header > h1,
+.admin-login h1 { font-size: clamp(2rem, 4.2vw, 3.25rem); font-weight: 710; line-height: 1.08; letter-spacing: -.045em; }
+.management-shell > main > header > button { min-height: 44px; padding: .5rem .85rem; border-radius: 999px; font-size: .93rem; }
+.management-shell .panel { border-color: var(--admin-rule); border-radius: 1.05rem; }
+.management-shell .admin-overview-students {
+  padding: clamp(1rem, 2.4vw, 1.7rem);
+  border: 1px solid #263f79;
+  border-radius: 1.25rem;
+  background: radial-gradient(ellipse at 100% 0, #284982, transparent 70%), #111f3e;
+  color: #f3f7ff;
+}
+.admin-overview-students > h2 { font-size: 1.18rem; font-weight: 680; }
+.admin-overview-students > .metrics {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .55rem;
+  margin: .9rem 0 0;
+}
+.admin-overview-students > .metrics > div { padding: .78rem .9rem; border-color: #7896d44a; border-radius: .7rem; background: #a8bde722; }
+.admin-overview-students .metrics span { color: #e6edff; font-size: .93rem; line-height: 1.35; }
+.admin-overview-students .metrics strong { margin-top: .18rem; font-size: clamp(1.65rem, 4vw, 2.5rem); font-variant-numeric: tabular-nums; }
+.management-shell :is(a, button, select) { transition: color .18s ease, background-color .18s ease, border-color .18s ease; }
+body .admin-login {
+  width: min(100%, 32rem);
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: 4.5rem 1.1rem 2rem;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+}
+.admin-login form { display: grid; gap: 1rem; padding: clamp(1.4rem, 5vw, 2.5rem); border-radius: 1.3rem; }
+.admin-login h1 { margin-block: .15rem .4rem; font-size: clamp(1.85rem, 5vw, 2.45rem); }
+.admin-login form :is(button, a) { margin: 0; }
+.admin-login form button { border-radius: 999px; }
+.admin-login form a { min-height: 44px; display: grid; place-items: center; }
+@media (max-width: 850px) {
+  .management-shell { grid-template-columns: minmax(0, 1fr); }
+  body .management-shell > aside {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: .6rem .5rem;
+    padding: .76rem 3.75rem .76rem 1rem;
+    border: 0;
+    border-bottom: 1px solid var(--admin-rule);
+  }
+  .management-shell .admin-brand { margin: 0; }
+  .management-shell .admin-brand .signature-logo { width: min(100%, 7rem); max-width: none; }
+  .management-shell .admin-page-nav { display: none; }
+  .admin-page-select {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr);
+    position: relative;
+    margin-right: -2.75rem;
+  }
+  .admin-page-select > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .admin-page-select select { min-height: 44px; padding: .45rem 2rem .45rem .65rem; appearance: none; border-color: var(--admin-rule); border-radius: .65rem; font-size: 1rem; }
+  .admin-page-select svg { position: absolute; right: .65rem; top: .85rem; width: 1rem; height: 1rem; color: var(--admin-subtle); pointer-events: none; }
+  .management-shell .sidebar-bottom { display: flex; flex-wrap: nowrap; grid-column: 2; grid-row: 1; margin: 0; padding: 0; border: 0; }
+  .management-shell .sidebar-bottom :is(a, button) { padding-inline: .4rem; font-size: .84rem; white-space: nowrap; }
+  body .management-shell > main { padding: 1.4rem 1rem 2rem; }
+}
+@media (max-width: 520px) {
+  .admin-overview-students > .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .management-shell :is(a, button, select) { transition: none; }
+}
+
+.admin-student-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
+.admin-student-actions button, .admin-student-view-link {
+  min-height: 40px;
+  max-width: 100%;
+  padding: .42rem .68rem;
+  border-radius: .6rem;
+  font-size: .9rem;
+  font-weight: 620;
+}
+.admin-student-view-link {
+  display: inline-flex;
+  align-items: center;
+  color: #24498f;
+  background: var(--admin-selected);
+  text-decoration: none;
+}
+.admin-student-view-link:hover { text-decoration: underline; text-underline-offset: .15em; }
+
+.admin-weekly-mail > details { margin-top: .85rem; }
+.admin-email-frame {
+  display: block;
+  width: 100%;
+  height: min(43rem, 73vh);
+  min-height: 20rem;
+  margin-top: .8rem;
+  border: 1px solid var(--admin-rule);
+  border-radius: .7rem;
+  background: #f3f6fb;
+}
+.admin-email-plain { margin: .75rem 0 1rem; }

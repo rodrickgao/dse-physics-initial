@@ -1,3 +1,4 @@
+import { isSupervision } from '../lib/supervision';
 import { exerciseNumber } from '../lib/exercise-numbering';
 import { QuestionMarks } from '../components/QuestionMarks';
 import { readerStage, isReaderReturn } from '../lib/reader-return';
@@ -80,7 +81,7 @@ export function ExercisesView({ mastered = {}, mistakes = {}, setProgress, setMi
       {book && <><ChevronRight/><button onClick={() => selectLevel('chapters')}>{book.title}</button></>}
       {chapter && <><ChevronRight/><button onClick={() => chooseChapter(chapter.id)}>{chapterLabel(chapter)}</button></>}
     </nav>
-    <div className="view-heading exercise-page-heading">{!targetKey && <h1>{en ? 'Textbook exercises' : '课本习题'}</h1>}{targetKey && <div className="exercise-chapter-progress"><Button variant={chapterMastered ? 'secondary' : 'outline'} disabled={saving || !siblings.length} aria-pressed={chapterMastered} onClick={() => setProgress(siblings, chapterMastered ? 'clear' : 'mastered')}><Check/>{chapterMastered ? (en ? 'Chapter mastered' : '本章已掌握') : (en ? 'Master this chapter' : '标记本章已掌握')}</Button></div>}</div></div>
+    <div className="view-heading exercise-page-heading">{!targetKey && <h1>{en ? 'Textbook exercises' : '课本习题'}</h1>}{targetKey && !isSupervision && <div className="exercise-chapter-progress"><Button variant={chapterMastered ? 'secondary' : 'outline'} disabled={saving || !siblings.length} aria-pressed={chapterMastered} onClick={() => setProgress(siblings, chapterMastered ? 'clear' : 'mastered')}><Check/>{chapterMastered ? (en ? 'Chapter mastered' : '本章已掌握') : (en ? 'Master this chapter' : '标记本章已掌握')}</Button></div>}</div></div>
 
     {!targetKey && <input className="example-search" type="search" value={query} onChange={e=>setQuery(e.target.value)} aria-label={en?'Search exercises':'搜索习题'} placeholder={en?'Describe a topic, situation or method':'描述知识点、情境或解题方法'}/>}
     {error ? <Card className="exercise-message"><p role="alert">{en ? 'Unable to load exercises.' : '暂时无法加载习题。'}</p><Button onClick={() => setRevision(v => v + 1)}>{en ? 'Retry' : '重试'}</Button></Card>
@@ -94,14 +95,14 @@ export function ExercisesView({ mastered = {}, mistakes = {}, setProgress, setMi
         </aside>
       </div>
       <article className="question-card exercise-reader" key={`${language}:${targetKey}`}>
-        <div className="reader-utilities"><SearchReturn language={language} questionKey={targetKey}/></div><header className="question-header" id="current-question" tabIndex={-1}><div><p>{chapter && chapterLabel(chapter)} · {chapter?.title}</p><h2>Q{exerciseNumber(selected?.id)}</h2></div><div className="question-header-actions"><Button variant="outline" onClick={onAsk}>{en ? "Ask about this question" : "问这道题"}</Button>
+        <div className="reader-utilities"><SearchReturn language={language} questionKey={targetKey}/></div><header className="question-header" id="current-question" tabIndex={-1}><div><p>{chapter && chapterLabel(chapter)} · {chapter?.title}</p><h2>Q{exerciseNumber(selected?.id)}</h2></div><div className="question-header-actions">{onAsk && <Button variant="outline" onClick={onAsk}>{en ? "Ask about this question" : "问这道题"}</Button>}
           <QuestionMarks language={language} questionKey={targetKey} mastered={mastered} mistakes={mistakes} saving={saving} setProgress={setProgress} setMistake={setMistake}/>
         </div></header>
         <div className="question-body">
         <div className="study-flow" data-exercise={targetKey} data-focus-target={record ? `question:${targetKey}` : undefined} aria-busy={!record}>
           <section className="study-stage"><h3><span>1</span>{en ? 'Question' : '题目'}</h3>{record ? rich(record.question, 'question') : <p role="status">{en ? 'Loading…' : '正在加载…'}</p>}</section>
           <Button className="stage-toggle" disabled={!record} aria-expanded={stage >= 2} onClick={() => setStage(stage >= 2 ? 1 : 2)}>{stage >= 2 ? (en ? 'Hide solution' : '收起解答') : (en ? 'Show solution' : '查看解答')}</Button>
-          {record && stage >= 2 && <section className="study-stage"><h3><span>2</span>{en ? 'Model answer' : '标答'}</h3>{rich(record.answer, 'official')}
+          {record && stage >= 2 && <section className="study-stage"><h3><span>2</span>{en ? 'Model answer' : '标答'}</h3>{rich(record.answer, 'solution')}
             {(record.reasoning || record.hasReasoning) && <>{!membership.active && <MemberNotice>{en ? 'Members · Detailed explanations' : '会员专享 · 详解'}</MemberNotice>}<Button disabled={!membership.active} className="stage-toggle" aria-expanded={stage >= 3} onClick={() => setStage(stage >= 3 ? 2 : 3)}>{stage >= 3 ? (en ? 'Hide explanation' : '收起详解') : (en ? 'Show explanation' : '查看详解')}</Button>{membership.active && stage >= 3 && <section className="study-stage"><h3><span>3</span>{en ? 'Explanation' : '详解'}</h3>{rich(record.reasoning, 'reasoning')}</section>}</>}
           </section>}
         </div>

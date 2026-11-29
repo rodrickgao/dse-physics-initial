@@ -1,3 +1,4 @@
+import { isSupervision } from '../lib/supervision';
 import { exerciseNumber } from '../lib/exercise-numbering';
 import { useMembership, MemberNotice } from '../components/Membership';
 import { loadExerciseIndex } from "../lib/textbook-exercises";
@@ -53,7 +54,7 @@ function PointCard({ mastered, mistakes, point, language, openPaper, exerciseInd
     <Card ref={cardRef} className="knowledge-point-card" id={`point-${point.sequence}`} data-tour="knowledge-card" data-study-knowledge-card={point.sequence} data-focus-target={`knowledge:${point.sequence}`} data-knowledge-sequences={members.map(member => member.sequence).join(',')} style={{ '--point-border': point.book_key?.startsWith('elective-') ? '#009ca0' : point.card_style?.border, '--point-tint': point.book_key?.startsWith('elective-') ? '#e0f4f4' : point.card_style?.background }}>
       <div className="knowledge-point-head">
         <div><span>{point.number}</span><strong>{[...new Set(members.map(member => member.code))].join(' · ')}</strong></div>
-        <Button variant="ghost" size="icon" onClick={copy} aria-label={en ? 'Copy knowledge card' : '复制知识点'} title={en ? 'Copy knowledge card' : '复制知识点'}>{copied ? <Check /> : <Clipboard />}</Button>
+        {!isSupervision && <Button variant="ghost" size="icon" onClick={copy} aria-label={en ? 'Copy knowledge card' : '复制知识点'} title={en ? 'Copy knowledge card' : '复制知识点'}>{copied ? <Check /> : <Clipboard />}</Button>}
       </div>
       {copied && <span className="sr-only" role="status">{en ? "Copied" : "已复制"}</span>}{copyError && <p role="status">{en ? 'Clipboard is unavailable.' : '无法使用剪贴簿。'}</p>}
       {(point.card_title || point.title) && <h3 className="textbook-card-title">{point.card_title || point.title}</h3>}
@@ -110,6 +111,7 @@ export function TextbookView({ mastered = {}, mistakes = {}, language, targetSeq
   const pendingReview = useRef(null);
   const [reviewError,setReviewError]=useState(null);
   const saveReview=async review=>{
+    if (isSupervision) return;
     try{await api('weak-topics/viewed',{knowledge_id:String(review.id),revision:review.revision});setReviewError(null);}
     catch(error){setReviewError({review,message:error.message});}
   };

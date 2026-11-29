@@ -1,38 +1,11 @@
 import { randomUUID } from 'node:crypto';
 import { databaseQueries } from './database.mjs';
+import { securityAlertEmail } from './security-alert-email.mjs';
+export { securityAlertEmail };
 
 const minute = 60000;
 const hour = 60 * minute;
 const day = 24 * hour;
-const recipient = 'rodrickgao@gmail.com';
-const date = value => new Date(value).toLocaleString('zh-CN', { timeZone: 'Asia/Hong_Kong' });
-const escapeHtml = value => String(value).replace(/[&<>"']/g, char =>
-  ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
-
-export function securityAlertEmail(alert, origin, from) {
-  const url = new URL('/admin.html', origin);
-  url.hash = 'security?alert=' + alert.id;
-  const { path, count, maximum, windowMs, retryAfter, ip, userAgent } = alert.evidence;
-  const scope = { account: `学生 #${alert.user_id} · ${alert.email}`, guest: '未登录访客', shared: '同一来源 IP 的多账号流量' };
-  const action = alert.user_id ? '审核并封号' : '查看异常记录';
-  const details = [
-    `触发时间（香港时间）：${date(alert.created_at)}`,
-    `访问主体：${scope[alert.scope]}`,
-    `触发规则：${windowMs / minute} 分钟内${alert.reason === 'distinct' ? '访问不同题目' : '请求'} ${count} 次，限额 ${maximum} 次`,
-    `涉及路径：${path}`,
-    `来源 IP：${ip}`,
-    `客户端标识：${userAgent || '未提供'}`,
-    `系统限制：HTTP 429，预计 ${retryAfter} 秒后可以重试`,
-    alert.user_id ? '封号状态：待管理员审核。' : '封号状态：该告警无可封禁账号。'
-  ];
-  return {
-    to: recipient, from, messageId: `<security-${alert.id}@ddphysics.com>`,
-    subject: 'DDPhysics · 疑似批量抓取告警',
-    text: [...details, '', `${action}：${url.href}`].join('\n'),
-    html: `<h1>疑似批量抓取告警</h1><ul>${details.map(line => `<li>${escapeHtml(line)}</li>`).join('')}</ul><p><a style="display:inline-block;padding:10px 16px;border-radius:6px;background:#235fcc;color:#fff;text-decoration:none" href="${escapeHtml(url.href)}">${action}</a></p>`
-  };
-}
-
 export function createSecurityAlerts({ db, clock, fail, sendMail, from, origin }) {
   const { get, all, run, transaction } = databaseQueries(db);
   db.exec(`
