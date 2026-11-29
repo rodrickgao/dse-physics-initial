@@ -46,7 +46,6 @@ export function App() {
   const [editingProfile, setEditingProfile] = useState(false);
   const [authReady, setAuthReady] = useState(false);
   const [authError, setAuthError] = useState('');
-  const [mailMode, setMailMode] = useState('local');
   const [syncError, setSyncError] = useState('');
   const [saving, setSaving] = useState(false);
   const mutation = useRef(0);
@@ -60,7 +59,7 @@ export function App() {
   async function initialize() {
     setAuthError('');
     try {
-      const result = await api('auth/session'); setMailMode(result.mailMode);
+      const result = await api('auth/session');
       if (result.user) { const saved = await api('mistakes'); setMistakes(saved.mistakes); setMastered(saved.mastered || {}); }
       if (isSupervision) setSupervision({ lastQuestion: result.lastQuestion, focusMinutes: result.focusMinutes });
       else rememberAccount(result.user);
@@ -181,7 +180,7 @@ export function App() {
     </main></>);
   }
   if (!authReady) return withLanguage(<div className="account-loading"><p role={authError ? 'alert' : 'status'}>{authError || '正在加载账号…'}</p>{authError && <Button onClick={initialize}>重试连线</Button>}</div>);
-  if (!user) return withLanguage(<LoginView language={language} setLanguage={setLanguage} onLogin={loggedIn} mailMode={mailMode} />);
+  if (!user) return withLanguage(<LoginView language={language} onLogin={loggedIn} />);
   if (!isSupervision && user.role === 'student' && !user.profileComplete) return withLanguage(<MembershipProvider userId={user.id}><ProfileView logoutError={syncError} key={user.id} user={user} mistakes={mistakes} language={language} openPaper={key => { setEditingProfile(false); openPaper(key); }} openKnowledge={sequence => { setEditingProfile(false); openKnowledge(sequence); }} onSaved={next => { setUser(next); setEditingProfile(false); }} onLogout={logout} onCancel={user.profileComplete ? () => { setEditingProfile(false); navigate("home"); } : undefined} /></MembershipProvider>);
   if (isSupervision && !user.profileComplete) {
     return withLanguage(<><SupervisionBar user={user} language={language}/><main className="supervision-unavailable">

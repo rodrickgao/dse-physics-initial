@@ -1,5 +1,6 @@
-import { MEMBERSHIP_ENABLED } from '../src/lib/access-policy.js';
-import { compareMistakePrintEntries } from '../src/lib/study-content.js';
+import { MEMBERSHIP_ENABLED, MISTAKE_PRINT_BATCH_SIZE } from '../src/lib/access-policy.js';
+import { compareMistakePrintEntries, printDocumentHtml } from '../src/lib/study-content.js';
+import { exerciseNumber } from '../src/lib/exercise-numbering.js';
 import { numberKnowledgePoints } from '../src/lib/knowledge-numbering.js';
 import { readFileSync, readdirSync, createReadStream, statSync, existsSync } from 'node:fs';
 import { resolve, extname } from 'node:path';
@@ -13,6 +14,17 @@ import { analyzeMistakes } from './learning-analysis.mjs';
 const read = name => JSON.parse(readFileSync(resolve(root, name), 'utf8'));
 const context = {window:{}};
 for (const name of ['site-data','statistics-data','textbook-data']) runInNewContext(readFileSync(resolve(root, `${name}.js`),'utf8'),context);
+const paperPrintEntries = { chn: new Map(), eng: new Map() };
+for (const {year, id: yearId, language, papers} of context.window.DSE_SITE_DATA.years) {
+  papers.slice(0, 3).forEach((paper, paperIndex) => {
+    const paperId = ['paper-1a', 'paper-1b', 'paper-2'][paperIndex];
+    paper.questions.forEach((question, index) => {
+      const number = Number(String(question.label || '').replace(/\D/g, '')) || index + 1;
+      const key = `${year}|${paperId}|${question.id || number}`;
+      paperPrintEntries[language].set(key, { year: {year, id: yearId}, paperIndex, question });
+    });
+  });
+}
 export const navigation = structuredClone(context.window.DSE_SITE_DATA);
 // Directory identities are not question content. Answers and original source metadata never bootstrap.
 for (const year of navigation.years) for (const paper of year.papers) for (const q of paper.questions) {
@@ -125,6 +137,33 @@ export function createContent({ db, clock, membership, membershipEnabled = MEMBE
   let learning;
   return {
     setLearning(value){learning=value;},
+    printMistakes(student, mistakes, { language, mode, batch }, admin) {
+      const entries = mistakes.flatMap(({question_key: key, marked_at}) => {
+        const catalog = questions.get(key);
+        if (!catalog) return [];
+        const {source, kind, exerciseChapter, primaryChapterCode, chapterCode: sortChapter} = catalog;
+        const common = {key, source, exerciseChapter, primaryChapterCode, sortChapter, markedAt: new Date(marked_at).toISOString()};
+        if (source === 'textbook' || source === 'examples') {
+          const label = source === 'textbook' ? 'Q' + exerciseNumber(key) : 'E' + key.split('-').at(-1);
+          return [{...common, year:{id:''}, question:{label, kind}}];
+        }
+        const paper = paperPrintEntries[language].get(key);
+        if (paper) return [{...common, ...paper}];
+        return [];
+      }).sort(compareMistakePrintEntries());
+
+      const batchCount = Math.ceil(entries.length / MISTAKE_PRINT_BATCH_SIZE);
+      if (!batchCount) fail(404, '此学生暂无可打印的当前错题。');
+      if (batch > batchCount) fail(400, '打印批次超出范围，请刷新学生详情。');
+      const offset = (batch - 1) * MISTAKE_PRINT_BATCH_SIZE;
+      const selected = entries.slice(offset, offset + MISTAKE_PRINT_BATCH_SIZE);
+      const contents = selected.map(entry => select.get(language, entry.key) ? detail(entry.key, language, admin) : null);
+      const en = language === 'eng';
+      const studentName = student.nickname || ((en ? 'Student #' : '学生 #') + student.id);
+      const suffix = batchCount > 1 ? ' · ' + batch + '/' + batchCount : '';
+      const title = studentName + (en ? ' · Mistakes' : ' · 错题本') + suffix;
+      return printDocumentHtml(selected, contents, { language, mode, title, baseUrl: '/', selfContained: true });
+    },
     adminDna(url) {
       validate(url,['id','language']);
       const row=db.prepare('SELECT body FROM protected_dna WHERE language=? AND id=?').get(url.searchParams.get('language')||'chn',url.searchParams.get('id'));

@@ -53,5 +53,10 @@ export function createAdminReports({ db, clock, fail, management, learning, memb
     const analytics=learning.dashboard(student.id,{language:url.searchParams.get("language")==="eng"?"eng":"chn"});
     return { student, analytics, learning: studentLearning(active, masteredRows, rows, analytics.recommendations), ...aggregate(rows), mistakes: rows.map(r => ({ ...questions.get(r.question_key), status: r.status, trashedAt: r.trashed_at, deletedAt: r.deleted_at, markedAt: new Date(r.marked_at).toISOString(), knowledge: (questions.get(r.question_key)?.points || []).map(pointInfo) })) };
   }
-  return { exportWorkbook, stats, student };
+  function mistakePrintData(id) {
+    const student = get("SELECT id,nickname FROM users WHERE id=? AND role='student'", id);
+    if (!student) fail(404, '找不到學生。');
+    return { student, mistakes: all('SELECT question_key,marked_at FROM mistakes WHERE user_id=?', id) };
+  }
+  return { exportWorkbook, stats, student, mistakePrintData };
 }

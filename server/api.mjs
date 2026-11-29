@@ -96,6 +96,36 @@ export function createApi({ membershipEnabled = MEMBERSHIP_ENABLED, directory, m
       if (path === '/api/admin/student-view' || path.startsWith('/api/admin/student-view/')) {
         return studentView(req, res, url, session(req, true));
       }
+      if (path === '/api/admin/student-mistakes/print') {
+        const admin = session(req, true);
+        if (!admin) fail(401, '請先登入。');
+        if (admin.role !== 'admin') fail(403, '只限開發者存取。');
+        if (req.method !== 'GET') {
+          res.setHeader('Allow', 'GET');
+          fail(405, '只允許讀取打印預覽。');
+        }
+        for (const key of url.searchParams.keys()) {
+          if (!['studentId', 'language', 'mode', 'batch'].includes(key) || url.searchParams.getAll(key).length !== 1) {
+            fail(400, '不支持此请求参数。');
+          }
+        }
+        const { searchParams } = url;
+        const studentId = searchParams.get('studentId');
+        const language = searchParams.get('language') ?? 'chn';
+        const mode = searchParams.get('mode') ?? 'questions';
+        const batch = searchParams.get('batch') ?? '1';
+        const positiveInteger = value => /^[1-9]\d*$/.test(value) && Number.isSafeInteger(Number(value));
+        if (!positiveInteger(studentId) || !positiveInteger(batch) || !['chn', 'eng'].includes(language) || !['questions', 'detailed'].includes(mode)) {
+          fail(400, '打印参数不正确。');
+        }
+        const { student, mistakes } = reports.mistakePrintData(Number(studentId));
+        const html = content.printMistakes(student, mistakes, { language, mode, batch: Number(batch) }, admin);
+        res.setHeader('Content-Type', 'text/html; charset=utf-8');
+        res.setHeader('Cache-Control', 'private, no-store');
+        res.setHeader('Vary', 'Cookie');
+        res.setHeader('Referrer-Policy', 'no-referrer');
+        return res.end(html);
+      }
       if (!membershipEnabled && ['POST','PUT','DELETE'].includes(req.method) && ['/api/orders','/api/admin/orders/review','/api/admin/membership'].includes(path)) fail(410, '全站已免费开放，付款与会员变更暂时停用。');
       let body = {};
       if (['POST', 'PUT', 'DELETE'].includes(req.method)) {

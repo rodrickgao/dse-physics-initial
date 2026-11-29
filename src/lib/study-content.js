@@ -1,8 +1,9 @@
 import { studyApiUrl } from './supervision.js';
-import { MEMBERSHIP_ENABLED } from './access-policy.js';
+import { MEMBERSHIP_ENABLED, MISTAKE_PRINT_BATCH_SIZE } from './access-policy.js';
 import { loadExercise, clearExerciseCache } from './textbook-exercises.js';
 import { loadExample } from './textbook-examples.js';
 import { translate } from './ui-translations.js';
+import { formatNuclideNotation } from './nuclide-notation.js';
 const cache = new Map();
 export function clearStudyCache() { cache.clear(); }
 export const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -250,7 +251,7 @@ export function compareMistakePrintEntries(points = []) {
 export function printDocumentHtml(entries, contents, options) {
   const en = options.language === "eng";
   const date = options.date || new Date();
-  const title = `${date.getFullYear()}年${date.getMonth() + 1}月${date.getDate()}日错题`;
+  const title = options.title ?? (`${date.getFullYear()}年${date.getMonth() + 1}月${date.getDate()}日错题`);
   const compare = compareMistakePrintEntries(options.knowledgePoints);
   const rows = entries.map((entry, i) => ({ entry: {...entry, question: {...entry.question, kind: contents[i]?.kind || entry.question?.kind}}, content: contents[i] }))
     .sort((a, b) => compare(a.entry, b.entry));
@@ -260,12 +261,12 @@ export function printDocumentHtml(entries, contents, options) {
     sourceHeading: index === 0 || mistakePrintSource(rows[index - 1].entry) !== mistakePrintSource(entry)
       ? sourceTitles[mistakePrintSource(entry)] : '',
   })).join('');
-  return `<!doctype html><html lang="${en ? 'en' : 'zh-CN'}"><head><meta charset="utf-8"><title>${escapeHtml(title)}</title><base href="${escapeHtml(options.baseUrl)}"><style>${STUDY_CSS}
+  return `<!doctype html><html lang="${en ? 'en' : 'zh-CN'}"><head><meta charset="utf-8"><meta name="viewport" content="width=800"><title>${escapeHtml(title)}</title><base href="${escapeHtml(options.baseUrl)}"><style>${STUDY_CSS}
     @page {size:A4;margin:0}
     * {box-sizing:border-box}body{margin:0;background:white;color:black;font:11.5pt/1.6 "Times New Roman",SimSun,"Songti SC",serif}
     h1{font-size:16pt;line-height:1.4;margin:0;text-align:center}h2{font-size:12.5pt;line-height:1.45;margin:0 0 10pt;break-after:avoid}h3{font-size:11.5pt;margin:14pt 0 8pt;break-after:avoid}
     .print-header{position:fixed;top:7mm;left:18mm;right:18mm;height:26mm;display:flex;align-items:flex-end;gap:12mm;padding-bottom:4mm;border-bottom:.7pt solid #000}
-    .print-brand{width:38mm;flex:none;display:flex;align-items:center;flex-direction:column;gap:0}.print-brand img:first-child{width:37mm}.print-brand img:last-child{width:25mm}.print-header h1{flex:1}.print-site{position:absolute;top:0;right:0;font-size:10pt}
+    .print-brand{width:38mm;flex:none;display:flex;align-items:center;flex-direction:column;gap:0}.print-brand img:first-child{width:37mm}.print-brand img:last-child{width:25mm}.print-header h1{flex:1;overflow-wrap:anywhere}.print-site{position:absolute;top:0;right:0;font-size:10pt}
     .print-question{position:relative;margin:0 0 12mm;break-inside:avoid}.print-question:last-child{margin-bottom:0}
     .print-question-body{display:flow-root;break-inside:avoid}.long-question,.long-question-body{break-inside:auto}
     .print-part,.print-subpart{display:flow-root;break-inside:avoid;page-break-inside:avoid}
@@ -275,6 +276,9 @@ export function printDocumentHtml(entries, contents, options) {
     .print-watermark{position:fixed;top:148.5mm;left:105mm;width:190mm;height:auto;transform:translate(-50%,-50%) rotate(-35deg);transform-origin:center;opacity:.07;z-index:10;pointer-events:none;user-select:none}
     .study-content{font-size:11.5pt;line-height:1.6}.reasoning-content,.official-content{font-size:11pt}
     .study-content p{margin-bottom:7px;orphans:2;widows:2}.study-content img{max-height:185mm;max-width:100%;object-fit:contain}
+    .study-content math.study-nuclide{font-family:"Cambria Math","STIX Two Math",math,serif;font-size:1.14em;vertical-align:middle}
+    .study-content .study-nuclide-line{display:flex;align-items:center;gap:1em;padding-block:4pt}
+    .study-content .study-nuclide-line math{font-size:1.3em}
     .print-choice .question-content>.study-figure img{max-height:55mm}
     .textbook-exercise b,.textbook-exercise strong{font-weight:inherit}.textbook-exercise i,.textbook-exercise em{font-style:normal}.textbook-exercise math{overflow:visible}
     .study-content td img{max-height:1.7in}.study-content td .study-figure{margin:5pt 0}
@@ -296,14 +300,43 @@ export function printDocumentHtml(entries, contents, options) {
     .working-space{break-inside:avoid;margin-top:15pt;height:150mm;border:1pt solid #555}
     .working-space.full-page-space{break-before:page;margin-top:0;height:calc(241mm - 2px)}
     .print-document{width:210mm;padding:38mm 18mm 18mm;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-    .print-actions{font-family:system-ui;padding:16px;background:#fff;border-bottom:1px solid #ddd;margin-bottom:20px}.print-actions button{padding:10px;margin-right:10px}
+    .print-actions{font-family:system-ui;padding:16px;background:#fff;border-bottom:1px solid #ddd;margin-bottom:20px}.print-actions button{min-height:46px;padding:8px 14px;margin-right:10px;border:1px solid #d2dceb;border-radius:8px;background:#fff;color:#2452ad;font:inherit;cursor:pointer}.print-actions button:disabled{color:#566782;cursor:wait}.print-error{color:#a52822;font-size:14px}
     @media print{.print-actions{display:none}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
     @media screen{body{width:210mm;margin:20px auto;padding:7mm 18mm 18mm}.print-header{position:relative;top:auto;left:auto;right:auto;margin-bottom:5mm}.print-document{width:174mm;padding:0}.print-actions{margin:0 0 7mm}.print-watermark{position:absolute;top:148.5mm;left:50%}}
-    </style></head><body class="${options.mode === 'questions' ? 'print-practice' : 'print-detailed'}"><img class="print-watermark" src="assets/brand/signature-${en?'eng':'chn'}.png" alt="" aria-hidden="true"/><div class="print-actions"><button id="print">${translate("打印／另存为 PDF", en ? "eng" : "chn")}</button></div><header class="print-header"><div class="print-brand"><img src="assets/brand/signature-chn.png" alt="高多多物理"/><img src="assets/brand/signature-eng.png" alt="ddphysics"/></div><h1>${escapeHtml(title)}</h1><span class="print-site">ddphysics.com</span></header><main class="print-document">${printedRows}</main></body></html>`;
+    </style></head><body class="${options.mode === 'questions' ? 'print-practice' : 'print-detailed'}"><img class="print-watermark" src="assets/brand/signature-${en?'eng':'chn'}.png" alt="" aria-hidden="true"/><div class="print-actions"><button id="print"${options.selfContained ? ' disabled' : ''}>${translate("打印／另存为 PDF", en ? "eng" : "chn")}</button>${options.selfContained ? '<span id="print-error" class="print-error" role="alert"></span>' : ''}</div><header class="print-header"><div class="print-brand"><img src="assets/brand/signature-chn.png" alt="高多多物理"/><img src="assets/brand/signature-eng.png" alt="ddphysics"/></div><h1>${escapeHtml(title)}</h1><span class="print-site">ddphysics.com</span></header><main class="print-document">${printedRows}</main>${options.selfContained ? printPreviewScript(en) : ''}</body></html>`;
+}
+
+function preparePrintedNotation(document, format) {
+  for (const content of document.querySelectorAll('.print-document .study-content')) {
+    const source = content.innerHTML;
+    const notation = format(source, document);
+    if (source !== notation) content.innerHTML = notation;
+  }
+}
+
+function printPreviewScript(en) {
+  const errorMessage = en ? 'Some images failed to load. Reload this preview before printing.' : '部分图片加载失败，请刷新预览后再打印。';
+  return `<script>
+    const prepare = ${preparePrintedAnswerSpaces.toString()};
+    (${preparePrintedNotation.toString()})(document, ${formatNuclideNotation.toString()});
+    const printButton = document.getElementById('print');
+    const preparePreview = () => prepare(document);
+    window.addEventListener('beforeprint', preparePreview);
+    printButton.addEventListener('click', () => window.print());
+    window.addEventListener('load', async () => {
+      await document.fonts.ready;
+      preparePreview();
+      if ([...document.images].some(image => !image.naturalWidth)) {
+        document.getElementById('print-error').textContent = ${JSON.stringify(errorMessage)};
+      } else {
+        printButton.disabled = false;
+      }
+    }, { once: true });
+  </script>`;
 }
 
 export async function openMistakePrint(entries, options) {
-  if (entries.length > 30) throw new Error(options.language==='eng'?'Please export up to 30 questions at a time.':'每次最多导出 30 道题，请减少选择。');
+  if (entries.length > MISTAKE_PRINT_BATCH_SIZE) throw new Error(options.language==='eng'?'Please export up to 30 questions at a time.':'每次最多导出 30 道题，请减少选择。');
   // Open synchronously during the click, then prepare all assets before printing.
   const tab = window.open("", "_blank");
   if (!tab) throw new Error("请允许开启打印预览窗口后再试。");
@@ -320,6 +353,7 @@ export async function openMistakePrint(entries, options) {
     const contents = await Promise.all(entries.map(entry => entry.source === 'examples' ? loadExample(entry.key, options.language) : entry.source === 'textbook' ? loadExercise(options.language, entry.key) : loadStudyQuestion(entry.key, options.language)));
     if (tab.closed) throw new Error("打印预览已关闭。");
     tab.document.open();tab.document.write(printDocumentHtml(entries, contents, { ...options, baseUrl: new URL(".", window.location.href).href }));tab.document.close();
+    preparePrintedNotation(tab.document, formatNuclideNotation);
     tab.document.getElementById("print").onclick = () => tab.print();
     tab.addEventListener('beforeprint', () => preparePrintedAnswerSpaces(tab.document));
     const imageError = "部分图片未能加载，请重试后再打印。";
