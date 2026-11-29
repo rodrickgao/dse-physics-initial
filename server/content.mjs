@@ -1,5 +1,6 @@
 import { MEMBERSHIP_ENABLED, MISTAKE_PRINT_BATCH_SIZE } from '../src/lib/access-policy.js';
-import { compareMistakePrintEntries, printDocumentHtml } from '../src/lib/study-content.js';
+import { printDocumentHtml } from '../src/lib/study-content.js';
+import { orderCurrentMistakes } from './student-learning.mjs';
 import { exerciseNumber } from '../src/lib/exercise-numbering.js';
 import { numberKnowledgePoints } from '../src/lib/knowledge-numbering.js';
 import { readFileSync, readdirSync, createReadStream, statSync, existsSync } from 'node:fs';
@@ -138,19 +139,16 @@ export function createContent({ db, clock, membership, membershipEnabled = MEMBE
   return {
     setLearning(value){learning=value;},
     printMistakes(student, mistakes, { language, mode, batch }, admin) {
-      const entries = mistakes.flatMap(({question_key: key, marked_at}) => {
-        const catalog = questions.get(key);
-        if (!catalog) return [];
-        const {source, kind, exerciseChapter, primaryChapterCode, chapterCode: sortChapter} = catalog;
-        const common = {key, source, exerciseChapter, primaryChapterCode, sortChapter, markedAt: new Date(marked_at).toISOString()};
+      const entries = orderCurrentMistakes(mistakes).flatMap(({question_key: key}) => {
+        const {source, kind, exerciseChapter} = questions.get(key);
+        const common = {key, source, exerciseChapter};
         if (source === 'textbook' || source === 'examples') {
           const label = source === 'textbook' ? 'Q' + exerciseNumber(key) : 'E' + key.split('-').at(-1);
           return [{...common, year:{id:''}, question:{label, kind}}];
         }
         const paper = paperPrintEntries[language].get(key);
-        if (paper) return [{...common, ...paper}];
-        return [];
-      }).sort(compareMistakePrintEntries());
+        return paper ? [{...common, ...paper, question: {...paper.question, kind}}] : [];
+      });
 
       const batchCount = Math.ceil(entries.length / MISTAKE_PRINT_BATCH_SIZE);
       if (!batchCount) fail(404, '此学生暂无可打印的当前错题。');
@@ -162,7 +160,7 @@ export function createContent({ db, clock, membership, membershipEnabled = MEMBE
       const studentName = student.nickname || ((en ? 'Student #' : '学生 #') + student.id);
       const suffix = batchCount > 1 ? ' · ' + batch + '/' + batchCount : '';
       const title = studentName + (en ? ' · Mistakes' : ' · 错题本') + suffix;
-      return printDocumentHtml(selected, contents, { language, mode, title, baseUrl: '/', selfContained: true });
+      return printDocumentHtml(selected, contents, { language, mode, title, baseUrl: '/', selfContained: true, preserveOrder: true });
     },
     adminDna(url) {
       validate(url,['id','language']);
@@ -213,16 +211,14 @@ export function createContent({ db, clock, membership, membershipEnabled = MEMBE
       }
       if(route==='mistake-summary') {
         validate(url,['language','point']);if(!user)fail(401,'请先登录。');limit(req,res,reader,'links');
-        const saved=db.prepare('SELECT question_key, marked_at FROM mistakes WHERE user_id=?').all(user.id);
-        const owned=saved.map(r=>questions.get(r.question_key)).filter(Boolean);
+        const saved = db.prepare('SELECT question_key, marked_at FROM mistakes WHERE user_id=?').all(user.id);
+        const owned = orderCurrentMistakes(saved).map(row => questions.get(row.question_key));
         const entries=owned.map(q=>({key:q.key,source:q.source,exerciseChapter:q.exerciseChapter,network:premium(user)?links(q.key,user):{links:[]},primaryChapterCode:q.primaryChapterCode,sortChapter:q.chapterCode,paperIndex:q.key.includes('paper-1a')?0:1,question:{kind:q.kind}}));
         const summary=analyzeMistakes(entries,numberKnowledgePoints(context.window.DSE_TEXTBOOK_DATA.languages[lang]),lang);
         summary.recommendations=learning.snapshot(user.id,lang).signals.rows.filter(r=>r.status==='NEEDS_REVIEW').slice(0,3).map(r=>({sequence:Number(r.knowledge_id),count:r.wrong_question_count}));
         if(url.searchParams.has('point')){requirePremium(user);const point=integer(url,'point',0,1000);summary.filterKeys=owned.filter(q=>q.points.includes(point)).map(q=>q.key);}
         // Return only this user's ordered identities; keep knowledge mappings on the server.
-        const marked = new Map(saved.map(r=>[r.question_key,r.marked_at]));
-        summary.orderedKeys=entries.map(entry=>({...entry,markedAt:new Date(marked.get(entry.key)).toISOString(),network:{links:questions.get(entry.key).points.map(sequence=>({sequence}))}}))
-          .sort(compareMistakePrintEntries(numberKnowledgePoints(context.window.DSE_TEXTBOOK_DATA.languages[lang]))).map(entry=>entry.key);
+        summary.orderedKeys = owned.map(question => question.key);
         summary.questionKinds=Object.fromEntries(owned.map(q=>[q.key,q.kind]));
         return send(summary);
       }

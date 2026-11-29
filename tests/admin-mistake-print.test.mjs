@@ -61,7 +61,21 @@ test('admin print reads only the selected student’s current mistakes in either
     const secondBatch = printedKeys((await admin.call(route + '&batch=2')).data);
     assert.equal(first.length, MISTAKE_PRINT_BATCH_SIZE);
     assert.equal(secondBatch.length, active.length);
-    assert.deepEqual(new Set([...first, ...secondBatch]), new Set([...active, ...extra]));
+    const complete = [...first, ...secondBatch];
+    assert.deepEqual(new Set(complete), new Set([...active, ...extra]));
+    for (const language of ['chn', 'eng']) {
+      const summary = await student.call('content/mistake-summary?language=' + language);
+      const dashboard = await admin.call('admin/student?id=' + owner.id + '&language=' + language);
+      assert.deepEqual(summary.data.orderedKeys, complete);
+      assert.deepEqual(dashboard.data.learning.active.map(question => question.key), complete);
+      for (const [i, expected] of [first, secondBatch].entries()) {
+        for (const mode of ['questions', 'detailed']) {
+          const response = await admin.call(route + '&language=' + language + '&mode=' + mode + '&batch=' + (i + 1));
+          assert.equal(response.status, 200);
+          assert.deepEqual(printedKeys(response.data), expected);
+        }
+      }
+    }
     assert.equal((await admin.call(route + '&batch=3')).status, 400);
   } finally {
     await f.close();

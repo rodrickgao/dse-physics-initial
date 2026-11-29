@@ -100,15 +100,27 @@ export function MistakesView({ mastered, setProgress, saving, language, mistakes
   const summaryReady=summary?.context===summaryContext;
   const contentRef = useRef(null);
   useContentMotion(contentRef, `${language}:${view}`, '', { initial: true, ready: summaryReady });
-  const order = new Map((summary?.orderedKeys || []).map((key,index)=>[key,index]));
-  const entries = Object.keys(mistakes).filter(key => map.has(key)).map(key => ({...map.get(key), question:{...map.get(key).question,kind:summary?.questionKinds?.[key] || map.get(key).question.kind}, mistakeOrder: order.get(key), markedAt: mistakes[key].markedAt, sortChapter: mistakes[key].chapterCode, primaryChapterCode: mistakes[key].primaryChapterCode})).sort(compareMistakePrintEntries(pointsByLanguage[language]));
+  const savedKeys = Object.keys(mistakes).filter(key => map.has(key));
+  const orderedKeys = summaryReady && summary.progress === mistakes ? summary.orderedKeys : [];
+  const order = new Map(orderedKeys.map((key, index) => [key, index]));
+  const completeOrder = order.size === savedKeys.length && savedKeys.every(key => order.has(key));
+  const entries = savedKeys.map(key => {
+    const entry = map.get(key);
+    const {kind, markedAt, chapterCode, primaryChapterCode} = mistakes[key];
+    return {
+      ...entry,
+      question: {...entry.question, kind:kind || summary?.questionKinds?.[key] || entry.question.kind},
+      mistakeOrder: completeOrder ? order.get(key) : undefined,
+      markedAt, primaryChapterCode, sortChapter:chapterCode,
+    };
+  }).sort(compareMistakePrintEntries(pointsByLanguage[language]));
   useEffect(()=>{
     const controller=new AbortController();
     setSummary(previous=>previous?.context===summaryContext?previous:null);setSummaryLoading(true);setLoadError('');
     const params=new URLSearchParams({language});if(summaryPoint!==null)params.set('point',summaryPoint);
     fetch(studyApiUrl(`content/mistake-summary?${params}`),{cache:'no-store',signal:controller.signal})
       .then(r=>{if(!r.ok)throw new Error();return r.json();})
-      .then(data=>{if(!controller.signal.aborted)setSummary({...data,language,context:summaryContext});})
+      .then(data=>{if(!controller.signal.aborted)setSummary({...data,language,context:summaryContext,progress:mistakes});})
       .catch(()=>{if(!controller.signal.aborted)setLoadError(en?'Unable to load mistakes. Please retry.':'错题加载失败，请重试。');})
       .finally(()=>{if(!controller.signal.aborted)setSummaryLoading(false);});
     return()=>controller.abort();
@@ -139,7 +151,7 @@ export function MistakesView({ mastered, setProgress, saving, language, mistakes
     if (!selectedEntries.length || exporting) return;
     setExporting(true); setExportError("");
     try {
-      await openMistakePrint(selectedEntries, { language, mode, knowledgePoints: pointsByLanguage[language] });
+      await openMistakePrint(selectedEntries, { language, mode });
     } catch (error) {
       setExportError(error.message || ("暂时未能建立 PDF，请稍后再试。"));
     } finally { setExporting(false); }

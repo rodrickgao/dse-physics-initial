@@ -242,7 +242,9 @@ export function compareMistakePrintEntries(points = []) {
     return xp ? -1 : yp ? 1 : numericOrder.compare(x, y);
   };
   const kind = entry => entry.paperIndex === 0 || entry.question?.kind === 'multiple-choice' ? 0 : 1;
-  return (a, b) => mistakePrintSource(a) - mistakePrintSource(b) || kind(a) - kind(b)
+  const rank = entry => Number.isSafeInteger(entry.mistakeOrder) && entry.mistakeOrder >= 0
+    ? entry.mistakeOrder : Number.MAX_SAFE_INTEGER;
+  return (a, b) => rank(a) - rank(b) || mistakePrintSource(a) - mistakePrintSource(b) || kind(a) - kind(b)
     || chapterOrder(a, b)
     || (Date.parse(a.markedAt) || 0) - (Date.parse(b.markedAt) || 0)
     || a.key.localeCompare(b.key, 'en', { numeric: true });
@@ -252,9 +254,11 @@ export function printDocumentHtml(entries, contents, options) {
   const en = options.language === "eng";
   const date = options.date || new Date();
   const title = options.title ?? (`${date.getFullYear()}年${date.getMonth() + 1}月${date.getDate()}日错题`);
-  const compare = compareMistakePrintEntries(options.knowledgePoints);
-  const rows = entries.map((entry, i) => ({ entry: {...entry, question: {...entry.question, kind: contents[i]?.kind || entry.question?.kind}}, content: contents[i] }))
-    .sort((a, b) => compare(a.entry, b.entry));
+  const rows = entries.map((entry, i) => ({ entry: {...entry, question: {...entry.question, kind: contents[i]?.kind || entry.question?.kind}}, content: contents[i] }));
+  if (!options.preserveOrder) {
+    const compare = compareMistakePrintEntries(options.knowledgePoints);
+    rows.sort((a, b) => compare(a.entry, b.entry));
+  }
   const sourceTitles = en ? ['Textbook examples', 'Textbook exercises', 'Past papers'] : ['课本例题', '课本习题', '真题'];
   const printedRows = rows.map(({entry, content}, index) => printableQuestion(entry, content, {
     ...options,
@@ -352,7 +356,7 @@ export async function openMistakePrint(entries, options) {
     clearStudyCache(); clearExerciseCache();
     const contents = await Promise.all(entries.map(entry => entry.source === 'examples' ? loadExample(entry.key, options.language) : entry.source === 'textbook' ? loadExercise(options.language, entry.key) : loadStudyQuestion(entry.key, options.language)));
     if (tab.closed) throw new Error("打印预览已关闭。");
-    tab.document.open();tab.document.write(printDocumentHtml(entries, contents, { ...options, baseUrl: new URL(".", window.location.href).href }));tab.document.close();
+    tab.document.open();tab.document.write(printDocumentHtml(entries, contents, { ...options, preserveOrder: true, baseUrl: new URL(".", window.location.href).href }));tab.document.close();
     preparePrintedNotation(tab.document, formatNuclideNotation);
     tab.document.getElementById("print").onclick = () => tab.print();
     tab.addEventListener('beforeprint', () => preparePrintedAnswerSpaces(tab.document));

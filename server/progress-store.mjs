@@ -7,7 +7,15 @@ export function createProgressStore({ db, clock, fail, archive, management, stat
   const mastered = userId => Object.fromEntries(all('SELECT question_key,marked_at FROM mastered WHERE user_id=?',userId).map(r => [r.question_key,{markedAt:new Date(r.marked_at).toISOString()}]));
   const progress = userId => ({ mistakes:marked(userId), mastered:mastered(userId) });
   function marked(userId) {
-    return Object.fromEntries(all('SELECT question_key,marked_at FROM mistakes WHERE user_id=?', userId).map(row => [row.question_key, { markedAt: new Date(row.marked_at).toISOString(), chapterCode: questions.get(row.question_key)?.chapterCode || '', primaryChapterCode: questions.get(row.question_key)?.primaryChapterCode || '' }]));
+    return Object.fromEntries(all('SELECT question_key,marked_at FROM mistakes WHERE user_id=?', userId).map(row => {
+      const question = questions.get(row.question_key);
+      return [row.question_key, {
+        markedAt: new Date(row.marked_at).toISOString(),
+        chapterCode: question?.chapterCode || '',
+        primaryChapterCode: question?.primaryChapterCode || '',
+        kind: question?.kind,
+      }];
+    }));
   }
   function setMarked(userId, key, value) {
     if (!questions.has(key)) fail(400, '題目不存在。');

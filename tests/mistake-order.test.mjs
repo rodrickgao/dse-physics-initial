@@ -37,6 +37,10 @@ test('loaded choice metadata controls print sorting and removes elective writing
  const html=printDocumentHtml(entries,[{kind:'structured',question:'<p>LONG</p>'},{kind:'multiple-choice',question:'<p>CHOICE</p>'}],{language:'chn',mode:'questions',baseUrl:'http://localhost/'});
  assert.deepEqual([...html.matchAll(/data-question="([^"]+)"/g)].map(m=>m[1]),['elective-choice','structured']);
  assert.doesNotMatch(html.match(/<article[^>]+data-question="elective-choice"[\s\S]*?<\/article>/)[0],/working-space|answer-line/);
+ const orderedHtml=printDocumentHtml(entries,[{kind:'structured'},{kind:'multiple-choice'}],{
+  language:'chn',mode:'questions',baseUrl:'http://localhost/',preserveOrder:true,
+ });
+ assert.deepEqual([...orderedHtml.matchAll(/data-question="([^"]+)"/g)].map(m=>m[1]),['structured','elective-choice']);
 });
 
 test('saved order and kinds agree for all legacy account states without exposing paid mappings',async()=>{
