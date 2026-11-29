@@ -49,14 +49,6 @@ body:has(.physics-welcome) > .language-switch { color: #43536b; }
 }
 .physics-hero h1 span { display: block; color: #a8c3ff; }
 .physics-welcome[lang="zh-CN"] .physics-hero h1 { letter-spacing: -.048em; line-height: 1.14; }
-.physics-hero-copy p {
-  max-width: 29rem;
-  margin: 1.4rem 0 0;
-  color: #c1cde5;
-  font-size: clamp(1rem, 1.7vw, 1.26rem);
-  line-height: 1.55;
-  text-wrap: pretty;
-}
 .physics-promotion {
   display: grid;
   gap: .5rem;
@@ -184,7 +176,6 @@ body:has(.physics-welcome) > .language-switch { color: #43536b; }
   .physics-hero { grid-template-columns: 1fr; min-height: 0; text-align: center; }
   .physics-hero-copy { padding: 2.6rem 1.15rem 0; }
   .physics-hero h1 { font-size: clamp(2.5rem, 9vw, 4.2rem); }
-  .physics-hero-copy p { margin-inline: auto; }
   .physics-promotion { width: fit-content; margin-inline: auto; text-align: start; }
   .physics-hero-actions { margin-top: 1.35rem; }
   .physics-orbit-visual { width: min(76%, 18rem); margin-block: -.2rem; }

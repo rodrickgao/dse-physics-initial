@@ -76,7 +76,7 @@
   padding-top: 6px;
   border-top: 1px solid #e7ecf3;
 }
-.login-page .login-text-action, .login-page .login-support summary {
+.login-page .login-text-action {
   min-height: 44px;
   padding: 9px 0;
   color: var(--primary);
@@ -85,12 +85,31 @@
   text-align: left;
   cursor: pointer;
 }
-.login-page .login-text-action:hover:not(:disabled), .login-page .login-support summary:hover { text-decoration: underline; }
+.login-page .login-text-action:hover:not(:disabled) { text-decoration: underline; }
 .login-page .login-text-action:disabled { color: var(--muted-foreground); opacity: 1; cursor: default; }
 .login-page .login-resend { justify-self: start; margin-top: -8px; }
-.login-page .login-support { margin-top: 0; }
-.login-page .login-support summary, .login-page .login-status { color: var(--muted-foreground); }
-.login-page :is(.login-return, .login-text-action, .login-support summary):focus-visible {
+.login-page .login-support {
+  margin-top: 2px;
+  color: #5b6470;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.login-page .login-support summary {
+  width: fit-content;
+  min-height: 44px;
+  padding-block: 10px;
+  cursor: pointer;
+}
+.login-page .login-support-contacts {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 14px;
+  align-items: center;
+}
+.login-page .login-support a { display: inline-flex; align-items: center; min-height: 28px; color: inherit; overflow-wrap: anywhere; }
+.login-page .login-support :is(summary, a):hover { text-decoration: underline; }
+.login-page .login-status { color: var(--muted-foreground); }
+.login-page :is(.login-return, .login-text-action, .login-support summary, .login-support a):focus-visible {
   outline: 2px solid #426ece;
   outline-offset: 2px;
   border-radius: 4px;
