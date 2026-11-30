@@ -4057,7 +4057,7 @@
   },
   "ex-207-3": {
     "answer": {
-      "sourceSha256": "2ee23dd5451eeda6ad3f1f2ec896ec087c0634f2c9b30e16baf5e7e70bf1a256",
+      "sourceSha256": "7c2aed8fc281d3228f35f31968bd25662780956630120fba35ac32ca0e438e7a",
       "paragraphs": [
         {
           "index": 0,
@@ -4096,7 +4096,7 @@
         },
         {
           "index": 5,
-          "text": "(b) 碰撞前的總動能 = 0 + {0} × 0.5 × 2{1} = 0.5 J",
+          "text": "(b) 碰撞前的總動能 = 0 + {0} × 0.5 × 2{1} = 1.00 J",
           "tokens": {
             "{0}": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></math>",
             "{1}": "<sup>2</sup>"
@@ -4104,7 +4104,7 @@
         },
         {
           "index": 6,
-          "text": "碰撞後的總動能 = {0} × (0.5 + 0.5) × 0.5{1} = 0.125 J",
+          "text": "碰撞後的總動能 = {0} × (0.5 + 2.0) × 0.4{1} = 0.200 J",
           "tokens": {
             "{0}": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></math>",
             "{1}": "<sup>2</sup>"

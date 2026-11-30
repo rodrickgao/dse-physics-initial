@@ -1,0 +1,1478 @@
+[
+  {
+    "id": "tb-206-21",
+    "language": "chn",
+    "field": "answer",
+    "replacements": [
+      [
+        "<p>      <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></mrow></math><i>m</i><i>u</i><sup>2</sup> − 0  = <i>mg</i>∆<i>h</i> + <i>fs</i></p>",
+        "<p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>m</mi><msup><mi>u</mi><mn>2</mn></msup><mo>=</mo><mi>m</mi><mi>g</mi><mi>d</mi><mo>+</mo><mi>f</mi><mi>d</mi></math></p>"
+      ],
+      [
+        "<p>      <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></mrow></math>× 1 × 4<sup>2</sup>  = 1 × 9.81 × <i>d</i> + 5 × <i>d</i>  1M</p>",
+        "<p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>×</mo><mn>1</mn><mo>×</mo><msup><mn>4</mn><mn>2</mn></msup></math> <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mo>=</mo><mn>1</mn><mo>×</mo><mn>9.81</mn><mo>×</mo><mi>d</mi></math> <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mo>+</mo><mn>5</mn><mo>×</mo><mi>d</mi></math>  1M</p>"
+      ],
+      [
+        "金屬柱體只能上升 0.540 m，男孩不能勝出遊戲。",
+        "金屬柱體只能上升 0.540 m，低於鐘的高度 3 m，男孩不能勝出遊戲。"
+      ],
+      [
+        "使用較重的金屬柱體。",
+        "使用較重的金屬柱體（假設敲擊傳遞的能量相同）。"
+      ]
+    ],
+    "source_sha256": "d6f37c9f6bb2217c90afe26dcb4a8b70f1f710cd143988f202cd4793c8bd5229",
+    "before_sha256": "37f7fa5203a1643136ff8f7b598bc9fdfa978f80768f5377f1975bb124594a86",
+    "after_sha256": "ca6e1fa9f929afa995b50315ff63308c6370b5a54f6efc7db3fc25a9bcae7322"
+  },
+  {
+    "id": "tb-210-30",
+    "language": "chn",
+    "field": "answer",
+    "source_sha256": "82845058e0fa115ee6bec5bb539358a6c96d7a3b74083a07532c5bc2b593ce52",
+    "before_sha256": "98cf469f447cf0bc3860aabc29017fa2d89c12a50b37367cf6d00a05f1b52879",
+    "after_sha256": "3f9890c3abe6119910336835f64199c574d054a7ba832a27fba6e43ab9819f5e",
+    "replacements": [
+      [
+        "<p>      = 9.81 ×<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>637</mtext></mrow><msup><mrow><mrow><mrow><mtext>0</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></msup></mrow></mrow><mrow><mrow><msup><mrow><mrow><mrow><mo>(</mo><mrow><mrow><mrow><mtext>6</mtext></mrow><mrow><mtext>3</mtext></mrow><mrow><mtext>7</mtext></mrow><mrow><mtext>0</mtext></mrow></mrow><mrow><mrow><mtext>9</mtext></mrow><mrow><mtext>0</mtext></mrow><mrow><mtext>0</mtext></mrow></mrow></mrow><mo>)</mo></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></msup></mrow></mrow></mfrac></mrow></math>  1M</p>",
+        "<p>= 9.81 × <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mfrac><msup><mn>6370</mn><mn>2</mn></msup><msup><mrow><mo>(</mo><mn>6370</mn><mo>+</mo><mn>900</mn><mo>)</mo></mrow><mn>2</mn></msup></mfrac></math> 1M</p>"
+      ]
+    ]
+  },
+  {
+    "id": "tb-3A03-23",
+    "language": "chn",
+    "field": "answer",
+    "source_sha256": "0819882abc075209824b18794f02bb8d09c9d4c949c259c15ff047b61cdbde7b",
+    "before_sha256": "11355fdb9f560b23a033df5b28c059f30249f4b425ece9877ee4d49497abe124",
+    "replacements": [
+      [
+        "<div class=\"study-table-wrap\"><table><tbody><tr><td><p>  (a)</p></td><td></td></tr></tbody></table></div>",
+        "<p>(a)</p><p class=\"study-figure\"><img src=\"assets/textbook-exercises/media/97a74b8f81d8ded42111477e.png\" alt=\"縱軸為 u + v，橫軸為 uv，直線通過原點\" style=\"width:315px\"/></p>"
+      ]
+    ],
+    "after_sha256": "56827abf134a81247449156c0ebf5454cff76811f83c7676b4430f033a33ca42"
+  },
+  {
+    "id": "tb-3A03-30",
+    "language": "chn",
+    "field": "answer",
+    "source_sha256": "0819882abc075209824b18794f02bb8d09c9d4c949c259c15ff047b61cdbde7b",
+    "before_sha256": "3ab2cf663083b6b6fde59ae29aaeb2a35f4814d2ba7fde1dc34f439ee6b2380d",
+    "replacements": [
+      [
+        "<p>  (a), (b)</p><p class=\"study-figure\"><img src=\"assets/textbook-exercises/media/8542ab3ce94294b49d4ffab5.png\" alt=\"\" style=\"width:288.4px\"/></p><p>圖中文字：principal axis：主軸。</p><p>（用來找出像位置的光線正確。）  1A</p><p>（像的位置正確。）  1A</p><p>（用來找出焦點的光線正確。）  1A</p><p>焦距 = 12 cm  1A</p>",
+        "<p>(a)</p><p class=\"study-figure\"><img src=\"assets/textbook-exercises/media/8542ab3ce94294b49d4ffab5.png\" alt=\"\" style=\"width:288.4px\"/></p><p>圖中文字：principal axis：主軸。</p><p>（用來找出焦點的光線正確。）  1A</p><p>焦距 = 12 cm  1A</p><p>(b) 沿用 (a) 的光線圖。</p><p>（用來找出像位置的光線正確。）  1A</p><p>像在透鏡的另一側，距離透鏡 18 cm。  1A</p>"
+      ]
+    ],
+    "after_sha256": "18fc061e257fda026d27d8121c85ff2b8d9f318e4f81c5f478d8f16616c0c6d4"
+  },
+  {
+    "id": "tb-3B04-18",
+    "language": "chn",
+    "field": "answer",
+    "source_sha256": "c95c65c7cd323b16d65fa33bfe994a2a96073aa6122c96ce1ce3aedbd1e70cdc",
+    "before_sha256": "cc54b71381d3d9242bf4f0f757acc09bbfaedfbb999b6c8126b970cb86e45e79",
+    "replacements": [
+      [
+        "<div class=\"study-table-wrap\"><table><tbody><tr><td><p>  (d)</p></td><td></td></tr></tbody></table></div>",
+        "<p>(d)</p><p class=\"study-figure\"><img src=\"assets/textbook-exercises/media/7dbf42efa1401971fd5763a6.png\" alt=\"位移對時間線圖，從波峯開始，週期為 0.2 s\" style=\"width:315px\"/></p>"
+      ],
+      [
+        "<div class=\"study-table-wrap\"><table><tbody><tr><td><p>  (e)</p></td><td></td></tr></tbody></table></div>",
+        "<p>(e)</p><p class=\"study-figure\"><img src=\"assets/textbook-exercises/media/10888015cfef78b304f466f4.png\" alt=\"動能對時間線圖，從零開始，週期為 0.1 s\" style=\"width:315px\"/></p>"
+      ]
+    ],
+    "after_sha256": "ff9eab36bff295c779d05ef6f7a351b2b4c3e58c8db7ce7ef384dc7537306cc7"
+  },
+  {
+    "id": "tb-3B04-22",
+    "language": "chn",
+    "field": "answer",
+    "source_sha256": "c95c65c7cd323b16d65fa33bfe994a2a96073aa6122c96ce1ce3aedbd1e70cdc",
+    "before_sha256": "8998559a448db3732ee8d66b0d784a2de31c6dc0f640fe2bd9ace16eb4c4f516",
+    "replacements": [
+      [
+        "<div class=\"study-table-wrap\"><table><tbody><tr><td><p>  (d)</p></td><td></td></tr></tbody></table></div>",
+        "<p>(d)</p><p class=\"study-figure\"><img src=\"assets/textbook-exercises/media/99031516f642f6e8c9025f97.png\" alt=\"位移對時間線圖，從 +3 cm 開始，週期為 0.4 s\" style=\"width:315px\"/></p>"
+      ]
+    ],
+    "after_sha256": "145659e5f4eacb2eaebe3d37e432ee9549f2a1541e57dc2ab599ea7b13fd92c6"
+  },
+  {
+    "id": "tb-401-8",
+    "language": "chn",
+    "field": "reasoning",
+    "replacements": [
+      [
+        "<p>設懸掛 X 的繩與垂直線之間的夾角為 θ<sub>X</sub>。以下兩個正切式是原題解的推導；它們忽略靜電力的鉛直分量，不能直接用於圖示情況，詳見下方編校註。</p><p>原題解設 F 為 X 和 Y 之間靜電力的水平分量量值。</p><p>  tan <i>θ</i><i><sub>X</sub></i> =<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mfrac><mrow><mrow><mrow><mtext>F</mtext></mrow></mrow></mrow><mrow><mrow><msub><mrow><mrow><mrow><mtext>m</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>X</mtext></mrow></mrow></mrow></msub><mrow><mtext>g</mtext></mrow></mrow></mrow></mfrac></mrow></mrow></math></p><p>設懸掛 Y 的繩與垂直線之間的夾角為 θ<sub>Y</sub>。</p><p>  tan <i>θ</i><i><sub>Y</sub></i> =<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mfrac><mrow><mrow><mrow><mtext>F</mtext></mrow></mrow></mrow><mrow><mrow><msub><mrow><mrow><mrow><mtext>m</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>Y</mtext></mrow></mrow></mrow></msub><mrow><mtext>g</mtext></mrow></mrow></mrow></mfrac></mrow></mrow></math></p><p>由 θ<sub>X</sub> &gt; θ<sub>Y</sub>，可得 m<sub>Y</sub> &gt; m<sub>X</sub>。編校註：上述兩個 tan 式未計入靜電力的鉛直分量。嚴謹做法是把兩球及繩視為整體，取懸點為轉軸；兩球間的內力力矩互相抵消，兩條繩的張力力矩為零，因此 m<sub>X</sub> g l sin θ<sub>X</sub> = m<sub>Y</sub> g l sin θ<sub>Y</sub>。兩條繩等長，且 0 &lt; θ<sub>Y</sub> &lt; θ<sub>X</sub> &lt; 90°，故 m<sub>Y</sub> &gt; m<sub>X</sub>。答案 B 不變。</p><p>(3) 正確。</p>",
+        "<p>把兩球視為整體，取共同懸點為轉軸。繩的張力對該點的力矩為零，兩球之間的靜電力是內力。兩球的重量產生方向相反的力矩。設兩繩長度均為 ℓ，與垂直線的夾角為 θ<sub>X</sub> 和 θ<sub>Y</sub>。</p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>m</mi><mi>X</mi></msub><mi>g</mi><mi>ℓ</mi><mi mathvariant=\"normal\">sin</mi><msub><mi>θ</mi><mi>X</mi></msub><mo>=</mo><msub><mi>m</mi><mi>Y</mi></msub><mi>g</mi><mi>ℓ</mi><mi mathvariant=\"normal\">sin</mi><msub><mi>θ</mi><mi>Y</mi></msub></math></p><p>X 較高，因此 θ<sub>X</sub> &gt; θ<sub>Y</sub>。兩角均為銳角，所以 m<sub>Y</sub> &gt; m<sub>X</sub>。(3) 正確。</p>"
+      ]
+    ],
+    "source_sha256": "8654debe53b627e5032a464a31ad435402a51ddfbb900db97432127c3f91af16",
+    "before_sha256": "eb1eacfe31d4b482a75efc4dba46267f0edee88d67cfb9c6c8a2b5b8f319fc03",
+    "after_sha256": "f42c02384a3dff566687330b62781b5978af150a49ab9fd04d606c0487070f7e"
+  },
+  {
+    "id": "tb-402-27",
+    "language": "chn",
+    "field": "answer",
+    "replacements": [
+      [
+        "<p>(c) 原題解計算：Q = It（編校註見下）</p><p>    <i>  </i>= (0.096 × 10<sup>–6</sup>)<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mtext>(</mtext></mrow><mfrac><mrow><mrow><mrow><mtext>60</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>40</mtext></mrow></mrow></mrow></mfrac><mrow><mtext>)</mtext></mrow></mrow></math>  1M</p><p>= 1.44 × 10⁻⁷ C。編校註：以上原題解把每分鐘接觸每塊板 40 次，當成只有 40 次單程輸送。實際上每個來回均輸送兩次同方向的常規電荷；若每次單程所帶電量的量值均為 q，則 60I = 80q，故 q = (0.096 × 10⁻⁶)(60)／80 = 7.20 × 10⁻⁸ C。小球由負電板移向正電板時帶負電，因此其電荷應為 −7.20 × 10⁻⁸ C。  1A</p>",
+        "<p>(c) 小球每來回一次，有兩次電荷輸送對應同一常規電流方向。假設兩個方向所帶電荷的量值相同，每分鐘共有 80 次量值為 q 的電荷輸送。</p><p><i>q</i> = <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mfrac><mrow><mi>I</mi><mi>t</mi></mrow><mrow><mn>80</mn></mrow></mfrac></math> = <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mfrac><mrow><mn>0.096</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup><mo>×</mo><mn>60</mn></mrow><mrow><mn>80</mn></mrow></mfrac></math> = 7.20 × 10<sup>−8</sup> C  1M</p><p>小球由負電板移向正電板時帶負電，電荷為 −7.20 × 10<sup>−8</sup> C。  1A</p>"
+      ]
+    ],
+    "source_sha256": "fb9ac1cdda0ea7b663d3571abd8c374a7e91248c3feb9d5324469a35f92a20d6",
+    "before_sha256": "78d031755566e0de16c3e1ecbaa1d611b9417234362c689032caa27134ebc2ff",
+    "after_sha256": "8164381329d2df74918b098c22e442665a8ed166563d96b8ad7cfeecc5be3ecd"
+  },
+  {
+    "id": "tb-E201-1",
+    "language": "chn",
+    "field": "reasoning",
+    "replacements": [
+      [
+        "<p>    1.5 eV ≤ <i>K</i><sub>m</sub><sub>ax</sub> &lt; 2 eV</p><p>  2.4 × 10<sup>–19</sup> J ≤ <i>K</i><sub>m</sub><sub>ax</sub> &lt; 3.2 × 10<sup>–19</sup> J</p><p>編校註：以上保留原題解的不等式。若嚴格按理想遏止條件，1.5 V 時仍有電流、2 V 時無電流，應寫成 1.5 eV &lt; K<sub>max</sub> ≤ 2 eV，即 2.4 × 10⁻¹⁹ J &lt; K<sub>max</sub> ≤ 3.2 × 10⁻¹⁹ J；選項 C 不變。</p>",
+        "<p>反向電勢差為 1.5 V 時仍有光電流，增至 2 V 時光電流降為零。</p><p>1.5 eV &lt; <i>K</i><sub>max</sub> ≤ 2 eV</p><p>2.4 × 10<sup>−19</sup> J &lt; <i>K</i><sub>max</sub> ≤ 3.2 × 10<sup>−19</sup> J</p>"
+      ]
+    ],
+    "source_sha256": "1618c0c130e9bab767e61e5279df1bde960200ebf0cceda162081b7cfca2282d",
+    "before_sha256": "e67c1578124ac1cee85825b0bbfae9032e8e75b7c06ae86d9542e3f2c45559f5",
+    "after_sha256": "d93763d48196034dca66ba30b85a9b883fbee3b973d5f5872a59fa1d3b082344"
+  },
+  {
+    "id": "tb-201-11",
+    "language": "eng",
+    "field": "answer",
+    "source_sha256": "43a24217c88c19c048694484014dc28268720aa6dd12072347772ba22184846f",
+    "before_sha256": "14b85d9cd6a3dcc694b694977b8f06ab96fc2050d30e276c619544f2568ae3c6",
+    "replacements": [
+      [
+        "<mtext>totaldistancetravelled</mtext>",
+        "<mtext>total distance travelled</mtext>"
+      ],
+      [
+        "<mtext>totaltimeoftravel</mtext>",
+        "<mtext>total time of travel</mtext>"
+      ]
+    ],
+    "after_sha256": "f7959b7e4f9767fd990622a8d6b934604d0da703a277060c91ce6a5e51893a8e"
+  },
+  {
+    "id": "tb-204-25",
+    "language": "eng",
+    "field": "question",
+    "source_sha256": "83b9f4f6b88a91d37f581eca053bb9cb6a7044037faa7be50142045685fda093",
+    "before_sha256": "3bd11104a9b539e1dae48f7f924657e80ce4c989e10b22db38096f4a2d318c37",
+    "after_sha256": "fc5028ae049ff13dd4712b6697c75d1ad7726246a526ac6eb36f1ebccee48cf1",
+    "replacements": [
+      [
+        "<p><i><b> </b></i><i><b>(a) </b></i><i><b> </b></i><i><b>Explain why the robot </b></i><i><b>F</b></i><i><b><sub>1</sub></b></i> <i><b>can fly by pushing air </b></i><i><b>downwards. </b></i><i><b>(3 marks)</b></i> <i><b>F</b></i><i><b>2</b></i></p><p><i><b> </b></i><i><b>(b) </b></i><i><b> </b></i><i><b>Describe how the robot can </b></i></p><p><i><b>Fig v</b></i></p><p><i><b>remain stationary in the air. </b></i><i><b> </b></i><i><b>(2 marks)</b></i></p>",
+        "<p>(a) Explain why the robot can fly by pushing air downwards. (3 marks)</p><p>(b) Describe how the robot can remain stationary in the air. (2 marks)</p>"
+      ]
+    ]
+  },
+  {
+    "id": "tb-205-25",
+    "language": "eng",
+    "field": "answer",
+    "math": [
+      [
+        0,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mrow><mtext>×(50−15)</mtext></mrow></mrow></mrow></math>"
+      ]
+    ],
+    "source_sha256": "de8436224f152d49241998ebecbbda43ce4917d1bed7aa3f6a367d665b14f6e4",
+    "before_sha256": "1acd8ac7f8e5cf54cac4992258ffafd2e6fc31e0e52039cacf7862b2ec60016b",
+    "after_sha256": "ae394833f7b8647f5897a8000f86faadd6b008ab2de3086900579e1e58aa0926"
+  },
+  {
+    "id": "tb-206-11",
+    "language": "eng",
+    "field": "reasoning",
+    "math": [
+      [
+        0,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><msqrt><mrow><mrow><mrow><mtext>0+2as</mtext></mrow></mrow></mrow></msqrt></mrow></mrow></math>"
+      ],
+      [
+        1,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><msqrt><mrow><mrow><mrow><mtext>2as</mtext></mrow></mrow></mrow></msqrt></mrow></mrow></math>"
+      ],
+      [
+        2,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><msqrt><mrow><mrow><mrow><mtext>2as</mtext></mrow></mrow></mrow></msqrt></mrow></mrow></math>"
+      ],
+      [
+        3,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><msqrt><mrow><mrow><mrow><mtext>s</mtext></mrow></mrow></mrow></msqrt></mrow></mrow></math>"
+      ]
+    ],
+    "source_sha256": "3b5c530c0ea13e93c54d9f64650cf7cf5b7a36a88d0d13c407008dcfa7b53501",
+    "before_sha256": "1a9d90a543ab88f810b14d2aaac78d9ff3ad25e9aa3d76c9555a95368b070914",
+    "after_sha256": "243ce4725b98ab096967ca786544a57625349f3a88ecef29d4aa4c41ff662d9a"
+  },
+  {
+    "id": "tb-206-12",
+    "language": "eng",
+    "field": "reasoning",
+    "math": [
+      [
+        0,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>d</mi><mi mathvariant=\"normal\">sin</mi><mi>θ</mi></math>"
+      ],
+      [
+        1,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>d</mi><mi mathvariant=\"normal\">sin</mi><mi>θ</mi></math>"
+      ],
+      [
+        2,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mo>(</mo><mi>m</mi><mi>g</mi><mi mathvariant=\"normal\">sin</mi><mi>θ</mi><mo>+</mo><mi>f</mi><mo>)</mo><mi>d</mi></math>"
+      ]
+    ],
+    "source_sha256": "3b5c530c0ea13e93c54d9f64650cf7cf5b7a36a88d0d13c407008dcfa7b53501",
+    "before_sha256": "e4f69c322ac2cfef927e98c097357ac9f0ccb8cff18d49a49b2891e91511978d",
+    "after_sha256": "71c63b1cb4b8c100ad328ae91f0048868c53965992498177cb0f9e6c0f41d7f5"
+  },
+  {
+    "id": "tb-206-14",
+    "language": "eng",
+    "field": "reasoning",
+    "math": [
+      [
+        0,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></mrow></math>"
+      ],
+      [
+        1,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></mrow></math>"
+      ],
+      [
+        2,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></mrow></math>"
+      ]
+    ],
+    "source_sha256": "3b5c530c0ea13e93c54d9f64650cf7cf5b7a36a88d0d13c407008dcfa7b53501",
+    "before_sha256": "9a5b70cecde283301274f7c6863925828e8bbcb29c30f547ccf54d5b836541b4",
+    "after_sha256": "a6ee0c7277882dc967f588b90124e817d7b7bb3e184d3cb4c6bc44e4704324e8"
+  },
+  {
+    "id": "tb-206-20",
+    "language": "eng",
+    "field": "answer",
+    "math": [
+      [
+        0,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></mrow></math>"
+      ],
+      [
+        1,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></mrow></math>"
+      ]
+    ],
+    "source_sha256": "3b5c530c0ea13e93c54d9f64650cf7cf5b7a36a88d0d13c407008dcfa7b53501",
+    "before_sha256": "07c90c4aa493102255ecee804a5cdc27527ee652290811aa988cbf9e0102f0dc",
+    "after_sha256": "011753ba0d3188b972c6e477219a12bcae33ceb0a9a6fdd4abc25ae104b26edb"
+  },
+  {
+    "id": "tb-206-21",
+    "language": "eng",
+    "field": "answer",
+    "math": [
+      [
+        0,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></mrow></math>"
+      ],
+      [
+        1,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></mrow></math>"
+      ]
+    ],
+    "replacements": [
+      [
+        "<p>      <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></mrow></math><i>m</i><i>u</i><sup>2</sup> − 0  = <i>mg</i>∆<i>h</i> + <i>fs</i></p>",
+        "<p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>m</mi><msup><mi>u</mi><mn>2</mn></msup><mo>=</mo><mi>m</mi><mi>g</mi><mi>d</mi><mo>+</mo><mi>f</mi><mi>d</mi></math></p>"
+      ],
+      [
+        "<p>      <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></mrow></math>× 1 × 4<sup>2</sup>  = 1 × 9.81 × <i>d</i> + 5 × <i>d</i>  1M</p>",
+        "<p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>×</mo><mn>1</mn><mo>×</mo><msup><mn>4</mn><mn>2</mn></msup></math> <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mo>=</mo><mn>1</mn><mo>×</mo><mn>9.81</mn><mo>×</mo><mi>d</mi></math> <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mo>+</mo><mn>5</mn><mo>×</mo><mi>d</mi></math>  1M</p>"
+      ],
+      [
+        "The metal cylinder can reach a height of 0.540 m. The boy cannot win the game.",
+        "The cylinder reaches 0.540 m, below the bell at 3 m. The boy cannot win the game."
+      ],
+      [
+        "Use a heavier metal cylinder.",
+        "Use a heavier metal cylinder, assuming the strike transfers the same energy."
+      ]
+    ],
+    "source_sha256": "3b5c530c0ea13e93c54d9f64650cf7cf5b7a36a88d0d13c407008dcfa7b53501",
+    "before_sha256": "e07e2d87969f47eef13d86f87a8e1bedd7df35a8e0821e1b2b8e935976e0e113",
+    "after_sha256": "98a8993992302e14e0fec46d5d1ba0839e7878800be17476cb1b4f8cbffdf722"
+  },
+  {
+    "id": "tb-206-22",
+    "language": "eng",
+    "field": "answer",
+    "math": [
+      [
+        2,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></mrow></math>"
+      ],
+      [
+        3,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></mrow></math>"
+      ]
+    ],
+    "source_sha256": "3b5c530c0ea13e93c54d9f64650cf7cf5b7a36a88d0d13c407008dcfa7b53501",
+    "before_sha256": "2addeac93f123fbb25accb5a89cf42e92a775123ef3dd4a3e50489f3d8ad7e50",
+    "after_sha256": "410d70ca66848a44c34fb2fb38b697b709bfab9983d0c7c4a33e5ddd77b11876"
+  },
+  {
+    "id": "tb-206-24",
+    "language": "eng",
+    "field": "answer",
+    "math": [
+      [
+        0,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></math>"
+      ]
+    ],
+    "source_sha256": "3b5c530c0ea13e93c54d9f64650cf7cf5b7a36a88d0d13c407008dcfa7b53501",
+    "before_sha256": "f275fdfc189bbefea80f8af43ace32f1986f82382191bd7683e78b6e5b8d1ef8",
+    "after_sha256": "7f64542855f68cec4635fbf0f0964b593a2b29031b5d5b2f39405c0d050a8662"
+  },
+  {
+    "id": "tb-206-25",
+    "language": "eng",
+    "field": "answer",
+    "math": [
+      [
+        2,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></mrow></math>"
+      ],
+      [
+        3,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></mrow></math>"
+      ]
+    ],
+    "source_sha256": "3b5c530c0ea13e93c54d9f64650cf7cf5b7a36a88d0d13c407008dcfa7b53501",
+    "before_sha256": "33377d23355bf5a7d57376feddb96fd7a5f8b79818ab7ef6f9301288877bf77c",
+    "after_sha256": "7f8801b6ae2174681a1c9ee221d1c5f174a321ce4332381d6a0027e7362c5075"
+  },
+  {
+    "id": "tb-206-27",
+    "language": "eng",
+    "field": "answer",
+    "math": [
+      [
+        0,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></math>"
+      ],
+      [
+        1,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></mrow></math>"
+      ]
+    ],
+    "source_sha256": "3b5c530c0ea13e93c54d9f64650cf7cf5b7a36a88d0d13c407008dcfa7b53501",
+    "before_sha256": "bce97d46d97e9d6b36b55392d58ce2b7c33169364e6db47f90ff91a27bae47b3",
+    "after_sha256": "7eab8640f1636c93e83792aa8ff8b31d83efb31d4e5f153441d09fb3bd13fadf"
+  },
+  {
+    "id": "tb-206-28",
+    "language": "eng",
+    "field": "answer",
+    "math": [
+      [
+        0,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></mrow></math>"
+      ],
+      [
+        1,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></mrow></math>"
+      ]
+    ],
+    "source_sha256": "3b5c530c0ea13e93c54d9f64650cf7cf5b7a36a88d0d13c407008dcfa7b53501",
+    "before_sha256": "de640093f8eaf540064dbb49a1132ff466f7b238d50ceef324ed251d3cdba669",
+    "after_sha256": "74ee54550cbec9ce5b0a7639d82816a659936c153cf90aa4987da84bdad07029"
+  },
+  {
+    "id": "tb-206-3",
+    "language": "eng",
+    "field": "reasoning",
+    "math": [
+      [
+        0,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></mrow></math>"
+      ],
+      [
+        1,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></mrow></math>"
+      ]
+    ],
+    "source_sha256": "3b5c530c0ea13e93c54d9f64650cf7cf5b7a36a88d0d13c407008dcfa7b53501",
+    "before_sha256": "398e6933961bebe6d21118a763102a2c7c2e66c08459c5a056750a7e4f642c6c",
+    "after_sha256": "3297ce4851a348633193dd554c42d94cdc9d3c7835c72e121824b5553508e8eb"
+  },
+  {
+    "id": "tb-206-5",
+    "language": "eng",
+    "field": "reasoning",
+    "math": [
+      [
+        1,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></mrow></math>"
+      ]
+    ],
+    "source_sha256": "3b5c530c0ea13e93c54d9f64650cf7cf5b7a36a88d0d13c407008dcfa7b53501",
+    "before_sha256": "72eaf2ff4d88594705a1ae55cff2bba57beb1b5aa9cc81bd81771867dcd728b6",
+    "after_sha256": "899f6c4d0aae221fbbf0d2a71209fe06d7927c877b2758a8e20a31ef056bbd2a"
+  },
+  {
+    "id": "tb-206-6",
+    "language": "eng",
+    "field": "reasoning",
+    "math": [
+      [
+        0,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></mrow></math>"
+      ],
+      [
+        1,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></mrow></math>"
+      ],
+      [
+        2,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mfrac><mrow><mrow><msub><mrow><mrow><mrow><mtext>v</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>P</mtext></mrow></mrow></mrow></msub></mrow></mrow><mrow><mrow><msub><mrow><mrow><mrow><mtext>v</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>T</mtext></mrow></mrow></mrow></msub></mrow></mrow></mfrac></mrow></mrow></math>"
+      ],
+      [
+        3,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><msqrt><mrow><mrow><mfrac><mrow><mrow><msub><mrow><mrow><mrow><mtext>m</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>T</mtext></mrow></mrow></mrow></msub></mrow></mrow><mrow><mrow><msub><mrow><mrow><mrow><mtext>m</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>P</mtext></mrow></mrow></mrow></msub></mrow></mrow></mfrac></mrow></mrow></msqrt></mrow></mrow></math>"
+      ],
+      [
+        4,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><msqrt><mrow><mrow><mfrac><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow></mfrac></mrow></mrow></msqrt></mrow></mrow></math>"
+      ]
+    ],
+    "source_sha256": "3b5c530c0ea13e93c54d9f64650cf7cf5b7a36a88d0d13c407008dcfa7b53501",
+    "before_sha256": "97e17c36240a01a6d241de8a2685ea648d1865ebd59b1e7ffb80f789b92b03a4",
+    "after_sha256": "7067a1c4cc735b17de978022215cb94262579f39b666ed5354b4a645ef0c99ba"
+  },
+  {
+    "id": "tb-206-7",
+    "language": "eng",
+    "field": "reasoning",
+    "math": [
+      [
+        0,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></mrow></math>"
+      ],
+      [
+        1,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></math>"
+      ],
+      [
+        2,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></math>"
+      ]
+    ],
+    "source_sha256": "3b5c530c0ea13e93c54d9f64650cf7cf5b7a36a88d0d13c407008dcfa7b53501",
+    "before_sha256": "a39a5a8d77044ff711862465b165b024d26c0327aab77c8749bbad0fc935ca2a",
+    "after_sha256": "d0fe245ff584e0279bc2340a9335b4eb92bd3eb902cb54f1c1ee69e997c3f87e"
+  },
+  {
+    "id": "tb-206-9",
+    "language": "eng",
+    "field": "reasoning",
+    "math": [
+      [
+        0,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></mrow></math>"
+      ],
+      [
+        1,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></mrow></math>"
+      ]
+    ],
+    "source_sha256": "3b5c530c0ea13e93c54d9f64650cf7cf5b7a36a88d0d13c407008dcfa7b53501",
+    "before_sha256": "40d01831f537aab36fd27e477b427be0a79dfb9a03ce13b016d987e75856f6af",
+    "after_sha256": "93f202a62cb0945d88d410fc7127df0c367ee7668e198a2b1e2734fdfccbdce2"
+  },
+  {
+    "id": "tb-207-10",
+    "language": "eng",
+    "field": "reasoning",
+    "math": [
+      [
+        6,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mrow><mtext>(</mtext></mrow><mfrac><mrow><mrow><msup><mrow><mrow><mrow><mtext>M</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></msup></mrow></mrow><mrow><mrow><mrow><mtext>m</mtext></mrow></mrow></mrow></mfrac><mrow><mtext>+M)</mtext></mrow></mrow></mrow></math>"
+      ]
+    ],
+    "source_sha256": "b1be45bed367837dacfa03274307424e65de1e17f3bf5eda526ddb13d1617354",
+    "before_sha256": "175ba44eb55895e57f6a4f85745ba899035f55bafd7e5999e9eade7908d8a49f",
+    "after_sha256": "6e4d6cb4a73790e54127fe05f33ac0c99d75d255749ce72ebd73d94fe7ae694e"
+  },
+  {
+    "id": "tb-207-7",
+    "language": "eng",
+    "field": "reasoning",
+    "replacements": [
+      [
+        "1.18<i>m</i><i><sub>X</sub></i> + 1.5<i>m</i>",
+        "1.1<i>m</i><i><sub>X</sub></i> + 1.6<i>m</i>"
+      ],
+      [
+        "0.32<i>m</i><i><sub>X</sub></i>  = 0.4<i>m</i>",
+        "0.4<i>m</i><i><sub>X</sub></i>  = 0.5<i>m</i>"
+      ]
+    ],
+    "math": [
+      [
+        1,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mfrac><mrow><mrow><mrow><mtext>0.5</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>0.4</mtext></mrow></mrow></mrow></mfrac></mrow></mrow></math>"
+      ]
+    ],
+    "source_sha256": "b1be45bed367837dacfa03274307424e65de1e17f3bf5eda526ddb13d1617354",
+    "before_sha256": "77ae9568535085ef6ffc6519f29da21260cf02743b0a210ec98159b19539258b",
+    "after_sha256": "30c414cd99ba1216dc1b2dc67e00837c9868f0143adb2edc9d776c14ae15e8cc"
+  },
+  {
+    "id": "tb-208-10",
+    "language": "eng",
+    "field": "reasoning",
+    "math": [
+      [
+        0,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></math>"
+      ],
+      [
+        1,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></math>"
+      ],
+      [
+        2,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><msqrt><mrow><mrow><msubsup><mrow><mrow><mrow><mtext>v</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>x</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></msubsup><mrow><mtext>+</mtext></mrow><msubsup><mrow><mrow><mrow><mtext>v</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>y</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></msubsup></mrow></mrow></msqrt></mrow></mrow></math>"
+      ]
+    ],
+    "source_sha256": "c94936e530634927912ca91940eb279a6e5dde90d164f6199f94fd512b00952b",
+    "before_sha256": "d13594f91e9347bfb88aee623d7ccb8a9ddbe565535d42dc6fb6c7d0ebb7cd7b",
+    "after_sha256": "eb0fbceda3c3c36f2c69b83fc897bdac238fc1110f2dac6404d97dcc33cd9168"
+  },
+  {
+    "id": "tb-208-16",
+    "language": "eng",
+    "field": "answer",
+    "math": [
+      [
+        0,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></math>"
+      ],
+      [
+        1,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></math>"
+      ],
+      [
+        2,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></math>"
+      ],
+      [
+        3,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></math>"
+      ],
+      [
+        4,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></math>"
+      ],
+      [
+        5,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></math>"
+      ],
+      [
+        8,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><msqrt><mrow><mrow><msubsup><mrow><mrow><mrow><mtext>u</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>x</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></msubsup><mrow><mtext>+</mtext></mrow><msubsup><mrow><mrow><mrow><mtext>u</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>y</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></msubsup></mrow></mrow></msqrt></mrow></mrow></math>"
+      ]
+    ],
+    "source_sha256": "c94936e530634927912ca91940eb279a6e5dde90d164f6199f94fd512b00952b",
+    "before_sha256": "d60cb5854d6a86c83af0391d275039dc3734d27ea0dbf7ff93f8221179a2891a",
+    "after_sha256": "bf9c58cc23834ad74798aa0aef444cbcb34dbc5740c12ae3a571c28d5e9584fc"
+  },
+  {
+    "id": "tb-208-17",
+    "language": "eng",
+    "field": "answer",
+    "math": [
+      [
+        0,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></math>"
+      ],
+      [
+        1,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></math>"
+      ],
+      [
+        2,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></math>"
+      ],
+      [
+        3,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></math>"
+      ]
+    ],
+    "source_sha256": "c94936e530634927912ca91940eb279a6e5dde90d164f6199f94fd512b00952b",
+    "before_sha256": "81d85dcd81f3e197cac7dabc9b651af6c65b6505afd9ee12032a8849ab38fe76",
+    "after_sha256": "0d7e167171d61b116e01653535195b02308d95e2dab0e0a29161c526610bce24"
+  },
+  {
+    "id": "tb-208-18",
+    "language": "eng",
+    "field": "answer",
+    "math": [
+      [
+        0,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><msqrt><mrow><mrow><msubsup><mrow><mrow><mrow><mtext>v</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>x</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></msubsup><mrow><mtext>+</mtext></mrow><msubsup><mrow><mrow><mrow><mtext>v</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>y</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></msubsup></mrow></mrow></msqrt></mrow></mrow></math>"
+      ]
+    ],
+    "source_sha256": "c94936e530634927912ca91940eb279a6e5dde90d164f6199f94fd512b00952b",
+    "before_sha256": "527edba6b76af0d40e3c2883dc7dba4c4b233231aa9e6505ae2388cdb0dbda0f",
+    "after_sha256": "0c708253f2486944ee401869209dcb81c29a82fe2bc767de152a8ca3e80ecb30"
+  },
+  {
+    "id": "tb-208-19",
+    "language": "eng",
+    "field": "answer",
+    "math": [
+      [
+        0,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></math>"
+      ],
+      [
+        1,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></math>"
+      ],
+      [
+        2,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></math>"
+      ],
+      [
+        3,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></math>"
+      ],
+      [
+        4,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></math>"
+      ],
+      [
+        5,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></math>"
+      ],
+      [
+        6,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></math>"
+      ],
+      [
+        7,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></math>"
+      ],
+      [
+        8,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></math>"
+      ],
+      [
+        9,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></math>"
+      ],
+      [
+        10,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></math>"
+      ],
+      [
+        11,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></math>"
+      ]
+    ],
+    "source_sha256": "c94936e530634927912ca91940eb279a6e5dde90d164f6199f94fd512b00952b",
+    "before_sha256": "aaa089ce09b1a6bbbafd42dbfa9b6468cab63d19f593f258aeaddead41e8e20b",
+    "after_sha256": "c02c9427af9e827c82065bc7e26b913b86d4fb51446dcc3389fa7952479890a6"
+  },
+  {
+    "id": "tb-208-2",
+    "language": "eng",
+    "field": "reasoning",
+    "math": [
+      [
+        0,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></math>"
+      ],
+      [
+        1,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></math>"
+      ]
+    ],
+    "source_sha256": "c94936e530634927912ca91940eb279a6e5dde90d164f6199f94fd512b00952b",
+    "before_sha256": "34d075d1d26e5d44576c2c8f854b06634ac9fcb6e24151c9bfaccddf8780ca4a",
+    "after_sha256": "d9b47b772bcca69bb4fde6e72c68fc844399494581ac55214ec89538d3ccc511"
+  },
+  {
+    "id": "tb-208-20",
+    "language": "eng",
+    "field": "answer",
+    "math": [
+      [
+        1,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></math>"
+      ],
+      [
+        2,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></math>"
+      ]
+    ],
+    "source_sha256": "c94936e530634927912ca91940eb279a6e5dde90d164f6199f94fd512b00952b",
+    "before_sha256": "1ee27dbf467009dc18d4f2cf59ccfa2c484784cce31d8a63e0e85a225df83f8a",
+    "after_sha256": "7d886676fc4f9adaf851ca80ed5238be67d4cc35fb86ad08110de7459da3cde7"
+  },
+  {
+    "id": "tb-208-21",
+    "language": "eng",
+    "field": "answer",
+    "math": [
+      [
+        0,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></math>"
+      ],
+      [
+        1,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></math>"
+      ],
+      [
+        4,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></math>"
+      ],
+      [
+        5,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></math>"
+      ]
+    ],
+    "source_sha256": "c94936e530634927912ca91940eb279a6e5dde90d164f6199f94fd512b00952b",
+    "before_sha256": "3db3f76025e4700fd20d64a785221e3a7769aaa32aed71fdf1b926faac9d81a4",
+    "after_sha256": "8bcc91c5bc2f0fae114852a9a187a1db1ea9cc8c21238fce1a48b056488bb61c"
+  },
+  {
+    "id": "tb-208-22",
+    "language": "eng",
+    "field": "answer",
+    "math": [
+      [
+        0,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></math>"
+      ],
+      [
+        1,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></math>"
+      ],
+      [
+        2,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></math>"
+      ]
+    ],
+    "source_sha256": "c94936e530634927912ca91940eb279a6e5dde90d164f6199f94fd512b00952b",
+    "before_sha256": "e96920d847506203b9e7c0fb8a4fdc9f7a59613334f2888286fbab78f762725d",
+    "after_sha256": "51079d4becbe602a323e5c1f70dec71c5d81b3f58a6ca52725ac1efcbaf64860"
+  },
+  {
+    "id": "tb-208-23",
+    "language": "eng",
+    "field": "answer",
+    "math": [
+      [
+        0,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></math>"
+      ],
+      [
+        1,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></math>"
+      ],
+      [
+        2,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></math>"
+      ],
+      [
+        3,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></math>"
+      ],
+      [
+        4,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></math>"
+      ]
+    ],
+    "source_sha256": "c94936e530634927912ca91940eb279a6e5dde90d164f6199f94fd512b00952b",
+    "before_sha256": "e0c322cb2ff93b102689a6c81a573b4bdf3e92d468345b1adf9525a4bc52a3ef",
+    "after_sha256": "f3dd6f38c6436fb9a5ce6d698b890d0022bacb979eefbc7b0d70ca7fa4fa5008"
+  },
+  {
+    "id": "tb-208-25",
+    "language": "eng",
+    "field": "answer",
+    "math": [
+      [
+        0,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></math>"
+      ],
+      [
+        1,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></math>"
+      ],
+      [
+        2,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><msqrt><mrow><mrow><msubsup><mrow><mrow><mrow><mtext>v</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>x</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></msubsup><mrow><mtext>+</mtext></mrow><msubsup><mrow><mrow><mrow><mtext>v</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>y</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></msubsup></mrow></mrow></msqrt></mrow></mrow></math>"
+      ]
+    ],
+    "source_sha256": "c94936e530634927912ca91940eb279a6e5dde90d164f6199f94fd512b00952b",
+    "before_sha256": "c4a14acd0df9a1ab1a5040c41cb04aa03f2d586db11fbbffe890c28e348a960d",
+    "after_sha256": "aac5acc01490d56f977ff7f3f2253af81c8ae442808a54ef1ea6944dcd737b82"
+  },
+  {
+    "id": "tb-208-3",
+    "language": "eng",
+    "field": "reasoning",
+    "math": [
+      [
+        0,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></math>"
+      ],
+      [
+        1,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></math>"
+      ]
+    ],
+    "source_sha256": "c94936e530634927912ca91940eb279a6e5dde90d164f6199f94fd512b00952b",
+    "before_sha256": "6caad7819fc658b92fccbb14d3f3764555d66373a7151c65370c1f85cd53bf1d",
+    "after_sha256": "d130aca5e92b4766e68ef5893857143f7a3a2064105004d11e2c377749c52d44"
+  },
+  {
+    "id": "tb-208-4",
+    "language": "eng",
+    "field": "reasoning",
+    "math": [
+      [
+        2,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></math>"
+      ],
+      [
+        3,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></math>"
+      ],
+      [
+        6,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></math>"
+      ],
+      [
+        7,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></math>"
+      ]
+    ],
+    "source_sha256": "c94936e530634927912ca91940eb279a6e5dde90d164f6199f94fd512b00952b",
+    "before_sha256": "2ab59fc3fab63a77d8c4e2e83d49f6be17c2598d140b18bb8ffeeaac331fd4c0",
+    "after_sha256": "1966f17e4dbf759469453f19f2fb9e7325cb3ba41de3cf84e8f91e8c798558b0"
+  },
+  {
+    "id": "tb-208-8",
+    "language": "eng",
+    "field": "reasoning",
+    "math": [
+      [
+        1,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></math>"
+      ],
+      [
+        2,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></math>"
+      ]
+    ],
+    "source_sha256": "c94936e530634927912ca91940eb279a6e5dde90d164f6199f94fd512b00952b",
+    "before_sha256": "a8eba756f16d9b76a7a44a0a0f6a2e073b4bd7eed2df3508e1b174d54b482583",
+    "after_sha256": "8e19a06b2346838b193d96185042e4f08e63c19c1c64606b6e322e6242fa1a96"
+  },
+  {
+    "id": "tb-208-9",
+    "language": "eng",
+    "field": "reasoning",
+    "math": [
+      [
+        0,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></math>"
+      ],
+      [
+        1,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></math>"
+      ]
+    ],
+    "source_sha256": "c94936e530634927912ca91940eb279a6e5dde90d164f6199f94fd512b00952b",
+    "before_sha256": "c5ebc66523df6c6c14a6f82989a3d97cc2e87b43bdf7b2d2e692e52c9c8351c9",
+    "after_sha256": "c257eaa12f76bd1cc5f73b7e68419015414bee70500fd038157e0e1b8f798701"
+  },
+  {
+    "id": "tb-209-20",
+    "language": "eng",
+    "field": "answer",
+    "math": [
+      [
+        0,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mfrac><mrow><mrow><msup><mrow><mrow><mrow><mtext>v</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></msup></mrow></mrow><mrow><mrow><mrow><mtext>r</mtext></mrow></mrow></mrow></mfrac></mrow></mrow></math>"
+      ]
+    ],
+    "source_sha256": "970fb608bb6b5d61834f04da16d63683be49e1495fcd8824f6a4e3e505381264",
+    "before_sha256": "ccbe4266a5faaf38b641a6b7cf6473ab1c9ece3b4d82dae848ab7884816ca94a",
+    "after_sha256": "68eea803947bf62871073f63634b528b66f8fa99eaf9906115602dd5ed9f7d54"
+  },
+  {
+    "id": "tb-209-23",
+    "language": "eng",
+    "field": "answer",
+    "math": [
+      [
+        0,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>m</mtext></mrow><msup><mrow><mrow><mrow><mtext>v</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></msup></mrow></mrow><mrow><mrow><mrow><mtext>r</mtext></mrow></mrow></mrow></mfrac></mrow></math>"
+      ]
+    ],
+    "source_sha256": "970fb608bb6b5d61834f04da16d63683be49e1495fcd8824f6a4e3e505381264",
+    "before_sha256": "ff58e28a1ab49ba391534740ead4b42ff61f5159f6655711a04cd786d8f41e4f",
+    "after_sha256": "df612959d1d85d634275c9843257c2fdd49655b0ac4bcbb7933b6f10ea900f10"
+  },
+  {
+    "id": "tb-210-11",
+    "language": "eng",
+    "field": "reasoning",
+    "source_sha256": "5d2ec37e69fd2c0d98127512a150148ee82df49e065fa1d2dc0a7285d21382ce",
+    "before_sha256": "d102fd2da4291ccf6692b1c459c32a831da86de650286100390fd6706f7e4a22",
+    "replacements": [
+      [
+        "<mtext>slopeofthegraph</mtext>",
+        "<mtext>slope of the graph</mtext>"
+      ]
+    ],
+    "after_sha256": "06dd0722642555b40c47bfbd548a543ac54a534c1890e4784604349e15b72f0c"
+  },
+  {
+    "id": "tb-210-17",
+    "language": "eng",
+    "field": "answer",
+    "math": [
+      [
+        0,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mfrac><mrow><mrow><mrow><mtext>GM</mtext></mrow></mrow></mrow><mrow><mrow><msup><mrow><mrow><mrow><mtext>r</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></msup></mrow></mrow></mfrac></mrow></mrow></math>"
+      ],
+      [
+        2,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>GMm</mtext></mrow></mrow></mrow><mrow><mrow><msup><mrow><mrow><mrow><mtext>r</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></msup></mrow></mrow></mfrac></mrow></math>"
+      ],
+      [
+        3,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>m</mtext></mrow><msup><mrow><mrow><mrow><mtext>v</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></msup></mrow></mrow><mrow><mrow><mrow><mtext>r</mtext></mrow></mrow></mrow></mfrac></mrow></math>"
+      ],
+      [
+        4,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><msqrt><mrow><mrow><mfrac><mrow><mrow><mrow><mtext>GM</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>r</mtext></mrow></mrow></mrow></mfrac></mrow></mrow></msqrt></mrow></mrow></math>"
+      ],
+      [
+        6,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>2πr</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>v</mtext></mrow></mrow></mrow></mfrac></mrow></math>"
+      ]
+    ],
+    "source_sha256": "5d2ec37e69fd2c0d98127512a150148ee82df49e065fa1d2dc0a7285d21382ce",
+    "before_sha256": "328b65092c5dd90f79fa529baf825c29fb67039e4f196f927e0be878d2024740",
+    "after_sha256": "ed1f70ba1eb5d773ac294489b375e8a78756a1bd62ea92dfec9361c73f5fd167"
+  },
+  {
+    "id": "tb-210-18",
+    "language": "eng",
+    "field": "answer",
+    "math": [
+      [
+        0,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mfrac><mrow><mrow><mrow><mtext>GM</mtext></mrow></mrow></mrow><mrow><mrow><msup><mrow><mrow><mrow><mtext>r</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></msup></mrow></mrow></mfrac></mrow></mrow></math>"
+      ],
+      [
+        2,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></mrow></math>"
+      ],
+      [
+        3,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></mrow></math>"
+      ]
+    ],
+    "source_sha256": "5d2ec37e69fd2c0d98127512a150148ee82df49e065fa1d2dc0a7285d21382ce",
+    "before_sha256": "2a678795f7065d6dd604eedc29bd9d4db1a7e83608b183e1a0e494d4155a3f39",
+    "after_sha256": "31477598f4692e10310c0c45d17108cd584b2c1c3f7337c253c71c6a186b744f"
+  },
+  {
+    "id": "tb-210-20",
+    "language": "eng",
+    "field": "answer",
+    "math": [
+      [
+        0,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>GMm</mtext></mrow></mrow></mrow><mrow><mrow><msup><mrow><mrow><mrow><mtext>r</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></msup></mrow></mrow></mfrac></mrow></math>"
+      ],
+      [
+        1,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>m</mtext></mrow><msup><mrow><mrow><mrow><mtext>v</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></msup></mrow></mrow><mrow><mrow><mrow><mtext>r</mtext></mrow></mrow></mrow></mfrac></mrow></math>"
+      ],
+      [
+        2,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mfrac><mrow><mrow><mrow><mtext>r</mtext></mrow><msup><mrow><mrow><mrow><mtext>v</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></msup></mrow></mrow><mrow><mrow><mrow><mtext>G</mtext></mrow></mrow></mrow></mfrac></mrow></mrow></math>"
+      ]
+    ],
+    "source_sha256": "5d2ec37e69fd2c0d98127512a150148ee82df49e065fa1d2dc0a7285d21382ce",
+    "before_sha256": "18f26a926c7ba2b931c080475643639913369630b5b8144214435be8e3fa5313",
+    "after_sha256": "f6c8966690d73c3e215e8db8588ebe48cc30a18b01f57ddd918f1daf32f962ae"
+  },
+  {
+    "id": "tb-210-21",
+    "language": "eng",
+    "field": "answer",
+    "math": [
+      [
+        1,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><msup><mrow><mrow><msub><mrow><mrow><mrow><mtext>R</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>E</mtext></mrow></mrow></mrow></msub></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></msup></mrow></mrow><mrow><mrow><msup><mrow><mrow><mrow><mtext>r</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></msup></mrow></mrow></mfrac></mrow></math>"
+      ],
+      [
+        4,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><msqrt><mrow><mrow><mfrac><mrow><mrow><msub><mrow><mrow><mrow><mtext>g</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>0</mtext></mrow></mrow></mrow></msub><msup><mrow><mrow><msub><mrow><mrow><mrow><mtext>R</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>E</mtext></mrow></mrow></mrow></msub></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></msup></mrow></mrow><mrow><mrow><mrow><mtext>r</mtext></mrow></mrow></mrow></mfrac></mrow></mrow></msqrt></mrow></mrow></math>"
+      ]
+    ],
+    "source_sha256": "5d2ec37e69fd2c0d98127512a150148ee82df49e065fa1d2dc0a7285d21382ce",
+    "before_sha256": "e9dfe3555a04a56e00d3438d19544f738dedb6dcec6d4f3457f88cfbd3f3d294",
+    "after_sha256": "03b670b8c41b35f6ffa9ad85d805c771a60c3e244d0b37a1cbefba561f9d6393"
+  },
+  {
+    "id": "tb-210-22",
+    "language": "eng",
+    "field": "answer",
+    "math": [
+      [
+        0,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>GM</mtext></mrow></mrow></mrow><mrow><mrow><msup><mrow><mrow><mrow><mtext>r</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></msup></mrow></mrow></mfrac></mrow></math>"
+      ],
+      [
+        1,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>M</mtext></mrow></mrow></mrow><mrow><mrow><msup><mrow><mrow><mrow><mtext>r</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></msup></mrow></mrow></mfrac></mrow></math>"
+      ],
+      [
+        4,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mfrac><mrow><mrow><msub><mrow><mrow><mrow><mtext>g</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>M</mtext></mrow></mrow></mrow></msub></mrow></mrow><mrow><mrow><msub><mrow><mrow><mrow><mtext>g</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>E</mtext></mrow></mrow></mrow></msub></mrow></mrow></mfrac></mrow></mrow></math>"
+      ]
+    ],
+    "source_sha256": "5d2ec37e69fd2c0d98127512a150148ee82df49e065fa1d2dc0a7285d21382ce",
+    "before_sha256": "14ddded94ebe337bc6ca54b6d05b0c726fc28653e2b1169f55148593bac9d0d7",
+    "after_sha256": "b9395853520d387aed8962213a4ff9f5bf1537af9cf895c85aa85ec1e0382711"
+  },
+  {
+    "id": "tb-210-23",
+    "language": "eng",
+    "field": "answer",
+    "math": [
+      [
+        0,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></mrow></math>"
+      ],
+      [
+        1,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac></mrow></mrow></math>"
+      ],
+      [
+        2,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>GM</mtext></mrow></mrow></mrow><mrow><mrow><msup><mrow><mrow><mrow><mtext>r</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></msup></mrow></mrow></mfrac></mrow></math>"
+      ],
+      [
+        6,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><msup><mrow><mrow><mrow><mtext>v</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></msup></mrow></mrow><mrow><mrow><mrow><mtext>r</mtext></mrow></mrow></mrow></mfrac></mrow></math>"
+      ]
+    ],
+    "source_sha256": "5d2ec37e69fd2c0d98127512a150148ee82df49e065fa1d2dc0a7285d21382ce",
+    "before_sha256": "2b79fd0b2c51a6d572b5913cfd326d69486f2badf55dee4d4051a8a3acc6d7d9",
+    "after_sha256": "4f340da7b541579ff0d2b03a26df3cf5a3a2b0a1976ec43080333f010a7d0838"
+  },
+  {
+    "id": "tb-210-24",
+    "language": "eng",
+    "field": "answer",
+    "math": [
+      [
+        0,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>G</mtext></mrow><msub><mrow><mrow><mrow><mtext>M</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>E</mtext></mrow></mrow></mrow></msub></mrow></mrow><mrow><mrow><msup><mrow><mrow><mrow><mtext>r</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></msup></mrow></mrow></mfrac></mrow></math>"
+      ]
+    ],
+    "source_sha256": "5d2ec37e69fd2c0d98127512a150148ee82df49e065fa1d2dc0a7285d21382ce",
+    "before_sha256": "251d5cce75534aef02ece4ac5543561004a4bc116a5a39180b92c538117e5c9b",
+    "after_sha256": "ee5be518d383e44ae205511edea93251b5940a0b83e35e1bda2343916b1c8d9a"
+  },
+  {
+    "id": "tb-210-27",
+    "language": "eng",
+    "field": "answer",
+    "math": [
+      [
+        0,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mfrac><mrow><mrow><mrow><mtext>GMm</mtext></mrow></mrow></mrow><mrow><mrow><msup><mrow><mrow><mrow><mtext>r</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></msup></mrow></mrow></mfrac></mrow></mrow></math>"
+      ],
+      [
+        2,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>GMm</mtext></mrow></mrow></mrow><mrow><mrow><msup><mrow><mrow><mrow><mtext>r</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></msup></mrow></mrow></mfrac></mrow></math>"
+      ],
+      [
+        3,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>G1.5×0.05</mtext></mrow></mrow></mrow><mrow><mrow><msup><mrow><mrow><mrow><mtext>0.045</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></msup></mrow></mrow></mfrac><mrow><mtext>×0.1</mtext></mrow></mrow></math>"
+      ]
+    ],
+    "source_sha256": "5d2ec37e69fd2c0d98127512a150148ee82df49e065fa1d2dc0a7285d21382ce",
+    "before_sha256": "4be0419b95987b9533690deb1cf103d35c4c32b1ccdb511854018237b9292447",
+    "after_sha256": "165a8e3a68bc0eda83731c919bfa679273282f6d3c38836ec3f6b6a612767329"
+  },
+  {
+    "id": "tb-210-29",
+    "language": "eng",
+    "field": "answer",
+    "math": [
+      [
+        8,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><msqrt><mrow><mrow><mfrac><mrow><mrow><mrow><mtext>GM</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>r</mtext></mrow></mrow></mrow></mfrac></mrow></mrow></msqrt></mrow></mrow></math>"
+      ]
+    ],
+    "source_sha256": "5d2ec37e69fd2c0d98127512a150148ee82df49e065fa1d2dc0a7285d21382ce",
+    "before_sha256": "7217415324021d1be1efc2f0664322b58872ecf259e4cffc9054f1e553e10587",
+    "after_sha256": "6eebfe475d3a4c44557769bb3f95f09996189556a57325fba6f6905c81f778ad"
+  },
+  {
+    "id": "tb-210-30",
+    "language": "eng",
+    "field": "answer",
+    "source_sha256": "5d2ec37e69fd2c0d98127512a150148ee82df49e065fa1d2dc0a7285d21382ce",
+    "before_sha256": "d35c393183f7afa581ce67e128e614ba8c9f87b3013c692ad4db93eccc4d74e4",
+    "after_sha256": "9bd85845780c4436c549f4418bfe524ed7bd5100198fbc2c05e494ef177b1107",
+    "replacements": [
+      [
+        "<p>      = 9.81 ×<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>637</mtext></mrow><msup><mrow><mrow><mrow><mtext>0</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></msup></mrow></mrow><mrow><mrow><msup><mrow><mrow><mrow><mo>(</mo><mrow><mrow><mrow><mtext>6</mtext></mrow><mrow><mtext>3</mtext></mrow><mrow><mtext>7</mtext></mrow><mrow><mtext>0</mtext></mrow></mrow><mrow><mrow><mtext>9</mtext></mrow><mrow><mtext>0</mtext></mrow><mrow><mtext>0</mtext></mrow></mrow></mrow><mo>)</mo></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></msup></mrow></mrow></mfrac></mrow></math>  1M</p>",
+        "<p>= 9.81 × <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mfrac><msup><mn>6370</mn><mn>2</mn></msup><msup><mrow><mo>(</mo><mn>6370</mn><mo>+</mo><mn>900</mn><mo>)</mo></mrow><mn>2</mn></msup></mfrac></math> 1M</p>"
+      ]
+    ]
+  },
+  {
+    "id": "tb-3A01-19",
+    "language": "eng",
+    "field": "answer",
+    "source_sha256": "154e6a72ccd40dfed56888a6812ca26a45ef78782281df599ffafe3f91f7bd05",
+    "before_sha256": "8f51db30afa654e163ef1f9fc9185e5d824f55ab4002051e1b7b0761d9c8f38b",
+    "after_sha256": "76e551a66ed8586a3600532bd635d80492e2b49a7aa1779863b11034427a2a7a",
+    "replacements": [
+      [
+        "(Two reflected rays which appear to come from <i>I</i><sub>1</sub>)",
+        "(Two reflected rays which appear to come from <i>I</i><sub>2</sub>)"
+      ],
+      [
+        "(c)  Let <i>θ</i> be the angle of incidence of the first reflection.",
+        "Alternative solution. Let <i>θ</i> be the angle of incidence of the first reflection."
+      ],
+      [
+        "The angle between the incident ray and the reflected ray</p>",
+        "Total change in direction after two reflections</p>"
+      ]
+    ]
+  },
+  {
+    "id": "tb-3A02-19",
+    "language": "eng",
+    "field": "answer",
+    "source_sha256": "6c417395447b689b73eee550d99e488ca93477974820993eb878689c1b24e7b0",
+    "before_sha256": "b3441c4180a40bd050a8306dfb7700e588a46374461e83e4945ca7fa184fefeb",
+    "replacements": [
+      [
+        "<mtext>slopeofthegraph</mtext>",
+        "<mtext>slope of the graph</mtext>"
+      ]
+    ],
+    "after_sha256": "6018ab209075e3e74762fcaf581326138dbb34eed69629370214424cd75477a2"
+  },
+  {
+    "id": "tb-3A03-23",
+    "language": "eng",
+    "field": "answer",
+    "source_sha256": "0e1078610b61fc83af510818dc571fd1927dec92875a684a52bd61ee747f4b5a",
+    "before_sha256": "47caa4fb8c7d8121922b40d19a1b8827d249d61ec5aaa8332d084581e9275d8d",
+    "replacements": [
+      [
+        "<div class=\"study-table-wrap\"><table><tbody><tr><td><p>  (a)</p></td><td></td></tr></tbody></table></div>",
+        "<p>(a)</p><p class=\"study-figure\"><img src=\"assets/textbook-exercises/media/97a74b8f81d8ded42111477e.png\" alt=\"Straight line through the origin, with u + v on the vertical axis and uv on the horizontal axis\" style=\"width:315px\"/></p>"
+      ],
+      [
+        "<mtext>slopeofthegraph</mtext>",
+        "<mtext>slope of the graph</mtext>"
+      ]
+    ],
+    "after_sha256": "ab0547aa7f89be5569f5187909a4a63783e0cebf5106baeab00c5e9053ddcb29"
+  },
+  {
+    "id": "tb-3A03-29",
+    "language": "eng",
+    "field": "answer",
+    "source_sha256": "0e1078610b61fc83af510818dc571fd1927dec92875a684a52bd61ee747f4b5a",
+    "before_sha256": "1c874604aeb6d7883e46c0a8fc1570c4c67897f1c59432194364f88cd0e459d4",
+    "replacements": [
+      [
+        "<mtext>imagedistance</mtext>",
+        "<mtext>image distance</mtext>"
+      ],
+      [
+        "<mtext>objectdistance</mtext>",
+        "<mtext>object distance</mtext>"
+      ]
+    ],
+    "after_sha256": "b26752ed3db31251f9b11d52d5d705a40ac742834e043bcfb408e3d9a3570958"
+  },
+  {
+    "id": "tb-3A03-30",
+    "language": "eng",
+    "field": "answer",
+    "source_sha256": "0e1078610b61fc83af510818dc571fd1927dec92875a684a52bd61ee747f4b5a",
+    "before_sha256": "060ead5300985a599e5d707f0b37764441e1ca324ecd55047844bfc4d04385c6",
+    "replacements": [
+      [
+        "<p>  (a), (b)</p><p class=\"study-figure\"><img src=\"assets/textbook-exercises/media/8542ab3ce94294b49d4ffab5.png\" alt=\"\" style=\"width:288.4px\"/></p><p>    (Correct light ray to locate the image)<br/>  1A</p><p>    (Correct position of image)  1A</p><p>    (Correct light ray to locate the focus)<br/>   1A</p><p>    Focal length = 12 cm  1A</p>",
+        "<p>(a)</p><p class=\"study-figure\"><img src=\"assets/textbook-exercises/media/8542ab3ce94294b49d4ffab5.png\" alt=\"\" style=\"width:288.4px\"/></p><p>(Correct ray to locate the focus)  1A</p><p>Focal length = 12 cm  1A</p><p>(b) Use the same ray diagram as in (a).</p><p>(Correct ray to locate the image)  1A</p><p>The image is 18 cm from the lens, on the side opposite the object.  1A</p>"
+      ],
+      [
+        "<mtext>imagedistance</mtext>",
+        "<mtext>image distance</mtext>"
+      ],
+      [
+        "<mtext>objectdistance</mtext>",
+        "<mtext>object distance</mtext>"
+      ]
+    ],
+    "after_sha256": "19969eaf9a49eaec7a5a4d6d7b11f327bc8164fb8980dd9a1cf609f22fb6f3e9"
+  },
+  {
+    "id": "tb-3A03-9",
+    "language": "eng",
+    "field": "reasoning",
+    "source_sha256": "0e1078610b61fc83af510818dc571fd1927dec92875a684a52bd61ee747f4b5a",
+    "before_sha256": "88e14124a67e1f851624064287401bc30fc44b865c17992262806e713b53bd11",
+    "replacements": [
+      [
+        "<mtext>imagedistance</mtext>",
+        "<mtext>image distance</mtext>"
+      ],
+      [
+        "<mtext>objectdistance</mtext>",
+        "<mtext>object distance</mtext>"
+      ]
+    ],
+    "after_sha256": "70c4241d8b9a4b7bccd64904fca4897c89795cccaf6b310d3678c5e0f0a64088"
+  },
+  {
+    "id": "tb-3B04-18",
+    "language": "eng",
+    "field": "answer",
+    "source_sha256": "ce4955eaa02f2dfff1d869d1830f48153016d479791ee42b406abae452601c85",
+    "before_sha256": "1abd427a4f02c2c39914f523b3ad4dc06d45391c77a0927d050cff13a24e7330",
+    "replacements": [
+      [
+        "<div class=\"study-table-wrap\"><table><tbody><tr><td><p>  (d)</p></td><td></td></tr></tbody></table></div>",
+        "<p>(d)</p><p class=\"study-figure\"><img src=\"assets/textbook-exercises/media/7dbf42efa1401971fd5763a6.png\" alt=\"Displacement against time, starting at a crest. The period is 0.2 s.\" style=\"width:315px\"/></p>"
+      ],
+      [
+        "<div class=\"study-table-wrap\"><table><tbody><tr><td><p>  (e)</p></td><td></td></tr></tbody></table></div>",
+        "<p>(e)</p><p class=\"study-figure\"><img src=\"assets/textbook-exercises/media/10888015cfef78b304f466f4.png\" alt=\"Kinetic energy against time, starting at zero. The period is 0.1 s.\" style=\"width:315px\"/></p>"
+      ]
+    ],
+    "after_sha256": "9a39681027553be15016c86da1add142fa70694cc3374c08aced11ef6a2bfade"
+  },
+  {
+    "id": "tb-3B04-22",
+    "language": "eng",
+    "field": "answer",
+    "source_sha256": "ce4955eaa02f2dfff1d869d1830f48153016d479791ee42b406abae452601c85",
+    "before_sha256": "4d097dc2cfa4a87d3dcc885855a8c9018966df6010d298936763719a06a984a9",
+    "replacements": [
+      [
+        "<div class=\"study-table-wrap\"><table><tbody><tr><td><p>  (d)</p></td><td></td></tr></tbody></table></div>",
+        "<p>(d)</p><p class=\"study-figure\"><img src=\"assets/textbook-exercises/media/99031516f642f6e8c9025f97.png\" alt=\"Displacement against time, starting at +3 cm. The period is 0.4 s.\" style=\"width:315px\"/></p>"
+      ]
+    ],
+    "after_sha256": "a5ee3fcc072c4c7f3f0aaf35a8594de07fabe8200b32ea39232e6a46fac62ec0"
+  },
+  {
+    "id": "tb-401-25",
+    "language": "eng",
+    "field": "answer",
+    "replacements": [
+      [
+        "The gold leaf deflects more.",
+        "The gold leaf initially deflects less as the negative rod pushes electrons toward it, reducing its positive charge."
+      ]
+    ],
+    "source_sha256": "f9fbdc8c4ff359c260f07e23aea1d2882aafaefac19ca26c47ea244b6161ab94",
+    "before_sha256": "8e94f4323745e22311d6e9dcf1f494eca46a5bb5fc297f2d723863fc90a7d625",
+    "after_sha256": "1f69f3be546b8a3d8dd806ab9b722329f8ce4a0b63bbc8921ecd15db454421fb"
+  },
+  {
+    "id": "tb-401-8",
+    "language": "eng",
+    "field": "reasoning",
+    "replacements": [
+      [
+        "<p>  Let <i>θ</i><i><sub>X</sub></i> be the angle between the vertical and the string suspending <i>X</i>.</p><p>  Let <i>F</i> be the magnitude of horizontal component of the electrostatic force between <i>X</i> and <i>Y</i>.</p><p>  tan <i>θ</i><i><sub>X</sub></i> =<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mfrac><mrow><mrow><mrow><mtext>F</mtext></mrow></mrow></mrow><mrow><mrow><msub><mrow><mrow><mrow><mtext>m</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>X</mtext></mrow></mrow></mrow></msub><mrow><mtext>g</mtext></mrow></mrow></mrow></mfrac></mrow></mrow></math></p><p>  Let <i>θ</i><i><sub>Y</sub></i> be the angle between the vertical and the string suspending <i>Y</i>.</p><p>  tan <i>θ</i><i><sub>Y</sub></i> =<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mfrac><mrow><mrow><mrow><mtext>F</mtext></mrow></mrow></mrow><mrow><mrow><msub><mrow><mrow><mrow><mtext>m</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>Y</mtext></mrow></mrow></mrow></msub><mrow><mtext>g</mtext></mrow></mrow></mrow></mfrac></mrow></mrow></math></p><p>  Since <i>θ</i><i><sub>X</sub></i> &gt; <i>θ</i><i><sub>Y</sub></i>, <i>m</i><i><sub>Y</sub></i> &gt; <i>m</i><i><sub>X</sub></i>.</p><p>  ∴ (3) is correct.</p>",
+        "<p>Take moments about the common suspension point for the two spheres together. The string tensions have zero moment about this point and the electrostatic forces are internal. The weights produce opposite moments. Let ℓ be the common string length and let θ<sub>X</sub> and θ<sub>Y</sub> be the angles from the vertical.</p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>m</mi><mi>X</mi></msub><mi>g</mi><mi>ℓ</mi><mi mathvariant=\"normal\">sin</mi><msub><mi>θ</mi><mi>X</mi></msub><mo>=</mo><msub><mi>m</mi><mi>Y</mi></msub><mi>g</mi><mi>ℓ</mi><mi mathvariant=\"normal\">sin</mi><msub><mi>θ</mi><mi>Y</mi></msub></math></p><p>X is higher, so θ<sub>X</sub> &gt; θ<sub>Y</sub>. Both angles are acute, so the equation gives m<sub>Y</sub> &gt; m<sub>X</sub>. Statement (3) is correct.</p>"
+      ]
+    ],
+    "source_sha256": "f9fbdc8c4ff359c260f07e23aea1d2882aafaefac19ca26c47ea244b6161ab94",
+    "before_sha256": "2db388ce7c9762bf0debb7910f9f0c990d0554f8f177c3e2ffb1a2db6b46c764",
+    "after_sha256": "09f1b5116fb4225ff0a247e803641e7d63ad3303e3df879c6a30670af38a8c23"
+  },
+  {
+    "id": "tb-402-27",
+    "language": "eng",
+    "field": "answer",
+    "replacements": [
+      [
+        "<p>  (c)  <i>Q</i>  = <i>It</i></p><p>    <i>  </i>= (0.096 × 10<sup>–6</sup>)<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mtext>(</mtext></mrow><mfrac><mrow><mrow><mrow><mtext>60</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>40</mtext></mrow></mrow></mrow></mfrac><mrow><mtext>)</mtext></mrow></mrow></math>  1M</p><p>      = 1.44 × 10<sup>–</sup><sup>7</sup> C  1A</p>",
+        "<p>(c) Each complete cycle transfers charge twice in the same conventional-current direction. Assuming equal amounts of charge on the two trips, there are 80 transfers of magnitude q per minute.</p><p><i>q</i> = <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mfrac><mrow><mi>I</mi><mi>t</mi></mrow><mrow><mn>80</mn></mrow></mfrac></math> = <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mfrac><mrow><mn>0.096</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup><mo>×</mo><mn>60</mn></mrow><mrow><mn>80</mn></mrow></mfrac></math> = 7.20 × 10<sup>−8</sup> C  1M</p><p>The ball carries −7.20 × 10<sup>−8</sup> C when it travels from the negative plate to the positive plate.  1A</p>"
+      ]
+    ],
+    "source_sha256": "44d513515a3983f9bc58e4635025fc067836103c86a74ac7a3daa6adeaa581c2",
+    "before_sha256": "47332474f17335fbfce5a8ac7ff8b2879bb49e8b0b0b6565ee01696f74b1afdd",
+    "after_sha256": "7e0f6200e2af4b89ac4d7d871e7254a866b44322c499bff9bf0ee3a22db80c49"
+  },
+  {
+    "id": "tb-403-1",
+    "language": "eng",
+    "field": "reasoning",
+    "replacements": [
+      [
+        "1.95 Ω &lt; 3 Ω",
+        "1.95 Ω &lt; 2 Ω"
+      ]
+    ],
+    "source_sha256": "7d614d8f57874e9b2f71e32d987ed08374a59123c40ca0f42e3188a95e90d5b6",
+    "before_sha256": "4f61f4f4cfc74edf8278841d6020cce465b4fb7239259ff0de4bde479982325c",
+    "after_sha256": "5bbb8385bc5a9d4c2257922b79def2b37f1aab9d3ce8a2cadb876f11613f6849"
+  },
+  {
+    "id": "tb-407-26",
+    "language": "eng",
+    "field": "answer",
+    "math": [
+      [
+        1,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mfrac><mrow><mrow><mrow><mtext>0.0751</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>0.01</mtext></mrow></mrow></mrow></mfrac></mrow></mrow></math>"
+      ]
+    ],
+    "source_sha256": "c0840581c2b3034b9cdf5412503cbc1e3f4dac9da3e22b27d463d81a1a0fe1a1",
+    "before_sha256": "6bd292587a0985d3b61d6d32943a10d243fad19ee0be710a3a27fb1e93d600c3",
+    "after_sha256": "b04c409f2a732b0d08380386308c2f319bb1b7fd041ace6beafce83cb01a2387"
+  },
+  {
+    "id": "tb-408-16",
+    "language": "eng",
+    "field": "answer",
+    "source_sha256": "c826215b3b4cb8bc1f566760dd884b51489f568a583b5be3cc416a5c2b6e3741",
+    "before_sha256": "b98b195bfa8860abb6eaf0e9094dd9b3438ec2393282331fae04dede91b30dc2",
+    "replacements": [
+      [
+        "<mtext>inputpower</mtext>",
+        "<mtext>input power</mtext>"
+      ],
+      [
+        "<mtext>inputcurrent</mtext>",
+        "<mtext>input current</mtext>"
+      ]
+    ],
+    "after_sha256": "332cc06a57369b684c9cb90c2bc8472fdf1ae617836ccce4d09aa653dd97e25e"
+  },
+  {
+    "id": "tb-502-20",
+    "language": "eng",
+    "field": "answer",
+    "source_sha256": "e20879cc9976a6f45d8c5844f6f7da5f96f6c55aafebbd80f60af98f681461f5",
+    "before_sha256": "5fbea1c96755afce10646935dd1f13ca8be3606031994e3ff44990d59e838b1a",
+    "replacements": [
+      [
+        "<mtext>changeinmassnumber</mtext>",
+        "<mtext>change in mass number</mtext>"
+      ],
+      [
+        "<mtext>massnumberof</mtext>",
+        "<mtext>mass number of </mtext>"
+      ]
+    ],
+    "after_sha256": "011b2aa88b20fdc283df53d66b6342e6acc3b80ea5f7294797cdede45093d2c4"
+  },
+  {
+    "id": "tb-502-27",
+    "language": "eng",
+    "field": "answer",
+    "source_sha256": "e20879cc9976a6f45d8c5844f6f7da5f96f6c55aafebbd80f60af98f681461f5",
+    "before_sha256": "844da30ac52ccc83916b466d8902c05a69cce90f79eb69a46d08d7c8f91d35ad",
+    "replacements": [
+      [
+        "<mtext>Totalvolumeofblood</mtext>",
+        "<mtext>total volume of blood</mtext>"
+      ],
+      [
+        "<mtext>Volumeofsample</mtext>",
+        "<mtext>volume of sample</mtext>"
+      ],
+      [
+        "<mtext>activityofallNa-24</mtext>",
+        "<mtext>activity of all Na-24</mtext>"
+      ],
+      [
+        "<mtext>activityofsample</mtext>",
+        "<mtext>activity of sample</mtext>"
+      ]
+    ],
+    "after_sha256": "e297629d4d519c6fc1f92ffb1fd926259ef8ab5529cfb95998d6dacf5532f6ed"
+  },
+  {
+    "id": "tb-503-10",
+    "language": "eng",
+    "field": "answer",
+    "source_sha256": "d267a13f1712b9ee834089d5777527dffcdc4c52d966df657df5bf6366d54643",
+    "before_sha256": "195904bd77b1d20f63d759e25327c964689b42a0991c09d49d4da17d2902afcc",
+    "replacements": [
+      [
+        "<mtext>Energyreleased</mtext>",
+        "<mtext>energy released</mtext>"
+      ]
+    ],
+    "after_sha256": "76a6761fb7a4f56c62efa6dfe89b057873c1d6142f75ad0dd4e684185299d99f"
+  },
+  {
+    "id": "tb-E102-25",
+    "language": "eng",
+    "field": "answer",
+    "math": [
+      [
+        4,
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mrow><mtext>1</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></mfrac><mrow><mtext>m</mtext></mrow><msup><mrow><mrow><mrow><mtext></mtext></mrow><mrow><mo>(</mo><mrow><mrow><msqrt><mrow><mrow><mfrac><mrow><mrow><mrow><mtext>GM</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>r</mtext></mrow></mrow></mrow></mfrac></mrow></mrow></msqrt></mrow></mrow><mo>)</mo></mrow></mrow></mrow><mrow><mrow><mrow><mtext>2</mtext></mrow></mrow></mrow></msup><mrow><mtext>-</mtext></mrow><mfrac><mrow><mrow><mrow><mtext>GMm</mtext></mrow></mrow></mrow><mrow><mrow><mrow><mtext>r</mtext></mrow></mrow></mrow></mfrac></mrow></math>"
+      ]
+    ],
+    "source_sha256": "b44a793d6e3ea0f970c1833e11232e6a7438142ffed22f4a137cdd333d877f18",
+    "before_sha256": "83ae9f0c4e15b9058197b953371101695b43fb77e0cbe4e4bec0a7aae9b04953",
+    "after_sha256": "0316012617ab5f320c0f230c8802d66dd323e78b1d568cddc682313476882b8c"
+  },
+  {
+    "id": "tb-E201-1",
+    "language": "eng",
+    "field": "reasoning",
+    "replacements": [
+      [
+        "<p>    1.5 eV ≤ <i>K</i><sub>m</sub><sub>ax</sub> &lt; 2 eV</p><p>  2.4 × 10<sup>–19</sup> J ≤ <i>K</i><sub>m</sub><sub>ax</sub> &lt; 3.2 × 10<sup>–19</sup> J</p>",
+        "<p>At 1.5 V there is still a current. At 2 V it has stopped.</p><p>1.5 eV &lt; <i>K</i><sub>max</sub> ≤ 2 eV</p><p>2.4 × 10<sup>−19</sup> J &lt; <i>K</i><sub>max</sub> ≤ 3.2 × 10<sup>−19</sup> J</p>"
+      ]
+    ],
+    "source_sha256": "678d584ed23fc34c268f8a8771f9c0948831d98653c52f990ca42457a86215cd",
+    "before_sha256": "e8669c360df0ec004de3ddfe7423947ccc537701254c7880ade1b61ebffd695a",
+    "after_sha256": "e1460e3b8cabb78fabb30a96700173a065dc5e0b1254ee5bb54f77aee7b6434b"
+  }
+]

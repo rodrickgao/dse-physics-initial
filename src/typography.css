@@ -41,7 +41,6 @@ button, input, select, textarea { font-family: inherit; }
     font-weight: 400;
     letter-spacing: normal;
   }
-  .app-shell .study-flow .worked-solution > .solution-equation { font-family: inherit; font-size: 1.02em; }
   .app-shell .study-flow .study-content math {
     font-family: var(--dd-font-math);
     font-size: 1.05em;
@@ -49,7 +48,7 @@ button, input, select, textarea { font-family: inherit; }
   }
   .app-shell .study-flow .study-content :is(sup, sub) { font-weight: 550; }
   .app-shell .study-flow .study-content .study-nuclide { font-size: 1.14em; margin-inline: .1em; }
-  .app-shell .study-flow .study-content > .study-nuclide-line {
+  .app-shell .study-flow .study-content .study-nuclide-line {
     display: flex;
     flex-wrap: wrap;
     align-items: center;

@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import vm from 'node:vm';
-import {officialAnswerHtml} from '../src/lib/study-content.js';
+import {officialAnswerHtml, textbookChoiceAnswerHtml} from '../src/lib/study-content.js';
 import {numberKnowledgePoints} from '../src/lib/knowledge-numbering.js';
 import {translate} from '../src/lib/ui-translations.js';
 test('all early Paper 2 MC answers display only the verified letter and retain source scans',()=>{
@@ -25,4 +25,50 @@ test('all Paper 1A verified letters are plain text; deleted questions retain the
  }
  assert.equal(count,932);assert.equal(deleted,4);
  assert.equal(officialAnswerHtml({officialFormat:'text',official:'<p>Official answer: A because ...</p>',officialScreenshot:'source'}),'source');
+});
+
+test('Paper 2 choice answers display single verified letters and retain the deleted source', () => {
+  let letters = 0, deleted = 0;
+  for (const file of fs.readdirSync('text-papers').filter(file => /^20\d{2}-(chn|eng)\.json$/.test(file))) {
+    for (const [id, record] of Object.entries(JSON.parse(fs.readFileSync('text-papers/' + file)))) {
+      if (!/\|paper-2\|[1-4]\.[1-8]$/.test(id)) continue;
+      const answer = officialAnswerHtml(record);
+      if (id === '2017|paper-2|3.7') {
+        assert.equal(answer, record.officialScreenshot || record.officialOriginal);
+        deleted++;
+      } else {
+        assert.match(answer, /^<p>[ABCD]<\/p>$/, file + ' ' + id);
+        letters++;
+      }
+    }
+  }
+  assert.equal(letters, 894);
+  assert.equal(deleted, 2);
+});
+
+test('textbook choice answers show single letters or their documented exceptions', () => {
+  const exceptions = new Set(['tb-207-16', 'tb-3A03-9']);
+  for (const language of ['eng', 'chn']) {
+    const folder = 'assets/textbook-exercises/' + language;
+    let letters = 0, exceptional = 0;
+    for (const file of fs.readdirSync(folder).filter(file => file.endsWith('.json'))) {
+      for (const record of Object.values(JSON.parse(fs.readFileSync(folder + '/' + file)))) {
+        if (record.kind !== 'multiple-choice') continue;
+        const answer = textbookChoiceAnswerHtml(record.answer);
+        if (language === 'chn' && exceptions.has(record.id)) {
+          assert.equal(answer, record.answer);
+          exceptional++;
+        } else {
+          assert.match(answer, /^<p>[ABCD]<\/p>$/, language + ' ' + record.id);
+          letters++;
+          if (language === 'chn' && record.id === 'tb-3A03-8') {
+            assert.equal(answer, '<p>C</p>');
+            assert.match(record.reasoning, /誤植|不符/);
+          }
+        }
+      }
+    }
+    assert.equal(letters + exceptional, 501);
+    assert.equal(exceptional, language === 'chn' ? 2 : 0);
+  }
 });

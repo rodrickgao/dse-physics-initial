@@ -5,8 +5,6 @@
     --study-rule: #e2e8f3;
     --study-equation: #eff4ff;
     --study-highlight: #3159b1;
-    --study-result: #e9f6f2;
-    --study-result-ink: #135c49;
     font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei UI", sans-serif;
   }
   .dark .app-shell {
@@ -15,8 +13,6 @@
     --study-rule: #344564;
     --study-equation: #1d3152;
     --study-highlight: #b8ccff;
-    --study-result: #183a36;
-    --study-result-ink: #a6e5d4;
   }
   .app-shell :is(.home-view .welcome-row h1, .view-heading h1) {
     font-size: clamp(2rem, 3.5vw, 3.25rem);
@@ -160,43 +156,62 @@
     font-family: inherit;
     font-size: clamp(1rem, 1.4vw, 1.13rem);
     line-height: 1.68;
+    display: grid;
+    gap: .85rem;
   }
-  .app-shell .study-flow .worked-solution > p { margin: 0 0 .6rem; }
-  .app-shell .study-flow .worked-solution > .solution-part {
-    margin-top: .8rem;
-    padding: .65rem .85rem;
-    border-inline-start: 2px solid var(--study-rule);
-  }
-  .app-shell .study-flow .worked-solution .solution-part-label {
-    display: inline-block;
-    min-width: 1.55em;
-    margin-inline-end: .38em;
-    color: var(--study-highlight);
-    font-size: .87em;
+  .app-shell .study-flow .solution-method-label {
+    margin: .3rem 0 0;
     font-weight: 680;
+  }
+  .app-shell .study-flow .solution-card {
+    display: grid;
+    min-width: 0;
+    gap: .42rem;
+    padding: clamp(.85rem, 2vw, 1.25rem);
+    border: 1px solid var(--study-rule);
+    border-radius: .9rem;
+    background: var(--study-equation);
+  }
+  .app-shell .study-flow .solution-card p { margin: 0; min-width: 0; }
+  .app-shell .study-flow .solution-card .solution-part-label {
+    margin: 0 0 .22rem;
+    color: var(--study-highlight);
+    font-size: .88em;
+    font-weight: 680;
+    line-height: 1.4;
+  }
+  .app-shell .study-flow .solution-card .solution-marked-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content;
+    align-items: start;
+    gap: clamp(.45rem, 1.5vw, .9rem);
+    min-width: 0;
+  }
+  .app-shell .study-flow .solution-card .solution-marked-row:has(> .solution-equation) { align-items: center; }
+  .app-shell .study-flow .solution-card .solution-mark {
+    min-width: 2rem;
+    margin-top: .13em;
+    padding: .12em .48em;
+    border-radius: .4rem;
+    background: var(--study-surface);
+    color: var(--study-highlight);
+    font-size: .77em;
+    line-height: 1.45;
+    font-weight: 680;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
     white-space: nowrap;
   }
-  .app-shell .study-flow .worked-solution > .solution-equation {
-    padding: .72rem .9rem;
-    border-inline-start: 2px solid var(--study-highlight);
-    border-radius: .3rem .65rem .65rem .3rem;
-    background: var(--study-equation);
-    font-family: "Cambria Math", Cambria, "Times New Roman", "Songti SC", SimSun, serif;
-    font-size: 1.12em;
+  .app-shell .study-flow .solution-card :is(.solution-equation, p:has(math)) {
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--study-rule) transparent;
+  }
+  .app-shell .study-flow .solution-card .solution-equation {
+    padding-block: .14rem;
     font-variant-numeric: lining-nums tabular-nums;
   }
-  .app-shell .study-flow .worked-solution :is(.solution-equation, .solution-part):has(math) { overflow-x: auto; }
-  .app-shell .study-flow .worked-solution > .solution-result {
-    width: fit-content;
-    max-width: 100%;
-    margin-top: .75rem;
-    padding: .48rem .85rem;
-    border: 0;
-    border-radius: .55rem;
-    background: var(--study-result);
-    color: var(--study-result-ink);
-    font-weight: 670;
-  }
+
   @media (max-width: 950px) {
     .app-shell .home-view .section-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }

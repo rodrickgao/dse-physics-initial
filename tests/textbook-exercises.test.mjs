@@ -26,6 +26,9 @@ test('all 92 source chapters are imported with matching bilingual question ident
         for(const field of ['question','answer','reasoning']) {
           assert.doesNotMatch(q[field],/<script|\bon\w+\s*=|javascript:|file:\/\/|[CD]:\\/i);
           assert.doesNotMatch(q[field],/[\uf000-\uf0ff]/,`${q.id}: undecoded Word Symbol glyph`);
+          if (field !== 'question') for (const [formula] of q[field].matchAll(/<math\b[^>]*>[\s\S]*?<\/math>/g)) {
+            assert.ok(formula.replace(/<[^>]+>/g, '').trim(), `${lang} ${q.id} ${field}: empty formula`);
+          }
           for(const [,src] of q[field].matchAll(/<img[^>]+src="([^"]+)"/g)) {
             assert.ok(src.startsWith(`${base}/media/`));assert.ok(fs.existsSync(src),`${q.id} ${src}`);
           }
@@ -44,6 +47,15 @@ test('kinetic theory working preserves multiplication, fractions, subscripts and
   assert.match(answer,/<mover accent="true">/);
   assert.match(answer,/<msup>/);
   assert.match(answer,/3×3\.5×8\.31×/);
+});
+test('the cylinder energy balance includes both half factors in both languages', () => {
+  for (const lang of ['eng', 'chn']) {
+    const { answer } = read(`${base}/${lang}/206.json`)['tb-206-21'];
+    assert.equal([...answer.matchAll(/<mfrac><mn>1<\/mn><mn>2<\/mn><\/mfrac>/g)].length, 2);
+    assert.match(answer, /<msup><mn>4<\/mn><mn>2<\/mn><\/msup>/);
+    assert.match(answer, /0\.540 m/);
+    assert.match(answer, /2 × 1A/);
+  }
 });
 test('all knowledge links resolve within the correct textbook and appear only in the exercise index',()=>{
   for(const lang of ['eng','chn']) {
@@ -67,4 +79,14 @@ test('source corrections and bilingual differences remain explicit instead of si
   assert.match(zh['tb-3A03-9'].answer,/沒有正確選項/);
   assert.notEqual(en['tb-3A03-9'].answer,zh['tb-3A03-9'].answer);
   assert.deepEqual(indices.eng.questions.find(q=>q.id==='tb-403-5').knowledge,[181,182]);
+});
+
+test('satellite substitution adds the orbital height to the Earth radius', () => {
+  for (const language of ['eng', 'chn']) {
+    const { answer } = read(`${base}/${language}/210.json`)['tb-210-30'];
+    assert.match(answer, /<mn>6370<\/mn><mo>\+<\/mo><mn>900<\/mn>/);
+    assert.match(answer, /7\.53 N kg/);
+  }
+  const { answer } = read(`${base}/eng/3A01.json`)['tb-3A01-19'];
+  assert.match(answer, /rays which appear to come from <i>I<\/i><sub>2<\/sub>/);
 });

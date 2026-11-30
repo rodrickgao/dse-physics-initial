@@ -4,7 +4,7 @@ import { formatWorkedSolution } from '../lib/worked-solution';
 import { Button } from './ui/button';
 
 // Readers share image zoom and the on-screen presentation of worked solutions.
-export function StudyContent({html='',type='question',language='chn'}) {
+export function StudyContent({html='',type='question',language='chn',marking=false}) {
   const en=language==='eng', root=useRef(null), dialog=useRef(null), trigger=useRef(null);
   const [zoom,setZoom]=useState(null),[scale,setScale]=useState(1);
   // Reviewed source pages include an unrelated MC answer strip above the structured question.
@@ -17,8 +17,8 @@ export function StudyContent({html='',type='question',language='chn'}) {
   const formattedHtml = useMemo(() => {
     if (!html) return '';
     const notationHtml = formatNuclideNotation(html);
-    return worked ? formatWorkedSolution(notationHtml) : notationHtml;
-  }, [html, worked]);
+    return worked ? formatWorkedSolution(notationHtml, { marking }) : notationHtml;
+  }, [html, worked, marking]);
   const accessibleHtml=useMemo(()=>formattedHtml.replace(/<img\b[^>]*>/gi,tag=>{
     const crop=cropFor(tag);
     const image=tag.replace(/\bwidth\s*:\s*([\d.]+)px/gi,'--study-image-width:$1px;width:$1px')

@@ -36,11 +36,21 @@ export function scanHtml(paths, yearId) {
   return (paths || []).map((path) => `<p class="study-figure"><img src="assets/${escapeHtml(yearId)}/${escapeHtml(path)}" alt="${escapeHtml(path)}"/></p>`).join("");
 }
 
+function plainChoiceText(html) {
+  return (html || '').replace(/<[^>]*>/g, '').replace(/&nbsp;|&#160;/gi, ' ').trim();
+}
+
+export function textbookChoiceAnswerHtml(html) {
+  if (/<img\b/i.test(html || '')) return html;
+  // The corrected letter's editorial note is also in the detailed explanation.
+  const letter = plainChoiceText(html).match(/^([ABCD])(?:\s*（原題解答案字母誤植，已更正）)?$/);
+  return letter ? `<p>${letter[1]}</p>` : html;
+}
+
 export function officialAnswerHtml(content, question, yearId) {
   // Normalize verified answer text, never infer a letter from a scan or explanation.
   if (content?.officialFormat === 'text' && !/<img\b/i.test(content.official || '')) {
-    const text = (content.official || '').replace(/<[^>]*>/g, '').replace(/&nbsp;|&#160;/gi, ' ').trim();
-    const letter = text.match(/^(?:(?:官方答案|Official answer)\s*[:：]\s*)?([ABCD])\s*$/i);
+    const letter = plainChoiceText(content.official).match(/^(?:(?:官方答案|Official answer)\s*[:：]\s*)?([ABCD])\s*$/i);
     if (letter) return `<p>${letter[1].toUpperCase()}</p>`;
   }
   return content?.officialScreenshot || content?.officialOriginal || scanHtml(question?.answer, yearId);

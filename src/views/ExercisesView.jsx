@@ -14,7 +14,7 @@ import { Card } from '../components/ui/card';
 import { useMembership, MemberNotice } from '../components/Membership';
 import { loadExercise, loadExerciseIndex, exerciseLocation } from '../lib/textbook-exercises';
 import { sortKnowledge, knowledgeNumber, knowledgeTitle } from "../lib/data";
-import { STUDY_CSS } from '../lib/study-content';
+import { STUDY_CSS, textbookChoiceAnswerHtml } from '../lib/study-content';
 
 const TONES = ['#a74050','#287248','#906e0e','#396fd0','#aa5722','#009ca0','#009ca0','#009ca0','#009ca0'];
 export function ExercisesView({ mastered = {}, mistakes = {}, setProgress, setMistake, saving, targetBook, language, targetKey, openExercise, openKnowledge, onAsk, onBank }) {
@@ -71,7 +71,7 @@ export function ExercisesView({ mastered = {}, mistakes = {}, setProgress, setMi
   const siblings = chapterQuestions.map(item => item.id);
   const position = siblings.indexOf(targetKey);
   const chapterMastered = siblings.length > 0 && siblings.every(key => mastered[key]);
-  const rich = (value,type) => <StudyContent html={value} type={type} language={language}/>;
+  const rich = (value,type) => <StudyContent html={value} type={type} language={language} marking={type === 'solution' && record?.kind === 'structured'}/>;
   const contentRef = useRef(null);
   useContentMotion(contentRef, `${language}:${targetKey || bookId || 'directory'}`, '', { initial: true, ready: Boolean(index && !error && (!targetKey || record?.id === targetKey)) });
   return <div ref={contentRef} data-tour={record?'exercise-ready':undefined} className="exercises-view page-enter">
@@ -102,7 +102,7 @@ export function ExercisesView({ mastered = {}, mistakes = {}, setProgress, setMi
         <div className="study-flow" data-exercise={targetKey} data-focus-target={record ? `question:${targetKey}` : undefined} aria-busy={!record}>
           <section className="study-stage"><h3><span>1</span>{en ? 'Question' : '题目'}</h3>{record ? rich(record.question, 'question') : <p role="status">{en ? 'Loading…' : '正在加载…'}</p>}</section>
           <Button className="stage-toggle" disabled={!record} aria-expanded={stage >= 2} onClick={() => setStage(stage >= 2 ? 1 : 2)}>{stage >= 2 ? (en ? 'Hide solution' : '收起解答') : (en ? 'Show solution' : '查看解答')}</Button>
-          {record && stage >= 2 && <section className="study-stage"><h3><span>2</span>{en ? 'Model answer' : '标答'}</h3>{rich(record.answer, 'solution')}
+          {record && stage >= 2 && <section className="study-stage"><h3><span>2</span>{en ? 'Model answer' : '标答'}</h3>{record.kind === 'multiple-choice' ? rich(textbookChoiceAnswerHtml(record.answer), 'official') : rich(record.answer, 'solution')}
             {(record.reasoning || record.hasReasoning) && <>{!membership.active && <MemberNotice>{en ? 'Members · Detailed explanations' : '会员专享 · 详解'}</MemberNotice>}<Button disabled={!membership.active} className="stage-toggle" aria-expanded={stage >= 3} onClick={() => setStage(stage >= 3 ? 2 : 3)}>{stage >= 3 ? (en ? 'Hide explanation' : '收起详解') : (en ? 'Show explanation' : '查看详解')}</Button>{membership.active && stage >= 3 && <section className="study-stage"><h3><span>3</span>{en ? 'Explanation' : '详解'}</h3>{rich(record.reasoning, 'reasoning')}</section>}</>}
           </section>}
         </div>

@@ -32,3 +32,14 @@ test('book routes survive reloads and unsafe example keys are rejected',()=>{
   assert.equal(readRoute('#examples?question=../../private').question,'');
   assert.equal(readRoute('#examples?question=ex-E999-1').question,'');
 });
+
+test('both editions give the recalculated collision energies and resistance errors', () => {
+  for (const language of ['eng', 'chn']) {
+    const collision = read(`${base}/${language}/207.json`)['ex-207-3'].answer;
+    assert.match(collision, /= 1\.00 J/);
+    assert.match(collision, /\(0\.5 \+ 2\.0\) × 0\.4<sup>2<\/sup> = 0\.200 J/);
+    const resistance = read(`${base}/${language}/403.json`)['ex-403-7'].answer;
+    assert.match(resistance, /≈ 0\.0200%/);
+    assert.match(resistance, /≈ 16\.7%/);
+  }
+});
