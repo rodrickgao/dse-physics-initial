@@ -12,7 +12,7 @@ if (process.env.SMTP_HOST) {
   if (!process.env.SMTP_FROM || !process.env.SMTP_USER || !process.env.SMTP_PASS) throw new Error('SMTP_FROM、SMTP_USER、SMTP_PASS 必須設定。');
   const { default: nodemailer } = await import('nodemailer');
   const transport = nodemailer.createTransport({ host: process.env.SMTP_HOST, port: Number(process.env.SMTP_PORT || 465), secure: process.env.SMTP_PORT !== '587', requireTLS: true, auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS }, connectionTimeout: 10000, socketTimeout: 15000 });
-  mailer = (email, code) => transport.sendMail(verificationEmail({from:process.env.SMTP_FROM, to:email, code}));
+  mailer = (email, code, purpose) => transport.sendMail(verificationEmail({from:process.env.SMTP_FROM, to:email, code, purpose}));
 }
 const api = createApi({ directory: process.env.DSE_DATA_DIR || resolve(root, '.local'), mailer });
 let vite;

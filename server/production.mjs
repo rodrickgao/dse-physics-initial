@@ -69,7 +69,7 @@ export async function startProduction(env = process.env) {
   const transport = nodemailer.createTransport({ host: env.SMTP_HOST, port: Number(env.SMTP_PORT), secure: env.SMTP_PORT === '465', requireTLS: true, auth: { user: env.SMTP_USER, pass: env.SMTP_PASS }, connectionTimeout: 10000, greetingTimeout: 10000, dnsTimeout: 10000, socketTimeout: 15000 });
   const api = createApi({ directory: config.directory, qdnaDirectory: env.DSE_QDNA_DIR || resolve(root, 'server-data/qdna'), paymentNotifier: config.maintenance ? undefined : message => transport.sendMail({...message,from:env.SMTP_FROM}), weeklyMailer: config.maintenance ? undefined : message => transport.sendMail(message), weeklyFrom: env.SMTP_FROM,
     securityMailer: config.maintenance ? undefined : message => transport.sendMail(message), securityFrom: env.SMTP_FROM,
-    securityOrigin: config.origins.find(origin => origin === 'https://ddphysics.com') || config.origins[0], publicOrigins: config.origins, secureCookies: true, trustProxy: env.TRUST_PROXY === 'true', mailer: (email, code) => transport.sendMail(verificationEmail({from:env.SMTP_FROM,to:email,code})) });
+    securityOrigin: config.origins.find(origin => origin === 'https://ddphysics.com') || config.origins[0], publicOrigins: config.origins, secureCookies: true, trustProxy: env.TRUST_PROXY === 'true', mailer: (email, code, purpose) => transport.sendMail(verificationEmail({from:env.SMTP_FROM,to:email,code,purpose})) });
   await resetStudents(config.directory, env.DSE_RESET_STUDENTS_ONCE);
   const server = createProductionServer({ api, origins: config.origins, maintenance: config.maintenance });
   server.requestTimeout = 30000;

@@ -10,14 +10,15 @@ import { rememberedAccounts, forgetAccount } from '../lib/remembered-accounts';
 export function LoginView({ language, onLogin }) {
   const en = language === 'eng';
   const [screen, setScreen] = useState('welcome');
-  const [mode, setMode] = useState('code');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [code, setCode] = useState('');
   const [sent, setSent] = useState(null);
   const [seconds, setSeconds] = useState(0);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [notice, setNotice] = useState('');
   const [accounts, setAccounts] = useState(rememberedAccounts);
   const [accountsOpen, setAccountsOpen] = useState(false);
   const [allAccounts, setAllAccounts] = useState(false);
@@ -28,9 +29,10 @@ export function LoginView({ language, onLogin }) {
   const codeField = useRef(null);
 
   const registering = screen === 'register';
-  const withPassword = mode === 'password';
+  const resetting = screen === 'reset';
+  const signingIn = screen === 'login';
   const currentEmail = email.trim().toLowerCase();
-  const awaitingCode = !withPassword && sent?.email === currentEmail;
+  const awaitingCode = !signingIn && sent?.email === currentEmail && sent?.screen === screen;
   const matchingAccounts = allAccounts ? accounts : accounts.filter(item => item.toLowerCase().includes(currentEmail));
   const showAccounts = accountsOpen && matchingAccounts.length > 0;
   const focusNext = ref => requestAnimationFrame(() => ref.current?.focus({ preventScroll: true }));
@@ -43,9 +45,13 @@ export function LoginView({ language, onLogin }) {
 
   function openAuth(next) {
     setScreen(next);
-    setMode('code');
     setPassword('');
+    setConfirmPassword('');
+    setCode('');
+    setSent(null);
+    setSeconds(0);
     setError('');
+    setNotice('');
     setAccountsOpen(false);
     window.scrollTo({ top: 0, behavior: 'instant' });
     focusNext(authTitle);
@@ -60,8 +66,14 @@ export function LoginView({ language, onLogin }) {
   function changeEmail(value) {
     setEmail(value);
     setError('');
-    setPassword('');
-    if (value.trim().toLowerCase() !== currentEmail) setCode('');
+    setNotice('');
+    if (value.trim().toLowerCase() !== currentEmail) {
+      if (!signingIn) {
+        setPassword('');
+        setConfirmPassword('');
+      }
+      setCode('');
+    }
   }
 
   async function sendCode() {
@@ -69,8 +81,8 @@ export function LoginView({ language, onLogin }) {
     setError('');
     setAccountsOpen(false);
     try {
-      const result = await api('auth/code', { email: currentEmail });
-      setSent({ email: currentEmail, message: result.message, preview: result.developmentCode });
+      const result = await api('auth/code', { email: currentEmail, purpose: resetting ? 'reset' : 'register' });
+      setSent({ email: currentEmail, screen, message: result.message, preview: result.developmentCode });
       setCode('');
       setSeconds(60);
       focusNext(codeField);
@@ -84,12 +96,18 @@ export function LoginView({ language, onLogin }) {
   async function submit(event) {
     event.preventDefault();
     if (busy) return;
-    if (!withPassword && !awaitingCode) return sendCode();
+    if (!signingIn && !awaitingCode) return sendCode();
     setBusy(true);
     setError('');
     setAccountsOpen(false);
     try {
-      const result = withPassword
+      if (resetting) {
+        await api('auth/password/reset', { email: currentEmail, code, password, confirmPassword });
+        openAuth('login');
+        setNotice(en ? 'Password saved. Sign in with your new password.' : '密码已保存，请使用新密码登录。');
+        return;
+      }
+      const result = signingIn
         ? await api('auth/password', { email: currentEmail, password })
         : await api('auth/verify', { email: currentEmail, code });
       await onLogin(result.user);
@@ -100,17 +118,10 @@ export function LoginView({ language, onLogin }) {
     }
   }
 
-  function switchMethod() {
-    setMode(withPassword ? 'code' : 'password');
-    setPassword('');
-    setError('');
-    setAccountsOpen(false);
-    focusNext(withPassword ? (sent?.email === currentEmail ? codeField : emailField) : passwordField);
-  }
-
   if (screen === 'welcome') return <WelcomeView language={language} onAuth={openAuth} loginButton={welcomeLogin} />;
-  const submitLabel = !withPassword && !awaitingCode ? (en ? 'Send verification code' : '发送验证码')
-    : registering ? (en ? 'Create account' : '注册') : (en ? 'Sign in' : '登录');
+  const submitLabel = signingIn ? (en ? 'Sign in' : '登录')
+    : !awaitingCode ? (en ? 'Send verification code' : '发送验证码')
+    : resetting ? (en ? 'Save password' : '保存密码') : (en ? 'Create account' : '注册');
   const resendLabel = seconds ? (en ? 'Resend in ' + seconds + 's' : seconds + ' 秒后可重发')
     : (en ? 'Resend code' : '重新发送');
 
@@ -119,7 +130,9 @@ export function LoginView({ language, onLogin }) {
       <button type="button" className="login-return" disabled={busy} onClick={backToWelcome}
         aria-label={en ? 'Back to DDPhysics home' : '返回高多多物理首页'}><BrandLogo language={language}/></button>
       <h1 id="login-title" ref={authTitle} tabIndex={-1}>
-        {registering ? (en ? 'Create an account' : '注册账号') : (en ? 'Sign in with email' : '邮箱登录')}
+        {registering ? (en ? 'Create an account' : '注册账号')
+          : resetting ? (en ? 'Set or reset your password' : '设定或重设密码')
+          : (en ? 'Sign in' : '登录')}
       </h1>
       <form onSubmit={submit} aria-busy={busy}>
         <div className="login-email-field"
@@ -133,7 +146,7 @@ export function LoginView({ language, onLogin }) {
           }}>
           <label htmlFor="login-email">{en ? 'Email address' : '邮箱地址'}</label>
           <div className="login-email-input">
-            <input ref={emailField} id="login-email" type="email" autoComplete="email" autoCapitalize="none" spellCheck={false}
+            <input ref={emailField} id="login-email" type="email" autoComplete={signingIn || resetting ? 'username' : 'email'} autoCapitalize="none" spellCheck={false}
               placeholder="you@example.com" required readOnly={busy} value={email}
               aria-expanded={accounts.length ? showAccounts : undefined}
               aria-controls={showAccounts ? 'login-account-suggestions' : undefined}
@@ -164,7 +177,7 @@ export function LoginView({ language, onLogin }) {
             {matchingAccounts.map(item => <div key={item}>
               <button type="button" className="remembered-email" onClick={() => {
                 changeEmail(item);
-                (withPassword ? passwordField : emailField).current?.focus();
+                (signingIn ? passwordField : emailField).current?.focus();
                 setAccountsOpen(false);
               }}>{item}</button>
               <button type="button" className="forget-account" aria-label={(en ? 'Forget ' : '移除记录 ') + item}
@@ -172,11 +185,6 @@ export function LoginView({ language, onLogin }) {
             </div>)}
           </div>}
         </div>
-
-        {withPassword && <label>{en ? 'Password' : '登录密码'}
-          <input ref={passwordField} type="password" autoComplete="current-password" required readOnly={busy}
-            maxLength={128} value={password} onChange={event => setPassword(event.target.value)} />
-        </label>}
 
         {awaitingCode && <div className="login-code-field">
           <label htmlFor="login-code">{en ? 'Verification code' : '六位数验证码'}</label>
@@ -188,6 +196,18 @@ export function LoginView({ language, onLogin }) {
             : <p className="login-status" role="status">{sent.message}</p>}
         </div>}
 
+        {(signingIn || (resetting && awaitingCode)) && <label>
+          {resetting ? (en ? 'New password (at least 8 characters)' : '新密码（至少 8 个字符）') : (en ? 'Password' : '登录密码')}
+          <input ref={passwordField} type="password" autoComplete={resetting ? 'new-password' : 'current-password'}
+            minLength={resetting ? 8 : undefined} maxLength={128} required readOnly={busy}
+            value={password} onChange={event => setPassword(event.target.value)} />
+        </label>}
+        {resetting && awaitingCode && <label>{en ? 'Confirm new password' : '确认新密码'}
+          <input type="password" autoComplete="new-password" minLength={8} maxLength={128} required readOnly={busy}
+            value={confirmPassword} onChange={event => setConfirmPassword(event.target.value)} />
+        </label>}
+
+        {notice && <p className="login-status" role="status">{notice}</p>}
         {error && <p className="account-error" role="alert">{error}</p>}
         <Button className="auth-submit" type="submit" disabled={busy}>
           {busy ? (en ? 'Please wait…' : '处理中…') : submitLabel}
@@ -196,12 +216,12 @@ export function LoginView({ language, onLogin }) {
           onClick={sendCode}>{resendLabel}</button>}
       </form>
       <div className="login-links">
-        {!registering && <button className="login-text-action" type="button" disabled={busy} onClick={switchMethod}>
-          {withPassword ? (en ? 'Use a verification code' : '使用验证码登录') : (en ? 'Use a password' : '使用密码登录')}
+        {signingIn && <button className="login-text-action" type="button" disabled={busy} onClick={() => openAuth('reset')}>
+          {en ? 'Set or reset password' : '设定或重设密码'}
         </button>}
         <button className="auth-account-switch login-text-action" type="button" disabled={busy}
-          onClick={() => openAuth(registering ? 'login' : 'register')}>
-          {registering ? (en ? 'Back to sign in' : '已有账号？登录') : (en ? 'Create an account' : '注册账号')}
+          onClick={() => openAuth(signingIn ? 'register' : 'login')}>
+          {signingIn ? (en ? 'Create an account' : '注册账号') : (en ? 'Back to sign in' : '返回登录')}
         </button>
       </div>
       <LoginSupport language={language}/>

@@ -165,9 +165,47 @@ test('password enrollment requires verified session, confirmation, hashing and r
     assert.equal((await stranger('auth/password', { email, password: 'Study-pass-123' })).status, 429);
     f.advance(61000);
     const retry = await student('auth/code', { email });
-    assert.equal((await student('auth/verify', { email, code: retry.data.developmentCode })).status, 200);
+    const duplicate = await student('auth/verify', { email, code: retry.data.developmentCode });
+    assert.equal(duplicate.status, 409);
+    assert.equal(duplicate.headers.get('set-cookie'), null);
   } finally { await f.close(); }
 });
+test('email verification can set or reset a password without signing in', async () => {
+  const f = await fixture();
+  try {
+    const original = f.client(), recovery = f.client();
+    const email = 'legacy-passwordless@example.com';
+    const signup = await original('auth/code', { email });
+    const legacy = await original('auth/verify', { email, code: signup.data.developmentCode });
+    assert.equal(legacy.data.user.hasPassword, false);
+    f.advance(61000);
+
+    const sent = await recovery('auth/code', { email, purpose: 'reset' });
+    const reset = { email, code: sent.data.developmentCode, password: 'First-pass-123', confirmPassword: 'First-pass-123' };
+    assert.equal((await recovery('auth/verify', { email, code: reset.code })).status, 400);
+    assert.equal((await recovery('auth/password/reset', { ...reset, confirmPassword: 'Mismatch-123' })).status, 400);
+    const saved = await recovery('auth/password/reset', reset);
+    assert.equal(saved.status, 200);
+    assert.equal(saved.headers.get('set-cookie'), null);
+    assert.equal((await recovery('auth/session')).data.user, null);
+    assert.equal((await original('auth/session')).data.user, null);
+    assert.equal((await recovery('auth/password/reset', reset)).status, 400);
+    assert.equal((await original('auth/password', { email, password: reset.password })).data.user.id, legacy.data.user.id);
+
+    const registration = await recovery('auth/code', { email });
+    assert.equal((await recovery('auth/password/reset', { ...reset, code: registration.data.developmentCode })).status, 400);
+    f.advance(61000);
+    const replacement = await recovery('auth/code', { email, purpose: 'reset' });
+    const password = 'Replacement-123';
+    const updated = { email, code: replacement.data.developmentCode, password, confirmPassword: password };
+    const attempts = await Promise.all([recovery('auth/password/reset', updated), recovery('auth/password/reset', updated)]);
+    assert.deepEqual(attempts.map(result => result.status).sort(), [200, 400]);
+    assert.equal((await original('auth/session')).data.user, null);
+    assert.equal((await original('auth/password', { email, password: reset.password })).status, 401);
+    assert.equal((await original('auth/password', { email, password })).data.user.id, legacy.data.user.id);
+  } finally { await f.close(); }
+});
+
 test('profile completion, validation, uploaded image normalization and account isolation', async () => {
   const f = await fixture();
   try {

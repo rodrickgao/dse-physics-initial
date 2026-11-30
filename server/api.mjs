@@ -30,6 +30,8 @@ const hash = value => createHash('sha256').update(value).digest('hex');
 const token = () => randomBytes(32).toString('hex');
 const fail = (status, message) => { throw Object.assign(new Error(message), { status }); };
 const publicUser = publicProfile;
+const emailCodeDigest = (salt, code, purpose) => hash((purpose === 'reset' ? 'reset:' : '') + salt + code);
+const invalidPassword = '電郵或密碼不正確。';
 
 export function createApi({ membershipEnabled = MEMBERSHIP_ENABLED, directory, mailer, paymentNotifier, weeklyMailer, weeklyFrom, securityMailer, securityFrom, securityOrigin = 'https://ddphysics.com', clock = Date.now, adminKey: suppliedKey, publicOrigins = [], secureCookies = false, trustProxy = false, contentLimits, qdnaDirectory = process.env.DSE_QDNA_DIR } = {}) {
   const allowedOrigins = new Set(publicOrigins);
@@ -62,6 +64,20 @@ export function createApi({ membershipEnabled = MEMBERSHIP_ENABLED, directory, m
     run('DELETE FROM limits WHERE at < ?', clock() - 3600000);
     if (get('SELECT count(*) n FROM limits WHERE bucket=? AND at>?', bucket, clock() - interval).n >= count) fail(429, '操作過於頻繁，請稍後再試。');
     run('INSERT INTO limits VALUES(?,?)', bucket, clock());
+  }
+  function verifyEmailCode(email, submittedCode, purpose) {
+    const row = get('SELECT * FROM codes WHERE email=?', email);
+    if (!row || row.expires <= clock() || row.attempts >= 5) fail(400, '驗證碼已失效，請重新索取。');
+    const code = String(submittedCode);
+    if (!/^\d{6}$/.test(code) || emailCodeDigest(row.salt, code, purpose) !== row.digest) {
+      run('UPDATE codes SET attempts=attempts+1 WHERE email=? AND salt=?', email, row.salt);
+      fail(400, '驗證碼不正確。');
+    }
+    return row;
+  }
+  function consumeEmailCode(email, row) {
+    const result = run('DELETE FROM codes WHERE email=? AND salt=? AND expires>? AND attempts<5', email, row.salt, clock());
+    if (!result.changes) fail(400, '驗證碼已失效，請重新索取。');
   }
   function session(req, admin = false) {
     const name = admin ? 'dse_admin_session' : 'dse_session';
@@ -141,31 +157,53 @@ export function createApi({ membershipEnabled = MEMBERSHIP_ENABLED, directory, m
       }
       if (path === '/api/auth/code' && req.method === 'POST') {
         const email = String(body.email || '').trim().toLowerCase();
+        const purpose = body.purpose ?? 'register';
+        if (!['register', 'reset'].includes(purpose)) fail(400, '資料格式錯誤。');
         if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.endsWith('.invalid')) fail(400, '請輸入有效的電郵地址。');
         limit(`send:${ip}`, 20, 3600000);
         const old = get('SELECT * FROM codes WHERE email=?', email);
         if (old && clock() - old.sent_at < 60000) fail(429, '請等候 60 秒後再索取驗證碼。');
         const code = String(randomInt(100000, 1000000)); const salt = token();
-        run('INSERT INTO codes VALUES(?,?,?,?,0,?) ON CONFLICT(email) DO UPDATE SET digest=excluded.digest,salt=excluded.salt,expires=excluded.expires,attempts=0,sent_at=excluded.sent_at', email, hash(salt + code), salt, clock() + 600000, clock());
-        if (mailer) { try { await mailer(email, code); } catch { run('DELETE FROM codes WHERE email=? AND salt=?', email, salt); fail(502, '電郵未能寄出，請稍後再試或聯絡開發者。'); } }
+        run('INSERT INTO codes VALUES(?,?,?,?,0,?) ON CONFLICT(email) DO UPDATE SET digest=excluded.digest,salt=excluded.salt,expires=excluded.expires,attempts=0,sent_at=excluded.sent_at', email, emailCodeDigest(salt, code, purpose), salt, clock() + 600000, clock());
+        if (mailer) { try { await mailer(email, code, purpose); } catch { run('DELETE FROM codes WHERE email=? AND salt=?', email, salt); fail(502, '電郵未能寄出，請稍後再試或聯絡開發者。'); } }
         return send({ message: mailer ? '驗證碼已寄出，10 分鐘內有效。' : '本機測試模式：驗證碼未寄出，請使用下方預覽。', ...(mailer ? {} : { developmentCode: code }) });
       }
       if (path === '/api/auth/verify' && req.method === 'POST') {
         limit(`verify:${ip}`, 60, 900000);
         const email = String(body.email || '').trim().toLowerCase();
-        const row = get('SELECT * FROM codes WHERE email=?', email);
-        if (!row || row.expires <= clock() || row.attempts >= 5) fail(400, '驗證碼已失效，請重新索取。');
-        run('UPDATE codes SET attempts=attempts+1 WHERE email=?', email);
-        if (hash(row.salt + String(body.code)) !== row.digest) fail(400, '驗證碼不正確。');
-        return send(transaction(() => { run('DELETE FROM codes WHERE email=?', email); return { user: signIn(res, email) }; }));
+        const row = verifyEmailCode(email, body.code, 'register');
+        return send(transaction(() => {
+          if (security.isBanned(email)) fail(403, '此账号已被封禁。');
+          if (get('SELECT id FROM users WHERE email=?', email)) fail(409, '此電郵已註冊。請使用密碼登入。');
+          consumeEmailCode(email, row);
+          return { user: signIn(res, email) };
+        }));
+      }
+      if (path === '/api/auth/password/reset' && req.method === 'POST') {
+        limit(`verify:${ip}`, 60, 900000);
+        const email = String(body.email || '').trim().toLowerCase();
+        const row = verifyEmailCode(email, body.code, 'reset');
+        const passwordHash = await encodePassword(body.password, body.confirmPassword);
+        return send(transaction(() => {
+          const account = get("SELECT id FROM users WHERE email=? AND role='student'", email);
+          if (!account) fail(404, '此電郵尚未註冊。');
+          if (security.isBanned(email)) fail(403, '此账号已被封禁。');
+          consumeEmailCode(email, row);
+          run('UPDATE users SET password_hash=? WHERE id=?', passwordHash, account.id);
+          run('DELETE FROM sessions WHERE user_id=?', account.id);
+          return { ok: true };
+        }));
       }
       if (path === '/api/auth/password' && req.method === 'POST') {
         const email = String(body.email || '').trim().toLowerCase();
         limit(`password-ip:${ip}`, 30, 900000);
         limit(`password-email:${email}`, 10, 900000);
         const account = get("SELECT * FROM users WHERE email=? AND role='student'", email);
-        if (!await checkPassword(body.password, account?.password_hash)) fail(401, '電郵或密碼不正確；未設定密碼可使用電郵驗證碼登入。');
-        return send({ user: signIn(res, email) });
+        if (!await checkPassword(body.password, account?.password_hash)) fail(401, invalidPassword);
+        return send(transaction(() => {
+          if (get('SELECT password_hash FROM users WHERE id=?', account.id)?.password_hash !== account.password_hash) fail(401, invalidPassword);
+          return { user: signIn(res, email) };
+        }));
       }
       if (path === '/api/admin/login' && req.method === 'POST') {
         limit(`admin:${ip}`, 10, 900000);
