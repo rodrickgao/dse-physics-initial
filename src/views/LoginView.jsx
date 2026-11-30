@@ -122,6 +122,9 @@ export function LoginView({ language, onLogin }) {
   const submitLabel = signingIn ? (en ? 'Sign in' : '登录')
     : !awaitingCode ? (en ? 'Send verification code' : '发送验证码')
     : resetting ? (en ? 'Save password' : '保存密码') : (en ? 'Create account' : '注册');
+  const accountSwitchLabel = signingIn ? (en ? 'Create an account' : '注册账号')
+    : registering ? (en ? 'Already have an account? Sign in' : '已有账号？登录')
+    : (en ? 'Back to sign in' : '返回登录');
   const resendLabel = seconds ? (en ? 'Resend in ' + seconds + 's' : seconds + ' 秒后可重发')
     : (en ? 'Resend code' : '重新发送');
 
@@ -221,7 +224,7 @@ export function LoginView({ language, onLogin }) {
         </button>}
         <button className="auth-account-switch login-text-action" type="button" disabled={busy}
           onClick={() => openAuth(signingIn ? 'register' : 'login')}>
-          {signingIn ? (en ? 'Create an account' : '注册账号') : (en ? 'Back to sign in' : '返回登录')}
+          {accountSwitchLabel}
         </button>
       </div>
       <LoginSupport language={language}/>
