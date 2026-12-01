@@ -128,7 +128,7 @@ export function createContent({ db, clock, membership, membershipEnabled = MEMBE
   const select = db.prepare('SELECT source,body FROM protected_content WHERE language=? AND id=?');
   function detail(id,lang,user) {
     const row=select.get(lang,id);if(!row)fail(404,'找不到题目。'); const body=JSON.parse(row.body);
-    const result={...pick(body,['kind','id','number','title','chapter','question','answer','official','officialFormat','officialScreenshot','officialOriginal','tips','think','thinkAnswer']),id,hasReasoning:!!body.reasoning,premiumLocked:!premium(user)};
+    const result={...pick(body,['kind','id','number','title','chapter','question','answer','official','officialFormat','officialScreenshot','officialScreenshotType','officialOriginal','tips','think','thinkAnswer']),id,hasReasoning:!!body.reasoning,premiumLocked:!premium(user)};
     if(premium(user))result.reasoning=body.reasoning||'';
     result.linksAvailable=premium(user)||trialQuestion(id);
     if(result.linksAvailable){result.network=links(id,user);result.knowledge=result.network.links.map(l=>l.sequence);}

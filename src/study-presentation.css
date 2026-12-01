@@ -150,6 +150,16 @@
   .app-shell .study-flow .study-content,
   .app-shell .study-flow .study-content :is(table, td) { background: var(--study-surface); color: var(--study-ink); }
   .app-shell .study-flow .study-content.official-content:not(.worked-solution) { color: var(--destructive); }
+  .app-shell .study-flow .question-content .question-part {
+    --part-indent: clamp(.55rem, 1.4vw, 1.2rem);
+    display: grid;
+    grid-template-columns: minmax(1.6em, max-content) minmax(0, 1fr);
+    gap: 0 .45em;
+    align-items: baseline;
+  }
+  .app-shell .study-flow .question-content .question-part[data-part-depth="1"] { margin-inline-start: var(--part-indent); }
+  .app-shell .study-flow .question-content .question-part[data-part-depth="2"] { margin-inline-start: calc(2 * var(--part-indent)); }
+  .app-shell .study-flow .question-content .question-part-label { font-weight: 600; }
   .app-shell .study-flow .study-source-note { background: transparent; color: var(--muted-foreground); }
   .app-shell .study-flow .worked-solution {
     max-width: 53rem;
@@ -201,6 +211,13 @@
     font-variant-numeric: tabular-nums;
     text-align: center;
     white-space: nowrap;
+  }
+  .app-shell .study-flow .solution-card .solution-mark-note {
+    color: var(--muted-foreground);
+    font-size: .85em;
+  }
+  .app-shell .study-flow .study-marking-source {
+    margin-block: .8rem;
   }
   .app-shell .study-flow .solution-card :is(.solution-equation, p:has(math)) {
     overflow-x: auto;

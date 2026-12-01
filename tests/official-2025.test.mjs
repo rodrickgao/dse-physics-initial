@@ -29,3 +29,24 @@ test('2025 Chinese structured answers show complete translated screenshots and p
  assert.match(chinese['2025|paper-1b|5'].official,/啟動電腦記錄/);
  assert.match(chinese['2025|paper-1b|5'].official,/牛頓第三定律/);
 });
+
+test('the lunar launch answer separates the scored formula, substitution and result', () => {
+  for (const language of ['eng', 'chn']) {
+    const records = JSON.parse(fs.readFileSync(`text-papers/2025-${language}.json`));
+    const { official, reasoning } = records['2025|paper-2|1.S'];
+    const launch = official.slice(official.indexOf('<p>(c)(i)'), official.indexOf('<p>(c)(ii)'));
+    const rows = [...launch.matchAll(/<p class="solution-equation">(.+?)<\/p>/g)].map(match => match[1]);
+    assert.equal(rows.length, 5);
+    assert.match(rows[0], /<mfrac>/);
+    assert.match(rows[0], /\[1M\]$/);
+    assert.match(rows[1], /<mfrac>/);
+    assert.doesNotMatch(rows[1], /1588\.584/);
+    assert.match(rows[2], /<mn>1588\.584<\/mn>/);
+    assert.match(rows[2], /\[1M\]$/);
+    assert.match(rows[3], /<mn>3\.103737<\/mn>/);
+    assert.match(rows[4], /<mn>1\.76<\/mn>/);
+    assert.match(rows[4], /\[1A\]$/);
+    assert.match(reasoning, /<mfrac>/);
+    assert.match(reasoning, /<mn>1588\.584<\/mn>/);
+  }
+});

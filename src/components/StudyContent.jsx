@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { formatNuclideNotation } from '../lib/nuclide-notation';
+import { formatQuestionParts } from '../lib/question-parts';
 import { formatWorkedSolution } from '../lib/worked-solution';
+import { normalizeSplitExponents } from '../lib/study-content';
 import { Button } from './ui/button';
 
 // Readers share image zoom and the on-screen presentation of worked solutions.
-export function StudyContent({html='',type='question',language='chn',marking=false}) {
+export function StudyContent({html='',type='question',language='chn',marking=false,structuredQuestion=false}) {
   const en=language==='eng', root=useRef(null), dialog=useRef(null), trigger=useRef(null);
   const [zoom,setZoom]=useState(null),[scale,setScale]=useState(1);
   // Reviewed source pages include an unrelated MC answer strip above the structured question.
@@ -13,12 +15,17 @@ export function StudyContent({html='',type='question',language='chn',marking=fal
     const offsets={'8e694fa2dbd111118b910291.jpg':288/1224,'9d65460a41c4de26d1fede0e.jpg':204/1198,'2c309c94b5630ec7f386c989.jpg':390/1224,'305a6b80dfa44070c6100df5.jpg':200/1198};
     return (Object.entries(offsets).find(([file])=>src.includes(file))?.[1]||0)*100;
   };
-  const worked = type === 'solution' || type === 'reasoning';
+  const sourceMarking = type === 'marking';
+  const worked = sourceMarking || type === 'solution' || type === 'reasoning';
   const formattedHtml = useMemo(() => {
     if (!html) return '';
-    const notationHtml = formatNuclideNotation(html);
-    return worked ? formatWorkedSolution(notationHtml, { marking }) : notationHtml;
-  }, [html, worked, marking]);
+    const notationHtml = formatNuclideNotation(normalizeSplitExponents(html));
+    return worked ? formatWorkedSolution(notationHtml, {
+      marking: marking || sourceMarking,
+      sourceMarking,
+      appendixLabel: en ? 'Marking diagrams' : '評分附圖',
+    }) : structuredQuestion ? formatQuestionParts(notationHtml) : notationHtml;
+  }, [html, worked, marking, sourceMarking, structuredQuestion, en]);
   const accessibleHtml=useMemo(()=>formattedHtml.replace(/<img\b[^>]*>/gi,tag=>{
     const crop=cropFor(tag);
     const image=tag.replace(/\bwidth\s*:\s*([\d.]+)px/gi,'--study-image-width:$1px;width:$1px')
@@ -29,7 +36,7 @@ export function StudyContent({html='',type='question',language='chn',marking=fal
   const content=useMemo(()=>({__html:accessibleHtml}),[accessibleHtml]);
   useEffect(()=>{if(zoom)dialog.current?.showModal();},[zoom]);
   const open=event=>{if(event.target.tagName==='IMG'){trigger.current=event.target;setScale(1);setZoom({src:event.target.src,alt:event.target.alt,width:event.target.naturalWidth||1000,crop:cropFor(event.target.src)});}};
-  return <><div ref={root} lang={en ? 'en' : 'zh-Hant'} className={`study-content ${type === 'solution' ? 'official' : type}-content${worked ? ' worked-solution' : ''}`} onClick={open} onKeyDown={e=>{if(e.target.tagName==='IMG'&&['Enter',' '].includes(e.key)){e.preventDefault();open(e);}}} dangerouslySetInnerHTML={content}/>
+  return <><div ref={root} lang={en ? 'en' : 'zh-Hant'} className={`study-content ${type === 'solution' || sourceMarking ? 'official' : type}-content${worked ? ' worked-solution' : ''}`} onClick={open} onKeyDown={e=>{if(e.target.tagName==='IMG'&&['Enter',' '].includes(e.key)){e.preventDefault();open(e);}}} dangerouslySetInnerHTML={content}/>
     {zoom&&<dialog className="study-image-dialog" ref={dialog} aria-label={en?'Image zoom':'图片缩放'} onClose={()=>{setZoom(null);trigger.current?.focus({preventScroll:true});}} onClick={e=>{if(e.target===e.currentTarget)dialog.current.close();}}>
       <div className="study-zoom-toolbar">
         <Button variant="outline" aria-label={en?'Zoom out':'缩小'} disabled={scale<=.25} onClick={()=>setScale(v=>Math.max(.25,v-.25))}>−</Button>

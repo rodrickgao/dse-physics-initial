@@ -8,6 +8,12 @@ const cache = new Map();
 export function clearStudyCache() { cache.clear(); }
 export const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
+export function normalizeSplitExponents(html) {
+  // Keep the sign and digits from adjacent Word runs in one superscript.
+  return html.replace(/(?<=[A-Za-z0-9)])<sup>(?:[+−–-]?\d+|[+−–-])<\/sup>(?:<sup>\d+<\/sup>)+/g,
+    exponent => exponent.replace(/<\/sup><sup>/g, ''));
+}
+
 export async function loadStudyQuestion(id, language) {
   const response=await fetch(studyApiUrl(`content/question?${new URLSearchParams({id,language})}`),{credentials:'same-origin',cache:'no-store'});
   if(!response.ok) throw new Error(response.status===429?'请求过于频繁，请稍后重试。':'Study content could not be loaded');
@@ -27,6 +33,8 @@ export const STUDY_CSS = `
  .study-content sup,.study-content sub {font-size:.75em;line-height:0;position:relative;vertical-align:baseline}
  .study-content sup {top:-.5em}.study-content sub {bottom:-.25em}
  .study-content math {font-family:"Times New Roman",serif;font-size:1em;max-width:100%}
+ .study-content .solution-math-line {display:flex;flex-wrap:wrap;align-items:baseline;gap:.12em .35em}
+ .study-content .solution-math-line + .solution-math-line {margin-block-start:.24em}
  .study-content.official-content {color:#f00}
  .study-content.reasoning-content {color:#0000ff}
  .study-source-note {font:13px/1.5 "Times New Roman",SimSun,"Songti SC",serif;color:#595959;margin:10px 0;background:#fff}
@@ -47,13 +55,34 @@ export function textbookChoiceAnswerHtml(html) {
   return letter ? `<p>${letter[1]}</p>` : html;
 }
 
-export function officialAnswerHtml(content, question, yearId) {
+function officialChoiceLetter(content) {
   // Normalize verified answer text, never infer a letter from a scan or explanation.
   if (content?.officialFormat === 'text' && !/<img\b/i.test(content.official || '')) {
     const letter = plainChoiceText(content.official).match(/^(?:(?:官方答案|Official answer)\s*[:：]\s*)?([ABCD])\s*$/i);
-    if (letter) return `<p>${letter[1].toUpperCase()}</p>`;
+    if (letter) return letter[1].toUpperCase();
   }
+  return '';
+}
+
+export function officialAnswerHtml(content, question, yearId) {
+  const letter = officialChoiceLetter(content);
+  if (letter) return `<p>${letter}</p>`;
   return content?.officialScreenshot || content?.officialOriginal || scanHtml(question?.answer, yearId);
+}
+
+export function officialAnswerPresentation(content, question, yearId) {
+  const letter = officialChoiceLetter(content);
+  if (letter) return { html: `<p>${letter}</p>`, type: 'official' };
+  if (content?.officialFormat === 'text' && content.official?.trim()) {
+    const withdrawn = /^(?:(?:官方答案|Official answer)\s*[:：]\s*)?(?:Deleted|官方刪題|本題已刪去；沒有官方 A–D 答案)[。.]?$/i.test(plainChoiceText(content.official));
+    return { html: content.official, type: withdrawn ? 'official' : 'marking' };
+  }
+  return { html: officialAnswerHtml(content, question, yearId), type: 'official' };
+}
+
+export function originalMarkingHtml(content) {
+  return content?.officialOriginal ||
+    (content?.officialScreenshotType === 'original' ? content.officialScreenshot : '') || '';
 }
 
 function mistakePrintSource(entry) {
@@ -69,12 +98,12 @@ export function printableQuestion(entry, content, { language, mode, sourceHeadin
   const question = content?.question || scanHtml(entry.question.question, entry.year.id);
   const official = example || entry.source === 'textbook' ? content?.answer : officialAnswerHtml(content, entry.question, entry.year.id);
   const isChoice = entry.paperIndex === 0 || content?.kind === 'multiple-choice' || entry.question.kind === 'multiple-choice';
-  return `<article class="print-question ${isChoice ? 'print-choice' : 'print-structured'}${entry.source === 'textbook' ? ' textbook-exercise' : ''}" data-question="${escapeHtml(entry.key)}"><div class="print-question-body">${sourceHeading ? `<h2 class="print-source-title">[${escapeHtml(sourceHeading)}]</h2>` : ''}<h2>${escapeHtml(title)}</h2>
+  return normalizeSplitExponents(`<article class="print-question ${isChoice ? 'print-choice' : 'print-structured'}${entry.source === 'textbook' ? ' textbook-exercise' : ''}" data-question="${escapeHtml(entry.key)}"><div class="print-question-body">${sourceHeading ? `<h2 class="print-source-title">[${escapeHtml(sourceHeading)}]</h2>` : ''}<h2>${escapeHtml(title)}</h2>
     <div class="study-content question-content">${question}</div></div>
     ${mode === "questions" ? (isChoice ? '' : `<div class="working-space"></div>`) : `
       <h3>2. ${example ? 'Textbook solution' : entry.source === 'textbook' ? (en ? 'Textbook answer / worked solution' : '课本答案／解题过程') : translate("考评局官方解答／评分参考", en ? "eng" : "chn")}</h3><div class="study-content official-content">${official || `<p>${translate("暂缺官方来源。", en ? "eng" : "chn")}</p>`}</div>
       ${example ? `${content?.tips ? `<h3>Tips</h3><div class="study-content reasoning-content">${content.tips}</div>` : ''}${content?.think ? `<h3>Think about</h3><div class="study-content question-content">${content.think}</div><div class="study-content official-content">${content.thinkAnswer || ''}</div>` : ''}` : entry.source === 'textbook' && !content?.reasoning ? '' : `<h3>3. ${translate("详细思路解答", en ? "eng" : "chn")}</h3><div class="study-content reasoning-content">${content?.reasoning || `<p>${pending}</p>`}</div>`}`}
-  </article>`;
+  </article>`);
 }
 
 export function preparePrintedAnswerSpaces(document) {

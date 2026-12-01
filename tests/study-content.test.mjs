@@ -1,9 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {printableQuestion,printDocumentHtml,compareMistakePrintEntries,escapeHtml} from '../src/lib/study-content.js';
+import {printableQuestion,printDocumentHtml,compareMistakePrintEntries,escapeHtml,normalizeSplitExponents} from '../src/lib/study-content.js';
 const entry={key:'2024|paper-1a|1',year:{year:2024,id:'2024-eng'},paperIndex:0,question:{label:'Q1',question:['p1a/q01.jpg'],answerText:'B'}};
 const content={question:'<p>mass / kg <sup>2</sup></p>',official:'<p>OFFICIAL B</p>',officialScreenshot:'<p><img src="OFFICIAL.png" alt="Official answer"/></p>',reasoning:'<p>REASONING</p>'};
+test('reader and print keep imported exponent signs and digits together',()=>{
+ const question='<p>6.4 × 10<sup>–</sup><sup>1</sup><sup>5</sup> J; m s<sup>−</sup><sup>2</sup></p>';
+ const expected='<p>6.4 × 10<sup>–15</sup> J; m s<sup>−2</sup></p>';
+ assert.equal(normalizeSplitExponents(question),expected);
+ assert.ok(printableQuestion(entry,{...content,question},{language:'eng',mode:'questions'}).includes(expected));
+ assert.equal(normalizeSplitExponents('<sub>6</sub><sup>14</sup>C'),'<sub>6</sub><sup>14</sup>C');
+});
 test('choice practice leaves the answer margin blank and preserves question content',()=>{
  const html=printableQuestion(entry,content,{language:'eng',mode:'questions',spaceMm:80});
  assert.match(html,/print-choice/);assert.doesNotMatch(html,/answer-line|answer-blank|working-space|OFFICIAL|REASONING/);assert.match(html,/<sup>2<\/sup>/);
