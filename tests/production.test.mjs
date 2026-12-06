@@ -26,14 +26,15 @@ test('public production server protects accounts and premium files while serving
     assert.equal((await fetchLocal(server, '/admin/')).headers.location, '/admin.html');
     assert.equal((await fetchLocal(server, '/api/auth/session')).status, 200);
     const math = '/math/past-papers';
-    const dataPaths = [`${math}/bank.js`, `${math}/text-bank.js`, `${math}/originals/zh-2025-P1.pdf`];
+    const dataPaths = [`${math}/bank.js`, `${math}/text-bank.js`];
+    const removedPdfPath = `${math}/originals/zh-2025-P1.pdf`;
     for (const path of [math, `${math}/`, `${math}/index.html`]) {
       const response = await fetchLocal(server, path);
       assert.equal(response.status, 302, path);
       assert.equal(response.headers.location, '/#home');
       assert.match(response.headers['cache-control'], /no-store/);
     }
-    for (const path of [...dataPaths, `${math}/%74ext-bank.js`, `${math}/vendor/katex/katex.min.js`]) {
+    for (const path of [...dataPaths, removedPdfPath, `${math}/%74ext-bank.js`, `${math}/vendor/katex/katex.min.js`]) {
       assert.equal((await fetchLocal(server, path)).status, 401, path);
       assert.equal((await fetchLocal(server, path, { method: 'HEAD' })).status, 401, path);
     }
@@ -57,12 +58,17 @@ test('public production server protects accounts and premium files while serving
     assert.equal(mathPage.status, 200);
     assert.match(mathPage.text, /DSE 數學真題庫/);
     assert.match(mathPage.headers['cache-control'], /private, no-store/);
-    assert.match((await fetchLocal(server, dataPaths[0], { headers: student })).text, /^window\.mathPapers = /);
+    const bank = (await fetchLocal(server, dataPaths[0], { headers: student })).text;
+    assert.match(bank, /^window\.mathPapers = /);
+    assert.doesNotMatch(bank, /\.pdf|sourcePage/);
     for (const path of dataPaths.slice(1)) {
       const response = await fetchLocal(server, path, { method: 'HEAD', headers: student });
       assert.equal(response.status, 200, path);
-      assert.match(response.headers['content-type'], path.endsWith('.pdf') ? /^application\/pdf$/ : /^application\/javascript/);
+      assert.match(response.headers['content-type'], /^application\/javascript/);
       assert.equal(response.text, '');
+    }
+    for (const method of ['GET', 'HEAD']) {
+      assert.equal((await fetchLocal(server, removedPdfPath, { method, headers: student })).status, 404);
     }
     const logout = await fetchLocal(server, '/api/auth/logout', { body: {}, headers: student });
     assert.match(logout.headers['set-cookie'][0], /; Secure/);

@@ -5,25 +5,25 @@ const bankYears = [...new Set(bank.map(paper => paper.year))]
   .sort((a, b) => (Number(b) || 0) - (Number(a) || 0));
 const words = {
   zh: {
-    brand: 'DSE 數學真題庫', home: '返回我的學習',
+    brand: 'DSE 數學真題庫', home: '返回物理首頁',
     year: '年份', paper: '試卷', nav: '試卷及題號', language: '試卷語言',
     showDirectory: '打開', hideDirectory: '收起', pickQuestion: '選擇題目',
     paperNames: {P1: '卷一', P2: '卷二'}, sample: '樣本試卷', practice: '練習卷',
     A: '甲部', A1: '甲部（1）', A2: '甲部（2）', B: '乙部', all: '題號',
     question: n => `第 ${n} 題`, page: n => `第 ${n} 頁`,
-    previous: '上一題', next: '下一題', paperSource: '原卷 PDF', alternatePaperSource: '英文原卷 PDF',
+    previous: '上一題', next: '下一題',
     showAnswer: '查看解答', hideAnswer: '收起解答', unavailable: '暫無解答',
     officialKey: '官方答案', referenceKey: '參考答案', otherLanguage: '（英文卷）',
     provisionalKey: '練習卷暫定答案'
   },
   en: {
-    brand: 'DSE Mathematics', home: 'Back to my study desk',
+    brand: 'DSE Mathematics', home: 'Back to Physics home',
     year: 'Year', paper: 'Paper', nav: 'Papers and questions', language: 'Paper language',
     showDirectory: 'Open', hideDirectory: 'Collapse', pickQuestion: 'Choose question',
     paperNames: {P1: 'Paper 1', P2: 'Paper 2'}, sample: 'Sample paper', practice: 'Practice paper',
     A: 'Section A', A1: 'Section A(1)', A2: 'Section A(2)', B: 'Section B', all: 'Questions',
     question: n => `Question ${n}`, page: n => `Page ${n}`,
-    previous: 'Previous', next: 'Next', paperSource: 'Paper PDF', alternatePaperSource: 'Chinese paper PDF',
+    previous: 'Previous', next: 'Next',
     showAnswer: 'Show answer', hideAnswer: 'Hide answer', unavailable: 'Answer unavailable',
     officialKey: 'Official answer', referenceKey: 'Answer key', otherLanguage: ' (Chinese paper)',
     provisionalKey: 'Provisional answer key'
@@ -57,13 +57,6 @@ function address(locale, year, paper, item) {
 function link(text, href, className) {
   const element = node('a', className, text);
   element.href = href;
-  return element;
-}
-
-function source(text, document) {
-  const element = link(text, document.file + (document.page ? '#page=' + document.page : ''), 'source');
-  element.target = '_blank';
-  element.rel = 'noopener';
   return element;
 }
 
@@ -132,6 +125,7 @@ function render() {
   updateDirectory();
   get('language').setAttribute('aria-label', t.language);
   get('reader').setAttribute('aria-label', t.question(item.number));
+  get('home').setAttribute('aria-label', t.home);
   get('home').title = t.home;
   get('language').querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', button.value === locale));
   selector(get('year'), bankYears.map(entry => [
@@ -158,8 +152,7 @@ function render() {
   const header = node('div', 'reader-header');
   const questionTitle = node('h1', '', title);
   questionTitle.tabIndex = -1;
-  const paperSourceLabel = paperLocale === locale ? t.paperSource : t.alternatePaperSource;
-  header.append(questionTitle, source(paperSourceLabel, {file: paper.source, page: item.sourcePage}));
+  header.append(questionTitle);
   const body = node('div', 'reader-body');
   const transcription = window.mathTextBank?.papers[`${paperLocale}-${year}-${paper.paper}`]?.[item.number];
   const choiceKey = paper.paper === 'P2' ? window.mathTextBank?.keys[year]?.[item.number - 1] : undefined;
