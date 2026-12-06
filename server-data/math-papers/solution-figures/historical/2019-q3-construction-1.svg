@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 364 189">
+<style>
+  path, line, polyline, polygon, circle { fill: none; stroke: #244b6b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+  text { font: 600 18px Georgia, serif; fill: #183651; paint-order: stroke; stroke: white; stroke-width: 3px; stroke-linejoin: round }
+  .value { font: 15px "Segoe UI", sans-serif }
+  .axis { stroke: #617890; stroke-width: 1.4 }
+  .guide { stroke: #617890; stroke-width: 1.5; stroke-dasharray: 5 4 }
+  .teal { stroke: #087c72 }
+  .amber { stroke: #a05222 }
+  .outer { stroke: #a05222; stroke-width: 1.5; stroke-dasharray: 5 4 }
+  .region { fill: #dcf2ef; stroke: none }
+  .warm { fill: #f9e9d8; stroke: none }
+  .disc { fill: #eff8f6; stroke: #087c72; stroke-width: 1.5 }
+  .dot { fill: #244b6b; stroke: none }
+  .dot-teal { fill: #087c72; stroke: none }
+  .dot-amber { fill: #a05222; stroke: none }
+  .open { fill: #fff; stroke: #087c72 }
+</style>
+<polygon class="" points="34.00,37.00 258.00,37.00 258.00,139.00 34.00,139.00"/>
+<polyline class="teal" points="34.00,139.00 258.00,37.00"/>
+<polyline class="teal" points="248.00,139.00 248.00,129.00 258.00,129.00"/>
+<text class="value" x="146.00" y="164.00" text-anchor="middle">24 cm</text>
+<text class="value" x="307.00" y="94.00" text-anchor="middle">(13 + r) cm</text>
+<text class="value" x="140.00" y="76.00" text-anchor="middle">(17 − 3r) cm</text>
+</svg>

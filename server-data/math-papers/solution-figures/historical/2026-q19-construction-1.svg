@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 364 287">
+<style>
+  path, line, polyline, polygon, circle { fill: none; stroke: #244b6b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+  text { font: 600 18px Georgia, serif; fill: #183651; paint-order: stroke; stroke: white; stroke-width: 3px; stroke-linejoin: round }
+  .value { font: 15px "Segoe UI", sans-serif }
+  .axis { stroke: #617890; stroke-width: 1.4 }
+  .guide { stroke: #617890; stroke-width: 1.5; stroke-dasharray: 5 4 }
+  .teal { stroke: #087c72 }
+  .amber { stroke: #a05222 }
+  .outer { stroke: #a05222; stroke-width: 1.5; stroke-dasharray: 5 4 }
+  .region { fill: #dcf2ef; stroke: none }
+  .warm { fill: #f9e9d8; stroke: none }
+  .disc { fill: #eff8f6; stroke: #087c72; stroke-width: 1.5 }
+  .dot { fill: #244b6b; stroke: none }
+  .dot-teal { fill: #087c72; stroke: none }
+  .dot-amber { fill: #a05222; stroke: none }
+  .open { fill: #fff; stroke: #087c72 }
+</style>
+<polyline class="" points="188.97,32.00 69.50,191.29 320.38,255.00 188.97,32.00"/>
+<polyline class="guide" points="320.38,255.00 129.24,111.64"/>
+<polyline class="teal" points="69.50,191.29 43.62,171.87 182.33,151.46 208.22,170.88 69.50,191.29"/>
+<polyline class="teal" points="137.24,117.64 143.24,109.64 135.24,103.64"/>
+<circle class="dot" cx="188.97" cy="32.00" r="3.00"/>
+<text class="" x="178.97" y="23.00" text-anchor="middle">A</text>
+<circle class="dot" cx="69.50" cy="191.29" r="3.00"/>
+<text class="" x="81.50" y="182.29" text-anchor="middle">B</text>
+<circle class="dot" cx="320.38" cy="255.00" r="3.00"/>
+<text class="" x="330.38" y="272.00" text-anchor="middle">C</text>
+<circle class="dot" cx="129.24" cy="111.64" r="3.00"/>
+<text class="" x="118.24" y="128.64" text-anchor="middle">M</text>
+<circle class="dot" cx="182.33" cy="151.46" r="3.00"/>
+<text class="" x="170.33" y="151.46" text-anchor="middle">I</text>
+<circle class="dot" cx="208.22" cy="170.88" r="3.00"/>
+<text class="" x="206.22" y="187.88" text-anchor="middle">J</text>
+<circle class="dot" cx="43.62" cy="171.87" r="3.00"/>
+<text class="" x="33.62" y="163.87" text-anchor="middle">D</text>
+</svg>

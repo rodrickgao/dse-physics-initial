@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 355 257">
+<style>
+  path, line, polyline, polygon, circle { fill: none; stroke: #244b6b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+  text { font: 600 18px Georgia, serif; fill: #183651; paint-order: stroke; stroke: white; stroke-width: 3px; stroke-linejoin: round }
+  .value { font: 15px "Segoe UI", sans-serif }
+  .axis { stroke: #617890; stroke-width: 1.4 }
+  .guide { stroke: #617890; stroke-width: 1.5; stroke-dasharray: 5 4 }
+  .teal { stroke: #087c72 }
+  .amber { stroke: #a05222 }
+  .outer { stroke: #a05222; stroke-width: 1.5; stroke-dasharray: 5 4 }
+  .region { fill: #dcf2ef; stroke: none }
+  .warm { fill: #f9e9d8; stroke: none }
+  .disc { fill: #eff8f6; stroke: #087c72; stroke-width: 1.5 }
+  .dot { fill: #244b6b; stroke: none }
+  .dot-teal { fill: #087c72; stroke: none }
+  .dot-amber { fill: #a05222; stroke: none }
+  .open { fill: #fff; stroke: #087c72 }
+</style>
+<polygon class="region" points="115.00,86.00 185.00,86.00 255.00,216.00 45.00,216.00"/>
+<polyline class="" points="45.00,216.00 150.00,21.00 255.00,216.00 45.00,216.00"/>
+<polyline class="teal" points="115.00,86.00 185.00,86.00"/>
+<polyline class="guide" points="150.00,21.00 150.00,216.00"/>
+<polyline class="teal" points="150.00,86.00 185.00,86.00"/>
+<text class="value" x="171.00" y="106.00" text-anchor="middle">8 cm</text>
+<polyline class="teal" points="150.00,216.00 255.00,216.00"/>
+<text class="value" x="205.00" y="236.00" text-anchor="middle">24 cm</text>
+<polyline class="axis" points="294.00,21.00 294.00,86.00"/>
+<polyline class="axis" points="289.00,21.00 299.00,21.00"/>
+<polyline class="axis" points="289.00,86.00 299.00,86.00"/>
+<text class="value" x="301.00" y="58.50" text-anchor="start">15 cm</text>
+<polyline class="axis" points="294.00,86.00 294.00,216.00"/>
+<polyline class="axis" points="289.00,86.00 299.00,86.00"/>
+<polyline class="axis" points="289.00,216.00 299.00,216.00"/>
+<text class="value" x="301.00" y="156.00" text-anchor="start">30 cm</text>
+<text class="value" x="85.00" y="115.00" text-anchor="middle">51 cm</text>
+<text class="" x="109.00" y="167.00" text-anchor="middle">X</text>
+</svg>

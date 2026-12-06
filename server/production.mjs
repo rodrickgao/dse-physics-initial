@@ -8,6 +8,7 @@ import { createApi } from './api.mjs';
 import { root } from './catalog.mjs';
 import { importInitialData } from './import-initial.mjs';
 import { resetStudents } from './reset-students.mjs';
+import { createMathPapersHandler } from './math-papers.mjs';
 
 export function productionConfig(env = process.env) {
   const origins = (env.PUBLIC_ORIGINS || (env.RENDER_EXTERNAL_HOSTNAME ? `https://${env.RENDER_EXTERNAL_HOSTNAME}` : '')).split(',').map(s => s.trim()).filter(Boolean);
@@ -21,6 +22,7 @@ const types = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascr
 
 export function createProductionServer({ api, origins, directory = resolve(root, 'dist'), maintenance = false }) {
   const hosts = new Set(origins.map(s => new URL(s).host));
+  const serveMathPapers = createMathPapersHandler(api);
   const allowed = new Set();
   function inventory(folder) {
     for (const item of readdirSync(folder, { withFileTypes: true })) {
@@ -49,6 +51,7 @@ export function createProductionServer({ api, origins, directory = resolve(root,
     Promise.resolve(api.handler(req, res, () => {
       if (!['GET', 'HEAD'].includes(req.method)) return end(405, 'Method not allowed');
       if (path === '/admin' || path === '/admin/') { res.writeHead(302, { Location: '/admin.html' }); res.end(); return; }
+      if (serveMathPapers(req, res, path)) return;
       if (api.protectFiles(req, res)) return;
       const name = path === '/' ? 'index.html' : path === '/admin' || path === '/admin/' ? 'admin.html' : path.slice(1);
       if (!allowed.has(name)) return end(404, 'Not found');

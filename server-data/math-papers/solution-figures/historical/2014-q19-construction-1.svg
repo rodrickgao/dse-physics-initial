@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 364 160">
+<style>
+  path, line, polyline, polygon, circle { fill: none; stroke: #244b6b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+  text { font: 600 18px Georgia, serif; fill: #183651; paint-order: stroke; stroke: white; stroke-width: 3px; stroke-linejoin: round }
+  .value { font: 15px "Segoe UI", sans-serif }
+  .axis { stroke: #617890; stroke-width: 1.4 }
+  .guide { stroke: #617890; stroke-width: 1.5; stroke-dasharray: 5 4 }
+  .teal { stroke: #087c72 }
+  .amber { stroke: #a05222 }
+  .outer { stroke: #a05222; stroke-width: 1.5; stroke-dasharray: 5 4 }
+  .region { fill: #dcf2ef; stroke: none }
+  .warm { fill: #f9e9d8; stroke: none }
+  .disc { fill: #eff8f6; stroke: #087c72; stroke-width: 1.5 }
+  .dot { fill: #244b6b; stroke: none }
+  .dot-teal { fill: #087c72; stroke: none }
+  .dot-amber { fill: #a05222; stroke: none }
+  .open { fill: #fff; stroke: #087c72 }
+</style>
+<polyline class="" points="28.00,60.00 292.00,60.00"/>
+<polyline class="" points="28.00,60.00 28.00,10.00"/>
+<polyline class="" points="61.00,60.00 61.00,10.00"/>
+<polyline class="" points="94.00,60.00 94.00,10.00"/>
+<polyline class="" points="127.00,60.00 127.00,10.00"/>
+<polyline class="" points="160.00,60.00 160.00,10.00"/>
+<polyline class="" points="193.00,60.00 193.00,10.00"/>
+<polyline class="" points="226.00,60.00 226.00,10.00"/>
+<polyline class="" points="259.00,60.00 259.00,10.00"/>
+<polyline class="" points="292.00,60.00 292.00,10.00"/>
+<circle class="disc" cx="110.50" cy="52.00" r="6.00"/>
+<circle class="disc" cx="110.50" cy="38.00" r="6.00"/>
+<text class="value" x="331.00" y="41.00" text-anchor="middle">10</text>
+<polyline class="" points="28.00,130.00 292.00,130.00"/>
+<polyline class="" points="28.00,130.00 28.00,80.00"/>
+<polyline class="" points="61.00,130.00 61.00,80.00"/>
+<polyline class="" points="94.00,130.00 94.00,80.00"/>
+<polyline class="" points="127.00,130.00 127.00,80.00"/>
+<polyline class="" points="160.00,130.00 160.00,80.00"/>
+<polyline class="" points="193.00,130.00 193.00,80.00"/>
+<polyline class="" points="226.00,130.00 226.00,80.00"/>
+<polyline class="" points="259.00,130.00 259.00,80.00"/>
+<polyline class="" points="292.00,130.00 292.00,80.00"/>
+<circle class="disc" cx="110.50" cy="122.00" r="6.00"/>
+<circle class="disc" cx="143.50" cy="122.00" r="6.00"/>
+<text class="value" x="331.00" y="111.00" text-anchor="middle">5</text>
+</svg>

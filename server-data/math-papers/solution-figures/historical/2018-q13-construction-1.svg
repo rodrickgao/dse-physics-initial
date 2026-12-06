@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 364 287">
+<style>
+  path, line, polyline, polygon, circle { fill: none; stroke: #244b6b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+  text { font: 600 18px Georgia, serif; fill: #183651; paint-order: stroke; stroke: white; stroke-width: 3px; stroke-linejoin: round }
+  .value { font: 15px "Segoe UI", sans-serif }
+  .axis { stroke: #617890; stroke-width: 1.4 }
+  .guide { stroke: #617890; stroke-width: 1.5; stroke-dasharray: 5 4 }
+  .teal { stroke: #087c72 }
+  .amber { stroke: #a05222 }
+  .outer { stroke: #a05222; stroke-width: 1.5; stroke-dasharray: 5 4 }
+  .region { fill: #dcf2ef; stroke: none }
+  .warm { fill: #f9e9d8; stroke: none }
+  .disc { fill: #eff8f6; stroke: #087c72; stroke-width: 1.5 }
+  .dot { fill: #244b6b; stroke: none }
+  .dot-teal { fill: #087c72; stroke: none }
+  .dot-amber { fill: #a05222; stroke: none }
+  .open { fill: #fff; stroke: #087c72 }
+</style>
+<polyline class="" points="51.92,185.31 51.92,255.00 312.08,255.00 312.08,32.00 51.92,185.31"/>
+<polyline class="" points="51.92,185.31 144.83,255.00 312.08,32.00"/>
+<polyline class="teal" points="144.83,255.00 90.40,162.63"/>
+<polyline class="teal" points="81.79,167.71 86.86,176.33 95.48,171.25"/>
+<polyline class="teal" points="136.83,249.00 142.83,241.00 150.83,247.00"/>
+<circle class="dot" cx="51.92" cy="185.31" r="3.00"/>
+<text class="" x="39.92" y="180.31" text-anchor="middle">A</text>
+<circle class="dot" cx="51.92" cy="255.00" r="3.00"/>
+<text class="" x="39.92" y="265.00" text-anchor="middle">B</text>
+<circle class="dot" cx="312.08" cy="255.00" r="3.00"/>
+<text class="" x="324.08" y="265.00" text-anchor="middle">C</text>
+<circle class="dot" cx="312.08" cy="32.00" r="3.00"/>
+<text class="" x="324.08" y="27.00" text-anchor="middle">D</text>
+<circle class="dot" cx="144.83" cy="255.00" r="3.00"/>
+<text class="" x="144.83" y="271.00" text-anchor="middle">E</text>
+<circle class="dot" cx="90.40" cy="162.63" r="3.00"/>
+<text class="" x="87.40" y="148.63" text-anchor="middle">F</text>
+</svg>

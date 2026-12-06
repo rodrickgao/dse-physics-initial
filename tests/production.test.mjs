@@ -25,6 +25,19 @@ test('public production server protects accounts and premium files while serving
     for (const path of ['/', '/admin.html']) assert.equal((await fetchLocal(server, path)).status, 200, path);
     assert.equal((await fetchLocal(server, '/admin/')).headers.location, '/admin.html');
     assert.equal((await fetchLocal(server, '/api/auth/session')).status, 200);
+    const math = '/math/past-papers';
+    const dataPaths = [`${math}/bank.js`, `${math}/text-bank.js`, `${math}/originals/zh-2025-P1.pdf`];
+    for (const path of [math, `${math}/`, `${math}/index.html`]) {
+      const response = await fetchLocal(server, path);
+      assert.equal(response.status, 302, path);
+      assert.equal(response.headers.location, '/#home');
+      assert.match(response.headers['cache-control'], /no-store/);
+    }
+    for (const path of [...dataPaths, `${math}/%74ext-bank.js`, `${math}/vendor/katex/katex.min.js`]) {
+      assert.equal((await fetchLocal(server, path)).status, 401, path);
+      assert.equal((await fetchLocal(server, path, { method: 'HEAD' })).status, 401, path);
+    }
+    assert.equal((await fetchLocal(server, '/server-data/math-papers/text-bank.js')).status, 404);
     assert.equal((await fetchLocal(server, '/', { headers: { host: 'attacker.example' } })).status, 403);
     assert.equal((await fetchLocal(server, '/api/auth/code', { body: { email: 'student@example.com' }, headers: { origin: 'https://attacker.example' } })).status, 403);
     assert.equal((await fetchLocal(server, '/api/auth/code', { body: { email: 'student@example.com' }, headers: { 'sec-fetch-site': 'cross-site' } })).status, 403);
@@ -36,8 +49,25 @@ test('public production server protects accounts and premium files while serving
     const login = await fetchLocal(server, '/api/auth/verify', { body: { email: 'student@example.com', code: delivered[0].code } });
     assert.equal(login.status, 200); assert.match(login.headers['set-cookie'][0], /; Secure/); assert.match(login.headers['set-cookie'][0], /HttpOnly/);
     assert.equal((await fetchLocal(server, '/api/admin/question-stats/export', { headers: { cookie: login.headers['set-cookie'][0].split(';')[0] } })).status, 403);
-    const logout = await fetchLocal(server, '/api/auth/logout', { body: {}, headers: { cookie: login.headers['set-cookie'][0].split(';')[0] } });
+    const student = { cookie: login.headers['set-cookie'][0].split(';')[0] };
+    const mathRedirect = await fetchLocal(server, `${math}?from=home`, { headers: student });
+    assert.equal(mathRedirect.status, 308);
+    assert.equal(mathRedirect.headers.location, `${math}/?from=home`);
+    const mathPage = await fetchLocal(server, `${math}/`, { headers: student });
+    assert.equal(mathPage.status, 200);
+    assert.match(mathPage.text, /DSE 數學真題庫/);
+    assert.match(mathPage.headers['cache-control'], /private, no-store/);
+    assert.match((await fetchLocal(server, dataPaths[0], { headers: student })).text, /^window\.mathPapers = /);
+    for (const path of dataPaths.slice(1)) {
+      const response = await fetchLocal(server, path, { method: 'HEAD', headers: student });
+      assert.equal(response.status, 200, path);
+      assert.match(response.headers['content-type'], path.endsWith('.pdf') ? /^application\/pdf$/ : /^application\/javascript/);
+      assert.equal(response.text, '');
+    }
+    const logout = await fetchLocal(server, '/api/auth/logout', { body: {}, headers: student });
     assert.match(logout.headers['set-cookie'][0], /; Secure/);
+    assert.equal((await fetchLocal(server, `${math}/`, { headers: student })).status, 302);
+    assert.equal((await fetchLocal(server, dataPaths[0], { headers: student })).status, 401);
     const paper = await fetchLocal(server, '/text-papers/2025-eng.json');
     assert.equal(paper.status, 404);
     assert.equal((await fetchLocal(server, '/knowledge-network-data.js')).text, 'window.DSE_KNOWLEDGE_NETWORK={};');

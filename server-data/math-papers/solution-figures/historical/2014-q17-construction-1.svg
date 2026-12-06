@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 364 287">
+<style>
+  path, line, polyline, polygon, circle { fill: none; stroke: #244b6b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+  text { font: 600 18px Georgia, serif; fill: #183651; paint-order: stroke; stroke: white; stroke-width: 3px; stroke-linejoin: round }
+  .value { font: 15px "Segoe UI", sans-serif }
+  .axis { stroke: #617890; stroke-width: 1.4 }
+  .guide { stroke: #617890; stroke-width: 1.5; stroke-dasharray: 5 4 }
+  .teal { stroke: #087c72 }
+  .amber { stroke: #a05222 }
+  .outer { stroke: #a05222; stroke-width: 1.5; stroke-dasharray: 5 4 }
+  .region { fill: #dcf2ef; stroke: none }
+  .warm { fill: #f9e9d8; stroke: none }
+  .disc { fill: #eff8f6; stroke: #087c72; stroke-width: 1.5 }
+  .dot { fill: #244b6b; stroke: none }
+  .dot-teal { fill: #087c72; stroke: none }
+  .dot-amber { fill: #a05222; stroke: none }
+  .open { fill: #fff; stroke: #087c72 }
+</style>
+<polyline class="" points="72.69,239.70 291.31,239.70 236.66,43.62 127.34,43.62 72.69,239.70"/>
+<polyline class="guide" points="127.34,43.62 127.34,239.70"/>
+<polyline class="guide" points="236.66,43.62 236.66,239.70"/>
+<polyline class="teal" points="127.34,229.70 137.34,229.70 137.34,239.70"/>
+<polyline class="teal" points="236.66,229.70 226.66,229.70 226.66,239.70"/>
+<circle class="dot" cx="72.69" cy="239.70" r="3.00"/>
+<text class="" x="59.69" y="249.70" text-anchor="middle">P</text>
+<circle class="dot" cx="291.31" cy="239.70" r="3.00"/>
+<text class="" x="304.31" y="249.70" text-anchor="middle">Q</text>
+<circle class="dot" cx="236.66" cy="43.62" r="3.00"/>
+<text class="" x="246.66" y="32.62" text-anchor="middle">N</text>
+<circle class="dot" cx="127.34" cy="43.62" r="3.00"/>
+<text class="" x="117.34" y="32.62" text-anchor="middle">M</text>
+<text class="" x="182.00" y="32.00" text-anchor="middle">5 cm</text>
+<text class="" x="182.00" y="255.00" text-anchor="middle">10 cm</text>
+<text class="" x="140.46" y="141.31" text-anchor="middle">h</text>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 364 287">
+<style>
+  path, line, polyline, polygon, circle { fill: none; stroke: #244b6b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+  text { font: 600 18px Georgia, serif; fill: #183651; paint-order: stroke; stroke: white; stroke-width: 3px; stroke-linejoin: round }
+  .value { font: 15px "Segoe UI", sans-serif }
+  .axis { stroke: #617890; stroke-width: 1.4 }
+  .guide { stroke: #617890; stroke-width: 1.5; stroke-dasharray: 5 4 }
+  .teal { stroke: #087c72 }
+  .amber { stroke: #a05222 }
+  .outer { stroke: #a05222; stroke-width: 1.5; stroke-dasharray: 5 4 }
+  .region { fill: #dcf2ef; stroke: none }
+  .warm { fill: #f9e9d8; stroke: none }
+  .disc { fill: #eff8f6; stroke: #087c72; stroke-width: 1.5 }
+  .dot { fill: #244b6b; stroke: none }
+  .dot-teal { fill: #087c72; stroke: none }
+  .dot-amber { fill: #a05222; stroke: none }
+  .open { fill: #fff; stroke: #087c72 }
+</style>
+<polyline class="axis" points="148.82,255.00 215.18,255.00"/>
+<polyline class="axis" points="207.18,259.00 215.18,255.00 207.18,251.00"/>
+<polyline class="axis" points="183.45,267.00 183.45,20.00"/>
+<polyline class="axis" points="187.45,28.00 183.45,20.00 179.45,28.00"/>
+<text class="" x="212.18" y="246.00" text-anchor="middle">x</text>
+<text class="" x="196.45" y="27.00" text-anchor="middle">y</text>
+<polyline class="" points="160.82,108.33 161.30,114.88 161.79,121.16 162.27,127.17 162.75,132.92 163.24,138.40 163.72,143.61 164.21,148.55 164.69,153.23 165.18,157.64 165.66,161.78 166.14,165.66 166.63,169.27 167.11,172.61 167.60,175.68 168.08,178.49 168.56,181.03 169.05,183.30 169.53,185.30 170.02,187.04 170.50,188.51 170.99,189.71 171.47,190.65 171.95,191.32 172.44,191.72 172.92,191.85 173.41,191.72 173.89,191.32 174.37,190.65 174.86,189.71 175.34,188.51 175.83,187.04 176.31,185.30 176.80,183.30 177.28,181.03 177.76,178.49 178.25,175.68 178.73,172.61 179.22,169.27 179.70,165.66 180.18,161.78 180.67,157.64 181.15,153.23 181.64,148.55 182.12,143.61 182.61,138.40 183.09,132.92 183.57,127.17 184.06,121.16 184.54,114.88 185.03,108.33"/>
+<polyline class="teal" points="184.76,32.00 185.13,39.58 185.50,46.85 185.87,53.82 186.24,60.47 186.60,66.81 186.97,72.85 187.34,78.57 187.71,83.99 188.08,89.09 188.45,93.89 188.81,98.37 189.18,102.55 189.55,106.42 189.92,109.98 190.29,113.23 190.66,116.17 191.03,118.80 191.39,121.12 191.76,123.13 192.13,124.83 192.50,126.22 192.87,127.31 193.24,128.08 193.60,128.54 193.97,128.70 194.34,128.54 194.71,128.08 195.08,127.31 195.45,126.22 195.81,124.83 196.18,123.13 196.55,121.12 196.92,118.80 197.29,116.17 197.66,113.23 198.02,109.98 198.39,106.42 198.76,102.55 199.13,98.37 199.50,93.89 199.87,89.09 200.23,83.99 200.60,78.57 200.97,72.85 201.34,66.81 201.71,60.47 202.08,53.82 202.44,46.85 202.81,39.58 203.18,32.00"/>
+<polyline class="" points="183.45,255.00 172.92,191.85 193.97,128.70 183.45,255.00"/>
+<polyline class="guide" points="183.45,255.00 178.18,176.06"/>
+<circle class="dot" cx="183.45" cy="255.00" r="3.00"/>
+<text class="" x="173.45" y="246.00" text-anchor="middle">O</text>
+<circle class="dot" cx="172.92" cy="191.85" r="3.00"/>
+<text class="" x="184.92" y="182.85" text-anchor="middle">A</text>
+<circle class="dot" cx="193.97" cy="128.70" r="3.00"/>
+<text class="" x="203.97" y="145.70" text-anchor="middle">B</text>
+<circle class="dot" cx="178.18" cy="176.06" r="3.00"/>
+<text class="" x="167.18" y="193.06" text-anchor="middle">M</text>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 364 242">
+<style>
+  path, line, polyline, polygon, circle { fill: none; stroke: #244b6b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+  text { font: 600 18px Georgia, serif; fill: #183651; paint-order: stroke; stroke: white; stroke-width: 3px; stroke-linejoin: round }
+  .value { font: 15px "Segoe UI", sans-serif }
+  .axis { stroke: #617890; stroke-width: 1.4 }
+  .guide { stroke: #617890; stroke-width: 1.5; stroke-dasharray: 5 4 }
+  .teal { stroke: #087c72 }
+  .amber { stroke: #a05222 }
+  .outer { stroke: #a05222; stroke-width: 1.5; stroke-dasharray: 5 4 }
+  .region { fill: #dcf2ef; stroke: none }
+  .warm { fill: #f9e9d8; stroke: none }
+  .disc { fill: #eff8f6; stroke: #087c72; stroke-width: 1.5 }
+  .dot { fill: #244b6b; stroke: none }
+  .dot-teal { fill: #087c72; stroke: none }
+  .dot-amber { fill: #a05222; stroke: none }
+  .open { fill: #fff; stroke: #087c72 }
+</style>
+<path class="" d="M 36.666666666666664 71.5 a 24.0 5.5200000000000005 0 1 0 48.0 0 a 24.0 5.5200000000000005 0 1 0 -48.0 0"/>
+<polyline class="" points="36.67,71.50 36.67,184.00"/>
+<polyline class="" points="84.67,71.50 84.67,184.00"/>
+<path class="" d="M 36.666666666666664 184 a 24.0 5.5200000000000005 0 1 0 48.0 0"/>
+<path class="guide" d="M 36.666666666666664 184 a 24.0 5.5200000000000005 0 1 1 48.0 0"/>
+<polyline class="guide" points="60.67,71.50 60.67,184.00"/>
+<polyline class="teal" points="60.67,184.00 84.67,184.00"/>
+<text class="value" x="72.67" y="175.00" text-anchor="middle">10</text>
+<text class="value" x="48.67" y="127.75" text-anchor="middle">20</text>
+<text class="" x="60.67" y="218.00" text-anchor="middle">X</text>
+<polyline class="" points="158.00,184.00 182.00,49.00 206.00,184.00"/>
+<path class="" d="M 158.0 184 a 24.0 5.5200000000000005 0 1 0 48.0 0"/>
+<path class="guide" d="M 158.0 184 a 24.0 5.5200000000000005 0 1 1 48.0 0"/>
+<polyline class="guide" points="182.00,49.00 182.00,184.00"/>
+<polyline class="teal" points="182.00,184.00 206.00,184.00"/>
+<text class="value" x="194.00" y="175.00" text-anchor="middle">10</text>
+<text class="value" x="170.00" y="116.50" text-anchor="middle">24</text>
+<text class="" x="182.00" y="218.00" text-anchor="middle">Y</text>
+<polyline class="" points="255.33,184.00 303.33,65.88 351.33,184.00"/>
+<path class="" d="M 255.33333333333331 184 a 48.0 11.040000000000001 0 1 0 96.0 0"/>
+<path class="guide" d="M 255.33333333333331 184 a 48.0 11.040000000000001 0 1 1 96.0 0"/>
+<polyline class="guide" points="303.33,65.88 303.33,184.00"/>
+<polyline class="teal" points="303.33,184.00 351.33,184.00"/>
+<text class="value" x="327.33" y="175.00" text-anchor="middle">20</text>
+<text class="value" x="291.33" y="124.94" text-anchor="middle">21</text>
+<text class="" x="303.33" y="218.00" text-anchor="middle">Z</text>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 364 287">
+<style>
+  path, line, polyline, polygon, circle { fill: none; stroke: #244b6b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+  text { font: 600 18px Georgia, serif; fill: #183651; paint-order: stroke; stroke: white; stroke-width: 3px; stroke-linejoin: round }
+  .value { font: 15px "Segoe UI", sans-serif }
+  .axis { stroke: #617890; stroke-width: 1.4 }
+  .guide { stroke: #617890; stroke-width: 1.5; stroke-dasharray: 5 4 }
+  .teal { stroke: #087c72 }
+  .amber { stroke: #a05222 }
+  .outer { stroke: #a05222; stroke-width: 1.5; stroke-dasharray: 5 4 }
+  .region { fill: #dcf2ef; stroke: none }
+  .warm { fill: #f9e9d8; stroke: none }
+  .disc { fill: #eff8f6; stroke: #087c72; stroke-width: 1.5 }
+  .dot { fill: #244b6b; stroke: none }
+  .dot-teal { fill: #087c72; stroke: none }
+  .dot-amber { fill: #a05222; stroke: none }
+  .open { fill: #fff; stroke: #087c72 }
+</style>
+<polyline class="axis" points="81.97,172.84 282.03,172.84"/>
+<polyline class="axis" points="274.03,176.84 282.03,172.84 274.03,168.84"/>
+<polyline class="axis" points="129.18,267.00 129.18,20.00"/>
+<polyline class="axis" points="133.18,28.00 129.18,20.00 125.18,28.00"/>
+<text class="" x="279.03" y="163.84" text-anchor="middle">x</text>
+<text class="" x="142.18" y="27.00" text-anchor="middle">y</text>
+<polyline class="guide" points="129.18,172.84 270.03,231.53"/>
+<polyline class="guide" points="129.18,172.84 187.87,32.00"/>
+<polyline class="guide" points="93.97,255.00 93.97,90.68"/>
+<polyline class="teal" points="187.87,32.00 93.97,90.68"/>
+<circle class="dot" cx="129.18" cy="172.84" r="3.00"/>
+<text class="" x="119.18" y="163.84" text-anchor="middle">O</text>
+<circle class="dot" cx="270.03" cy="231.53" r="3.00"/>
+<text class="" x="282.03" y="222.53" text-anchor="middle">S</text>
+<circle class="dot" cx="187.87" cy="32.00" r="3.00"/>
+<text class="" x="197.87" y="49.00" text-anchor="middle">S′</text>
+<circle class="dot" cx="93.97" cy="255.00" r="3.00"/>
+<text class="" x="82.97" y="272.00" text-anchor="middle">T</text>
+<circle class="dot" cx="93.97" cy="90.68" r="3.00"/>
+<text class="" x="83.97" y="81.68" text-anchor="middle">T′</text>
+</svg>

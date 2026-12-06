@@ -6,6 +6,7 @@ import { createApi } from './api.mjs';
 import { root } from './catalog.mjs';
 import { protectStudyFiles } from './premium.mjs';
 import { verificationEmail } from './verification-email.mjs';
+import { createMathPapersHandler } from './math-papers.mjs';
 
 let mailer;
 if (process.env.SMTP_HOST) {
@@ -15,6 +16,7 @@ if (process.env.SMTP_HOST) {
   mailer = (email, code, purpose) => transport.sendMail(verificationEmail({from:process.env.SMTP_FROM, to:email, code, purpose}));
 }
 const api = createApi({ directory: process.env.DSE_DATA_DIR || resolve(root, '.local'), mailer });
+const serveMathPapers = createMathPapersHandler(api);
 let vite;
 const downloads = new Set(JSON.parse(readFileSync(resolve(root, 'downloads/catalog.json'), 'utf8')).files
   .filter(file => file.kind === 'paper' && file.edition === 'original').map(file => '/' + file.url));
@@ -25,10 +27,11 @@ const server = createServer((req, res) => {
   if (/(?:^|\/)downloads\/.*\.pdf$/i.test(path) && !downloads.has(path)) {
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' }); res.end('Download unavailable'); return;
   }
-  if (!/^(localhost|127\.0\.0\.1)(:\d+)?$/.test(req.headers.host || '') || /(?:^|\/)(?:\.local|server|\.git|\.npm-cache)(?:\/|$)|(?:^|\/)\.env(?:[./]|$)|\.(?:sqlite(?:-wal|-shm)?|pem|key)$/i.test(path)) {
+  if (!/^(localhost|127\.0\.0\.1)(:\d+)?$/.test(req.headers.host || '') || /(?:^|\/)(?:\.local|server|server-data|\.git|\.npm-cache)(?:\/|$)|(?:^|\/)\.env(?:[./]|$)|\.(?:sqlite(?:-wal|-shm)?|pem|key)$/i.test(path)) {
     res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' }); res.end('Forbidden'); return;
   }
-  api.handler(req, res, () => { if (!protectStudyFiles(req, res, api.hasPremium(req))) vite.middlewares(req, res); });
+  if (serveMathPapers(req, res, path)) return;
+  api.handler(req, res, () => { if (!protectStudyFiles(req, res)) vite.middlewares(req, res); });
 });
 vite = await createViteServer({ root, server: { middlewareMode: true, ws: { server } }, appType: 'spa' });
 const port = Number(process.env.PORT || 5173);

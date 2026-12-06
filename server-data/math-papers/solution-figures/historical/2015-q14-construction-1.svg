@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 364 287">
+<style>
+  path, line, polyline, polygon, circle { fill: none; stroke: #244b6b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+  text { font: 600 18px Georgia, serif; fill: #183651; paint-order: stroke; stroke: white; stroke-width: 3px; stroke-linejoin: round }
+  .value { font: 15px "Segoe UI", sans-serif }
+  .axis { stroke: #617890; stroke-width: 1.4 }
+  .guide { stroke: #617890; stroke-width: 1.5; stroke-dasharray: 5 4 }
+  .teal { stroke: #087c72 }
+  .amber { stroke: #a05222 }
+  .outer { stroke: #a05222; stroke-width: 1.5; stroke-dasharray: 5 4 }
+  .region { fill: #dcf2ef; stroke: none }
+  .warm { fill: #f9e9d8; stroke: none }
+  .disc { fill: #eff8f6; stroke: #087c72; stroke-width: 1.5 }
+  .dot { fill: #244b6b; stroke: none }
+  .dot-teal { fill: #087c72; stroke: none }
+  .dot-amber { fill: #a05222; stroke: none }
+  .open { fill: #fff; stroke: #087c72 }
+</style>
+<circle class="outer" cx="182.00" cy="143.50" r="111.50"/>
+<polyline class="" points="150.78,250.54 70.50,143.50 248.90,54.30 150.78,250.54"/>
+<polyline class="teal" points="110.64,197.02 182.00,143.50"/>
+<polyline class="teal" points="104.64,189.02 112.64,183.02 118.64,191.02"/>
+<circle class="dot" cx="150.78" cy="250.54" r="3.00"/>
+<text class="" x="140.78" y="241.54" text-anchor="middle">P</text>
+<circle class="dot" cx="70.50" cy="143.50" r="3.00"/>
+<text class="" x="82.50" y="134.50" text-anchor="middle">Q</text>
+<circle class="dot" cx="248.90" cy="54.30" r="3.00"/>
+<text class="" x="258.90" y="71.30" text-anchor="middle">R</text>
+<circle class="dot" cx="182.00" cy="143.50" r="3.00"/>
+<text class="" x="171.00" y="160.50" text-anchor="middle">G</text>
+<circle class="dot" cx="110.64" cy="197.02" r="3.00"/>
+<text class="" x="100.64" y="188.02" text-anchor="middle">M</text>
+</svg>

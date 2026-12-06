@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 364 262">
+<style>
+  path, line, polyline, polygon, circle { fill: none; stroke: #244b6b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+  text { font: 600 18px Georgia, serif; fill: #183651; paint-order: stroke; stroke: white; stroke-width: 3px; stroke-linejoin: round }
+  .value { font: 15px "Segoe UI", sans-serif }
+  .axis { stroke: #617890; stroke-width: 1.4 }
+  .guide { stroke: #617890; stroke-width: 1.5; stroke-dasharray: 5 4 }
+  .teal { stroke: #087c72 }
+  .amber { stroke: #a05222 }
+  .outer { stroke: #a05222; stroke-width: 1.5; stroke-dasharray: 5 4 }
+  .region { fill: #dcf2ef; stroke: none }
+  .warm { fill: #f9e9d8; stroke: none }
+  .disc { fill: #eff8f6; stroke: #087c72; stroke-width: 1.5 }
+  .dot { fill: #244b6b; stroke: none }
+  .dot-teal { fill: #087c72; stroke: none }
+  .dot-amber { fill: #a05222; stroke: none }
+  .open { fill: #fff; stroke: #087c72 }
+</style>
+<polygon class="region" points="139.00,236.00 139.00,236.00 196.07,64.80 81.93,64.80"/>
+<polyline class="teal" points="81.93,64.80 196.07,64.80"/>
+<polyline class="axis" points="273.00,236.00 273.00,64.80"/>
+<polyline class="axis" points="269.00,236.00 277.00,236.00"/>
+<polyline class="axis" points="269.00,64.80 277.00,64.80"/>
+<text class="value" x="282.00" y="155.40" text-anchor="start">48 cm</text>
+<text class="value" x="167.53" y="57.80" text-anchor="middle">16 cm</text>
+<polyline class="teal" points="67.67,22.00 210.33,22.00"/>
+<polyline class="axis" points="273.00,64.80 273.00,22.00"/>
+<polyline class="axis" points="269.00,64.80 277.00,64.80"/>
+<polyline class="axis" points="269.00,22.00 277.00,22.00"/>
+<text class="value" x="282.00" y="48.40" text-anchor="start">12 cm</text>
+<text class="value" x="174.67" y="15.00" text-anchor="middle">20 cm</text>
+<polyline class="" points="67.67,22.00 139.00,236.00 210.33,22.00"/>
+<polyline class="guide" points="139.00,236.00 139.00,22.00"/>
+</svg>

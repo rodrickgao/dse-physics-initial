@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 370 280">
+<style>
+  path, line, polyline, polygon, circle { fill: none; stroke: #244b6b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+  text { font: 600 18px Georgia, serif; fill: #183651; paint-order: stroke; stroke: white; stroke-width: 3px; stroke-linejoin: round }
+  .value { font: 15px "Segoe UI", sans-serif }
+  .axis { stroke: #617890; stroke-width: 1.4 }
+  .guide { stroke: #617890; stroke-width: 1.5; stroke-dasharray: 5 4 }
+  .teal { stroke: #087c72 }
+  .amber { stroke: #a05222 }
+  .outer { stroke: #a05222; stroke-width: 1.5; stroke-dasharray: 5 4 }
+  .region { fill: #dcf2ef; stroke: none }
+  .warm { fill: #f9e9d8; stroke: none }
+  .disc { fill: #eff8f6; stroke: #087c72; stroke-width: 1.5 }
+  .dot { fill: #244b6b; stroke: none }
+  .dot-teal { fill: #087c72; stroke: none }
+  .dot-amber { fill: #a05222; stroke: none }
+  .open { fill: #fff; stroke: #087c72 }
+</style>
+<polygon class="region" points="56.42,73.00 66.00,65.81 305.58,73.00 66.00,252.69"/>
+<polyline class="axis" points="20.00,73.00 346.60,73.00"/>
+<polyline class="axis" points="338.60,77.00 346.60,73.00 338.60,69.00"/>
+<polyline class="axis" points="66.00,267.35 66.00,27.00"/>
+<polyline class="axis" points="70.00,35.00 66.00,27.00 62.00,35.00"/>
+<text class="" x="343.60" y="64.00" text-anchor="middle">x</text>
+<text class="" x="79.00" y="34.00" text-anchor="middle">y</text>
+<circle class="" cx="130.40" cy="110.95" r="74.75"/>
+<polyline class="teal" points="34.95,89.10 121.20,24.41"/>
+<polyline class="" points="66.00,65.81 305.58,73.00"/>
+<polyline class="" points="66.00,252.69 56.42,73.00"/>
+<polyline class="teal" points="46.45,267.35 330.50,54.31"/>
+<polyline class="guide" points="85.55,51.15 175.25,170.75"/>
+<polyline class="" points="92.75,45.75 98.15,52.95 90.95,58.35"/>
+<polyline class="" points="182.45,165.35 177.05,158.15 169.85,163.55"/>
+<circle class="dot" cx="56.42" cy="73.00" r="3.00"/>
+<text class="" x="42.42" y="90.00" text-anchor="middle">S</text>
+<circle class="dot" cx="66.00" cy="65.81" r="3.00"/>
+<text class="" x="53.00" y="56.81" text-anchor="middle">T</text>
+<circle class="dot" cx="305.58" cy="73.00" r="3.00"/>
+<text class="" x="307.58" y="95.00" text-anchor="middle">U</text>
+<circle class="dot" cx="66.00" cy="252.69" r="3.00"/>
+<text class="" x="53.00" y="246.69" text-anchor="middle">V</text>
+<circle class="dot-amber" cx="130.40" cy="110.95" r="3.00"/>
+<text class="" x="143.40" y="113.95" text-anchor="middle">J</text>
+<text class="" x="199.40" y="84.50" text-anchor="middle">C</text>
+<text class="" x="133.85" y="23.55" text-anchor="middle">L₁</text>
+<text class="" x="343.15" y="51.15" text-anchor="middle">L₂</text>
+</svg>

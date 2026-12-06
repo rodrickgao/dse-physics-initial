@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 364 287">
+<style>
+  path, line, polyline, polygon, circle { fill: none; stroke: #244b6b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+  text { font: 600 18px Georgia, serif; fill: #183651; paint-order: stroke; stroke: white; stroke-width: 3px; stroke-linejoin: round }
+  .value { font: 15px "Segoe UI", sans-serif }
+  .axis { stroke: #617890; stroke-width: 1.4 }
+  .guide { stroke: #617890; stroke-width: 1.5; stroke-dasharray: 5 4 }
+  .teal { stroke: #087c72 }
+  .amber { stroke: #a05222 }
+  .outer { stroke: #a05222; stroke-width: 1.5; stroke-dasharray: 5 4 }
+  .region { fill: #dcf2ef; stroke: none }
+  .warm { fill: #f9e9d8; stroke: none }
+  .disc { fill: #eff8f6; stroke: #087c72; stroke-width: 1.5 }
+  .dot { fill: #244b6b; stroke: none }
+  .dot-teal { fill: #087c72; stroke: none }
+  .dot-amber { fill: #a05222; stroke: none }
+  .open { fill: #fff; stroke: #087c72 }
+</style>
+<circle class="" cx="182.00" cy="143.50" r="111.50"/>
+<polyline class="teal" points="182.00,143.50 168.48,161.52 271.20,210.40 182.00,143.50"/>
+<polyline class="teal" points="176.00,151.50 184.00,157.50 190.00,149.50"/>
+<circle class="dot" cx="182.00" cy="143.50" r="3.00"/>
+<text class="" x="172.00" y="134.50" text-anchor="middle">G</text>
+<circle class="dot" cx="168.48" cy="161.52" r="3.00"/>
+<text class="" x="180.48" y="152.52" text-anchor="middle">H</text>
+<circle class="dot" cx="271.20" cy="210.40" r="3.00"/>
+<text class="" x="281.20" y="227.40" text-anchor="middle">P</text>
+</svg>

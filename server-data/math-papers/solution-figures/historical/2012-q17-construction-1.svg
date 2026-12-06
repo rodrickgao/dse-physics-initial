@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 364 287">
+<style>
+  path, line, polyline, polygon, circle { fill: none; stroke: #244b6b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+  text { font: 600 18px Georgia, serif; fill: #183651; paint-order: stroke; stroke: white; stroke-width: 3px; stroke-linejoin: round }
+  .value { font: 15px "Segoe UI", sans-serif }
+  .axis { stroke: #617890; stroke-width: 1.4 }
+  .guide { stroke: #617890; stroke-width: 1.5; stroke-dasharray: 5 4 }
+  .teal { stroke: #087c72 }
+  .amber { stroke: #a05222 }
+  .outer { stroke: #a05222; stroke-width: 1.5; stroke-dasharray: 5 4 }
+  .region { fill: #dcf2ef; stroke: none }
+  .warm { fill: #f9e9d8; stroke: none }
+  .disc { fill: #eff8f6; stroke: #087c72; stroke-width: 1.5 }
+  .dot { fill: #244b6b; stroke: none }
+  .dot-teal { fill: #087c72; stroke: none }
+  .dot-amber { fill: #a05222; stroke: none }
+  .open { fill: #fff; stroke: #087c72 }
+</style>
+<polyline class="axis" points="47.88,244.38 316.12,244.38"/>
+<polyline class="axis" points="308.12,248.38 316.12,244.38 308.12,240.38"/>
+<polyline class="axis" points="102.36,267.00 102.36,20.00"/>
+<polyline class="axis" points="106.36,28.00 102.36,20.00 98.36,28.00"/>
+<text class="" x="313.12" y="235.38" text-anchor="middle">x</text>
+<text class="" x="115.36" y="27.00" text-anchor="middle">y</text>
+<circle class="" cx="166.07" cy="138.19" r="106.19"/>
+<polyline class="" points="91.74,42.62 304.12,255.00"/>
+<polyline class="teal" points="166.07,138.19 176.69,127.57"/>
+<polyline class="guide" points="166.07,138.19 166.07,244.38"/>
+<polyline class="teal" points="183.76,134.64 176.69,141.71 169.62,134.64"/>
+<circle class="dot" cx="102.36" cy="53.24" r="3.00"/>
+<text class="" x="92.36" y="44.24" text-anchor="middle">A</text>
+<circle class="dot" cx="251.02" cy="201.90" r="3.00"/>
+<text class="" x="263.02" y="192.90" text-anchor="middle">B</text>
+<circle class="dot" cx="176.69" cy="127.57" r="3.00"/>
+<text class="" x="186.69" y="144.57" text-anchor="middle">M</text>
+<text class="" x="123.60" y="85.10" text-anchor="middle">C</text>
+<text class="" x="261.64" y="223.14" text-anchor="middle">L</text>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 142">
+<style>
+  path, line, polyline, polygon, circle { fill: none; stroke: #244b6b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+  text { font: 600 18px Georgia, serif; fill: #183651; paint-order: stroke; stroke: white; stroke-width: 3px; stroke-linejoin: round }
+  .value { font: 15px "Segoe UI", sans-serif }
+  .axis { stroke: #617890; stroke-width: 1.4 }
+  .guide { stroke: #617890; stroke-width: 1.5; stroke-dasharray: 5 4 }
+  .teal { stroke: #087c72 }
+  .amber { stroke: #a05222 }
+  .outer { stroke: #a05222; stroke-width: 1.5; stroke-dasharray: 5 4 }
+  .region { fill: #dcf2ef; stroke: none }
+  .warm { fill: #f9e9d8; stroke: none }
+  .disc { fill: #eff8f6; stroke: #087c72; stroke-width: 1.5 }
+  .dot { fill: #244b6b; stroke: none }
+  .dot-teal { fill: #087c72; stroke: none }
+  .dot-amber { fill: #a05222; stroke: none }
+  .open { fill: #fff; stroke: #087c72 }
+</style>
+<text class="" x="17.00" y="48.00" text-anchor="middle">A</text>
+<polyline class="axis" points="46.00,43.00 323.20,43.00"/>
+<polyline class="teal" points="92.20,43.00 204.40,43.00"/>
+<polyline class="axis" points="46.00,38.00 46.00,48.00"/>
+<text class="value" x="46.00" y="65.00" text-anchor="middle">45</text>
+<polyline class="teal" points="92.20,38.00 92.20,48.00"/>
+<text class="value" x="92.20" y="32.00" text-anchor="middle">52</text>
+<polyline class="teal" points="204.40,38.00 204.40,48.00"/>
+<text class="value" x="204.40" y="32.00" text-anchor="middle">69</text>
+<polyline class="axis" points="323.20,38.00 323.20,48.00"/>
+<text class="value" x="323.20" y="65.00" text-anchor="middle">87</text>
+<text class="" x="17.00" y="108.00" text-anchor="middle">B</text>
+<polyline class="axis" points="52.60,103.00 191.20,103.00"/>
+<polyline class="teal" points="105.40,103.00 171.40,103.00"/>
+<polyline class="axis" points="52.60,98.00 52.60,108.00"/>
+<text class="value" x="52.60" y="125.00" text-anchor="middle">46</text>
+<polyline class="teal" points="105.40,98.00 105.40,108.00"/>
+<text class="value" x="105.40" y="92.00" text-anchor="middle">54</text>
+<polyline class="teal" points="171.40,98.00 171.40,108.00"/>
+<text class="value" x="171.40" y="92.00" text-anchor="middle">64</text>
+<polyline class="axis" points="191.20,98.00 191.20,108.00"/>
+<text class="value" x="191.20" y="125.00" text-anchor="middle">67</text>
+</svg>

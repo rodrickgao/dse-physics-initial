@@ -1,4 +1,4 @@
-import { BookOpen, CircleAlert, FileQuestion, MessageCircle } from 'lucide-react';
+import { ArrowRight, BookOpen, CircleAlert, FileQuestion, MessageCircle, Sigma } from 'lucide-react';
 import { StudyDashboard } from '../components/StudyDashboard';
 import { cardsByLanguage } from '../lib/data';
 import { isSupervision } from '../lib/supervision';
@@ -24,6 +24,16 @@ export function HomeView({ language, navigate, lastQuestion, mistakeCount, userI
           </button>
         )}
       </section>
+      {!isSupervision && <section aria-label={en ? 'DSE Mathematics' : 'DSE 數學真題'}>
+        <a className="library-card math-library-card" href={en ? '/math/past-papers/#en' : '/math/past-papers/#zh'}>
+          <span className="library-icon"><Sigma aria-hidden="true" strokeWidth={1.7}/></span>
+          <span className="math-library-label">
+            <strong>{en ? 'DSE Mathematics' : 'DSE 數學真題'}</strong>
+            <span className="library-detail">{en ? 'Past papers' : '歷年真題'}</span>
+          </span>
+          <ArrowRight className="math-library-arrow" aria-hidden="true" strokeWidth={1.7}/>
+        </a>
+      </section>}
     </StudyDashboard>
   </div>;
 }

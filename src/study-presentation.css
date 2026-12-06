@@ -77,6 +77,17 @@
   .app-shell .home-view .library-card .library-icon svg { width: 1.15rem; height: 1.15rem; }
   .app-shell .home-view .library-card strong { font-size: clamp(1.05rem, 2vw, 1.32rem); font-weight: 660; line-height: 1.24; }
   .app-shell .home-view .library-detail { color: var(--muted-foreground); font-size: .95rem; line-height: 1.5; }
+  .app-shell .home-view .library-card.math-library-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    min-height: 4.5rem;
+    gap: .75rem;
+    text-decoration: none;
+  }
+  .app-shell .home-view .library-card.math-library-card .library-icon { margin: 0; grid-row: auto; }
+  .math-library-label { display: grid; gap: .25rem; }
+  .math-library-arrow { width: 1.15rem; color: var(--primary); }
   .app-shell .home-view .student-learning-guide { margin: 0; padding: clamp(1rem, 2.5vw, 1.65rem); }
   .app-shell .home-view .student-learning-guide h2 { font-size: 1.2rem; line-height: 1.3; letter-spacing: -.015em; }
   .app-shell .home-view .student-learning-guide .qdna-note { margin-bottom: 0; }

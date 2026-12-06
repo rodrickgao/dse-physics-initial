@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 364 262">
+<style>
+  path, line, polyline, polygon, circle { fill: none; stroke: #244b6b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+  text { font: 600 18px Georgia, serif; fill: #183651; paint-order: stroke; stroke: white; stroke-width: 3px; stroke-linejoin: round }
+  .value { font: 15px "Segoe UI", sans-serif }
+  .axis { stroke: #617890; stroke-width: 1.4 }
+  .guide { stroke: #617890; stroke-width: 1.5; stroke-dasharray: 5 4 }
+  .teal { stroke: #087c72 }
+  .amber { stroke: #a05222 }
+  .outer { stroke: #a05222; stroke-width: 1.5; stroke-dasharray: 5 4 }
+  .region { fill: #dcf2ef; stroke: none }
+  .warm { fill: #f9e9d8; stroke: none }
+  .disc { fill: #eff8f6; stroke: #087c72; stroke-width: 1.5 }
+  .dot { fill: #244b6b; stroke: none }
+  .dot-teal { fill: #087c72; stroke: none }
+  .dot-amber { fill: #a05222; stroke: none }
+  .open { fill: #fff; stroke: #087c72 }
+</style>
+<polyline class="teal" points="97.75,181.00 180.25,181.00"/>
+<polyline class="axis" points="273.00,236.00 273.00,181.00"/>
+<polyline class="axis" points="269.00,236.00 277.00,236.00"/>
+<polyline class="axis" points="269.00,181.00 277.00,181.00"/>
+<text class="value" x="282.00" y="213.50" text-anchor="start">36 cm</text>
+<text class="value" x="159.62" y="174.00" text-anchor="middle">27 cm</text>
+<polygon class="region" points="97.75,181.00 180.25,181.00 212.33,138.22 65.67,138.22"/>
+<polyline class="teal" points="65.67,138.22 212.33,138.22"/>
+<polyline class="axis" points="273.00,181.00 273.00,138.22"/>
+<polyline class="axis" points="269.00,181.00 277.00,181.00"/>
+<polyline class="axis" points="269.00,138.22 277.00,138.22"/>
+<text class="value" x="282.00" y="164.61" text-anchor="start">28 cm</text>
+<text class="value" x="175.67" y="131.22" text-anchor="middle">48 cm</text>
+<polyline class="teal" points="29.00,89.33 249.00,89.33"/>
+<polyline class="axis" points="273.00,138.22 273.00,89.33"/>
+<polyline class="axis" points="269.00,138.22 277.00,138.22"/>
+<polyline class="axis" points="269.00,89.33 277.00,89.33"/>
+<text class="value" x="282.00" y="118.78" text-anchor="start">32 cm</text>
+<text class="value" x="194.00" y="82.33" text-anchor="middle">72 cm</text>
+<polyline class="" points="29.00,89.33 139.00,236.00 249.00,89.33"/>
+<polyline class="guide" points="139.00,236.00 139.00,89.33"/>
+</svg>

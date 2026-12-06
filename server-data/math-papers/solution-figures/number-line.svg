@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 91">
+<style>
+  path, line, polyline, polygon, circle { fill: none; stroke: #244b6b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+  text { font: 600 18px Georgia, serif; fill: #183651; paint-order: stroke; stroke: white; stroke-width: 3px; stroke-linejoin: round }
+  .value { font: 15px "Segoe UI", sans-serif }
+  .axis { stroke: #617890; stroke-width: 1.4 }
+  .guide { stroke: #617890; stroke-width: 1.5; stroke-dasharray: 5 4 }
+  .teal { stroke: #087c72 }
+  .amber { stroke: #a05222 }
+  .outer { stroke: #a05222; stroke-width: 1.5; stroke-dasharray: 5 4 }
+  .region { fill: #dcf2ef; stroke: none }
+  .warm { fill: #f9e9d8; stroke: none }
+  .disc { fill: #eff8f6; stroke: #087c72; stroke-width: 1.5 }
+  .dot { fill: #244b6b; stroke: none }
+  .dot-teal { fill: #087c72; stroke: none }
+  .dot-amber { fill: #a05222; stroke: none }
+  .open { fill: #fff; stroke: #087c72 }
+</style>
+<polyline class="axis" points="12.00,45.00 337.00,45.00"/>
+<polyline class="axis" points="329.00,49.00 337.00,45.00 329.00,41.00"/>
+<polyline class="axis" points="80.00,41.00 80.00,50.00"/>
+<text class="value" x="80.00" y="74.00" text-anchor="middle">−8</text>
+<polyline class="axis" points="128.00,41.00 128.00,50.00"/>
+<text class="value" x="128.00" y="74.00" text-anchor="middle">−7</text>
+<polyline class="axis" points="176.00,41.00 176.00,50.00"/>
+<text class="value" x="176.00" y="74.00" text-anchor="middle">−6</text>
+<polyline class="axis" points="224.00,41.00 224.00,50.00"/>
+<text class="value" x="224.00" y="74.00" text-anchor="middle">−5</text>
+<polyline class="axis" points="272.00,41.00 272.00,50.00"/>
+<text class="value" x="272.00" y="74.00" text-anchor="middle">−4</text>
+<polyline class="axis" points="320.00,41.00 320.00,50.00"/>
+<text class="value" x="320.00" y="74.00" text-anchor="middle">−3</text>
+<polyline class="teal" points="260.00,45.00 16.00,45.00"/>
+<polyline class="teal" points="24.00,41.00 16.00,45.00 24.00,49.00"/>
+<circle class="open" cx="260.00" cy="45.00" r="5.00"/>
+<text class="value" x="260.00" y="32.00" text-anchor="middle">−4.25</text>
+<circle class="dot-amber" cx="224.00" cy="45.00" r="4.00"/>
+</svg>

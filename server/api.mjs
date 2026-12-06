@@ -333,5 +333,5 @@ export function createApi({ membershipEnabled = MEMBERSHIP_ENABLED, directory, m
       fail(404, '找不到此操作。');
     } catch (error) { res.statusCode = error.status || 500; send({ error: error.status ? error.message : '服務暫時無法使用，請重試。' }); if (!error.status) console.error('API request failed', {path:req.url.split('?')[0],type:error.name}); }
   }
-  return { handler, buildWeeklyReport: weeklyForStudent, protectFiles: (req,res) => content.file(req,res,session(req) || session(req,true)), close: () => { security.close(); weeklyReports.close(); paymentNotifications.close(); db.close(); }, adminKeyPath: keyPath };
+  return { handler, hasStudentSession: req => session(req)?.role === 'student', buildWeeklyReport: weeklyForStudent, protectFiles: (req,res) => content.file(req,res,session(req) || session(req,true)), close: () => { security.close(); weeklyReports.close(); paymentNotifications.close(); db.close(); }, adminKeyPath: keyPath };
 }
