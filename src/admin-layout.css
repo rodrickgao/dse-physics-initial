@@ -33,13 +33,6 @@ table{font-size:17px}th{font-size:16px;color:#243b59;padding:16px;text-align:lef
 .learning-tabs{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0}.learning-tabs button{display:flex;gap:14px;align-items:center;background:#fff}.learning-tabs button[aria-selected=true]{background:#2862d7;color:#fff;border-color:#2862d7}.learning-tabs strong{font-size:21px}
 .learning-records-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;margin:20px 0 14px}
 .learning-records-heading h3{margin:0}
-.mistake-print-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:.875rem}
-.mistake-print-actions>span{display:inline-flex;align-items:center;gap:6px;margin-right:2px;color:#415574}
-.mistake-print-actions :is(a,select){min-height:44px;border:1px solid #cedaeb;border-radius:8px;background:#fff;color:#2452ad;font:inherit}
-.mistake-print-actions a{display:inline-flex;align-items:center;padding:7px 12px;text-decoration:none}
-.mistake-print-actions a:hover{background:#eef3fc}
-.mistake-print-actions select{padding:7px 9px}
-.mistake-print-actions :is(a,select):focus-visible{outline:2px solid #426ece;outline-offset:2px}
 .admin-practice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.admin-practice-grid article{border:1px solid #dce5ef;border-radius:12px;padding:22px;min-width:0}
 .question-link{font-size:20px;font-weight:650;color:#172b46;overflow-wrap:anywhere}.question-link:hover{text-decoration:underline;color:#245eda}
 .admin-point-links{display:flex;flex-wrap:wrap;gap:10px 16px;margin-top:12px}.admin-point-links a{font-size:17px;overflow-wrap:anywhere}

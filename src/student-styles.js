@@ -34,4 +34,5 @@ import './views/active-interface.css';
 import './views/welcome.css';
 import './study-presentation.css';
 import './typography.css';
+import './components/mistake-print-actions.css';
 import './supervision.css';

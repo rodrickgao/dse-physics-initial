@@ -1,11 +1,11 @@
-import { isSupervision } from '../lib/supervision';
-import { studyApiUrl } from '../lib/supervision';
+import { isSupervision, studyApiUrl, supervisedStudentId } from '../lib/supervision';
 import { exerciseNumber } from '../lib/exercise-numbering';
 import { exampleEntries } from '../lib/textbook-examples';
 import { MistakeStatistics } from '../components/MistakeStatistics';
 import { useContentMotion } from '../lib/use-content-motion';
 import { mistakeBookDistribution } from '../lib/mistake-book-distribution';
 import { MistakeTrash } from '../components/MistakeTrash';
+import { MistakePrintActions } from '../components/MistakePrintActions';
 import { useMembership, MemberNotice } from "../components/Membership";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useDialogFocus } from '../lib/use-dialog-focus';
@@ -102,6 +102,7 @@ export function MistakesView({ mastered, setProgress, saving, language, mistakes
   useContentMotion(contentRef, `${language}:${view}`, '', { initial: true, ready: summaryReady });
   const savedKeys = Object.keys(mistakes).filter(key => map.has(key));
   const orderedKeys = summaryReady && summary.progress === mistakes ? summary.orderedKeys : [];
+  const printableCount = summary?.orderedKeys?.length ?? 0;
   const order = new Map(orderedKeys.map((key, index) => [key, index]));
   const completeOrder = order.size === savedKeys.length && savedKeys.every(key => order.has(key));
   const entries = savedKeys.map(key => {
@@ -160,7 +161,11 @@ export function MistakesView({ mastered, setProgress, saving, language, mistakes
   if (!summaryReady && !deleteKeys) return <div className="mistakes-view"><h1>{en ? 'Mistakes' : '错题库'}</h1>{loadError ? <p role="alert">{loadError}<Button onClick={() => setLoadVersion(v => v + 1)}>{en ? 'Retry' : '重试'}</Button></p> : <p role="status">{en ? 'Loading…' : '正在加载…'}</p>}</div>;
   return (
     <div ref={contentRef} className="mistakes-view page-enter" aria-busy={summaryLoading} style={{ minHeight: filterMinimumHeight.current || undefined, overflowAnchor: 'none' }}>
-      <div className="view-heading mistakes-heading"><div><h1>{"错题库"}</h1></div></div>
+      <div className="view-heading mistakes-heading">
+        <div><h1>{"错题库"}</h1></div>
+        {isSupervision && supervisedStudentId && view === 'active' && printableCount > 0 &&
+          <MistakePrintActions studentId={supervisedStudentId} language={language} count={printableCount}/>}
+      </div>
       {loadError&&<p className="account-error" role="alert">{loadError}<Button variant="ghost" onClick={()=>setLoadVersion(v=>v+1)}>{en?'Retry':'重试'}</Button></p>}
       <div data-tour="mistake-tabs" className="mistake-tabs"><Button data-tour="mistake-active-tab" variant={view==='active'?'default':'outline'} onClick={()=>setView('active')}>错题库</Button><Button data-tour="mistake-trash-tab" variant={view==='trash'?'default':'outline'} onClick={()=>setView('trash')}>回收站</Button></div>
       {view==='trash' ? <MistakeTrash onAction={manageTrash} openPaper={openPaper}/> : <>

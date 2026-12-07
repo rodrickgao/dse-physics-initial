@@ -34,6 +34,7 @@
 .supervision-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted-foreground); }
 .app-shell.supervision-view .app-main > .topbar { position: relative; z-index: 21; }
 .supervision-view .account-bar .account-settings { min-height: 44px; }
+.supervision-view .mistakes-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1rem; }
 .app-shell.supervision-view .mistake-list .mistake-row { grid-template-columns: minmax(0, 1fr) auto; }
 .app-shell.supervision-view .mistake-list .mistake-row-actions { grid-column: auto; }
 .supervision-view .mistake-trash .mistake-list { grid-template-columns: minmax(0, 1fr); }

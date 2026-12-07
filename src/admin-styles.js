@@ -7,6 +7,7 @@ import './components/language-switch.css';
 import './views/tutoring.css';
 import './admin.css';
 import './admin-layout.css';
+import './components/mistake-print-actions.css';
 import './search-fields.css';
 import './interaction-polish.css';
 import './admin-presentation.css';
