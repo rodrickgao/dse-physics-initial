@@ -21,8 +21,8 @@ export function WelcomeView({ language, onAuth, loginButton }) {
         <ul className="physics-promotion" role="list">
           <li>{en ? 'Built by a top IBGM student' : '神科 IBGM 学霸打造'}</li>
           {!MEMBERSHIP_ENABLED && <li>{en ? 'All features are free' : '全部功能免费'}</li>}
-          <li>{en ? 'Topic exercises for every DSE Physics chapter' : '收录 DSE 物理所有章节练习'}</li>
-          <li>{en ? '2012–2025 DSE Physics and Mathematics past papers' : '收录 2012 至 2025 年 DSE 物理及数学真题'}</li>
+          <li>{en ? 'Topic exercises for every DSE Physics chapter' : 'DSE 物理所有章节练习'}</li>
+          <li>{en ? '2012–2025 DSE Physics and Mathematics past papers' : '2012 - 2025 DSE物理，数学真题'}</li>
         </ul>
         <div className="physics-hero-actions">
           <button type="button" onClick={() => onAuth('register')}>{en ? 'Get started' : '开始学习'}</button>
