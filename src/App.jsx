@@ -5,7 +5,6 @@ import { useContentMotion } from './lib/use-content-motion';
 import { startPageVisits } from './lib/page-visits';
 import { CircleHelp } from 'lucide-react';
 import { LearningTour } from './components/LearningTour';
-import { FocusCountdown } from './components/FocusCountdown';
 import { MobileNavigation } from './components/MobileNavigation';
 import { LanguageSwitch } from './components/LanguageSwitch';
 import { setUiLanguage, translate } from './lib/ui-translations';
@@ -170,7 +169,8 @@ export function App() {
   const clearPaperTarget = useCallback(() => setPaperTarget(""), []);
   const clearKnowledgeTarget = useCallback(() => setKnowledgeTarget(null), []);
   const navigationPage = ['papers', 'exercises', 'examples'].includes(page) ? 'bank' : page;
-  const withLanguage = content => <>{user && !isSupervision && <button className="top-support" type="button" onClick={()=>navigate('support')} aria-label={language==='eng'?'Technical support':'技术支持'} title={language==='eng'?'Technical support':'技术支持'}><CircleHelp aria-hidden="true" strokeWidth={1.75}/></button>}<LanguageSwitch language={language} setLanguage={setLanguage}/>{content}</>;
+  const supportControl = user && !isSupervision && <button className="top-support" type="button" onClick={()=>navigate('support')} aria-label={language==='eng'?'Technical support':'技术支持'} title={language==='eng'?'Technical support':'技术支持'}><CircleHelp aria-hidden="true" strokeWidth={1.75}/></button>;
+  const withLanguage = content => <>{supportControl}<LanguageSwitch language={language} setLanguage={setLanguage}/>{content}</>;
   if (page === 'admin') { location.replace('/admin.html'); return null; }
   if (isSupervision && !user) {
     const en = language === 'eng';
@@ -188,14 +188,16 @@ export function App() {
     </main></>);
   }
   if (!dataReady) return withLanguage(<div className="fatal-state">Study data could not be loaded.</div>);
-  return withLanguage(<MembershipProvider userId={user.id}>
+  return <MembershipProvider userId={user.id}>
     <div className={cn('app-shell', 'active-interface', sidebarCollapsed && 'sidebar-collapsed', isSupervision && 'supervision-view')}>
       <a className="skip-link" href="#main-content" onClick={e => { e.preventDefault(); document.getElementById('main-content')?.focus(); }}>跳至主要内容</a>
       <Sidebar collapsed={sidebarCollapsed} toggleCollapsed={toggleSidebar} focusTimer={focusTimer} page={navigationPage}
         navigate={navigate} dark={dark} toggleDark={toggleDark} language={language} mistakeCount={Object.keys(mistakes).length}/>
       <div className="app-main">
         {isSupervision && <SupervisionBar user={user} language={language}/>}
-        <Topbar user={user} onSelectQuestion={openPaper} language={language} setLanguage={setLanguage} submitSearch={submitSearch} page={page}/>
+        <Topbar user={user} onSelectQuestion={openPaper} language={language} setLanguage={setLanguage} submitSearch={submitSearch} page={page}>
+          {supportControl}
+        </Topbar>
         <div className="account-bar">
           <MembershipStatus/>
           {!isSupervision && <LearningTour key={user.id} userId={user.id} page={editingProfile ? 'profile' : page} language={language} navigate={navigate}/>}
@@ -234,8 +236,7 @@ export function App() {
               </>}
         </main>
       </div>
-      {!isSupervision && <FocusCountdown mobile timer={focusTimer} language={language} onOpen={() => navigate('focus')}/>}
-      <MobileNavigation page={navigationPage} language={language} navigate={navigate}/>
+      <MobileNavigation page={navigationPage} language={language} navigate={navigate} focusTime={focusTimer?.time}/>
     </div>
-  </MembershipProvider>);
+  </MembershipProvider>;
 }

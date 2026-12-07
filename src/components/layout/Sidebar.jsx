@@ -39,7 +39,7 @@ export function Sidebar({ page, navigate, dark, toggleDark, language, mistakeCou
   const toggleLabel=collapsed?(english?'Expand navigation':'展开目录'):(english?'Collapse navigation':'收起目录');
   const themeLabel=dark?(english?'Light mode':'浅色模式'):(english?'Dark mode':'深色模式');
   return <aside className="sidebar" aria-label={english?'Main navigation':'主目录'}>
-    <div className="sidebar-heading"><button className="brand" aria-label="DSE Physics" title="DSE Physics" onClick={() => navigate("home")}><BrandLogo language={language}/></button>
+    <div className="sidebar-heading"><button className="brand" aria-label={english ? 'DDPhysics home' : '高多多物理首页'} title={english ? 'DDPhysics' : '高多多物理'} onClick={() => navigate("home")}><BrandLogo language={language}/></button>
     <button className="sidebar-toggle" onClick={toggleCollapsed} aria-expanded={!collapsed} aria-controls="main-navigation" aria-label={toggleLabel} title={toggleLabel}>{collapsed?<PanelLeftOpen/>:<PanelLeftClose/>}</button></div>
     <nav ref={navigation} id="main-navigation" className="nav-list" aria-label="Main navigation"><span className="active-nav-trail" aria-hidden="true"/>{NAVIGATION.filter(item => item.id !== 'membership' || (MEMBERSHIP_ENABLED && !isSupervision)).map(({ id, zh, en, icon: Icon }) => {
       const label = isSupervision && id === 'ask' ? (english ? 'Question history' : '提问记录') : id==='membership'&&membership.active?(english?'My membership':'我的会员'):(english?en:zh);

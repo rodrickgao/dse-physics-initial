@@ -276,18 +276,6 @@ body:has(.landing-page) .language-switch,body:has(.active-auth) .language-switch
   .app-shell.active-interface :is(.chapter-list button,.question-chip-grid button,.year-grid button) { min-height: 32px; font-size: 13px; }
 }
 @media screen and (min-width: 721px) {
-  body:has(.app-shell) :is(.top-support, .language-switch) {
-    top: max(2px,env(safe-area-inset-top));
-    height: 44px;
-    min-height: 44px;
-    padding: 0;
-    gap: 0;
-    font-size: 13px;
-    border-radius: 10px;
-  }
-  body:has(.app-shell) .language-switch { right: max(12px,env(safe-area-inset-right)); width: 44px; }
-  body:has(.app-shell) .top-support { right: calc(max(12px,env(safe-area-inset-right)) + 52px); width: 44px; }
-  body:has(.app-shell) :is(.top-support, .language-switch) svg { width: 20px; height: 20px; }
   .app-shell.active-interface .app-main > .topbar { min-height: 48px; }
 }
 

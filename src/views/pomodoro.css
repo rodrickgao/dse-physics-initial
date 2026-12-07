@@ -27,6 +27,13 @@
 .focus-buttons button { min-width: 100px; }
 .focus-note { margin: 22px 0 0; text-align: center; color: var(--muted-foreground); font-size: 12px; line-height: 1.7; }
 .app-shell .mobile-nav { grid-template-columns: repeat(5, 1fr); }
+.app-shell .mobile-more-menu { width: min(15rem, calc(100vw - 20px)); }
+.app-shell .mobile-more-menu .mobile-focus-time {
+  margin-inline-start: auto;
+  font-size: .85rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--primary);
+}
 .home-view .section-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 980px) { .home-view .section-grid { grid-template-columns: 1fr; } }
 @media (max-width: 720px) { .focus-panel { padding: 24px 20px; } }

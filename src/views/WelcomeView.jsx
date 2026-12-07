@@ -12,7 +12,7 @@ export function WelcomeView({ language, onAuth, loginButton }) {
   const en = language === 'eng';
   return <main className="physics-welcome" lang={en ? 'en' : 'zh-CN'}>
     <header className="physics-welcome-header">
-      <BrandLogo language="eng" />
+      <BrandLogo language={language} />
       <button ref={loginButton} type="button" onClick={() => onAuth('login')}>{en ? 'Log in' : '登录'}</button>
     </header>
     <section className="physics-hero">

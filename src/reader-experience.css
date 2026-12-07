@@ -23,8 +23,8 @@
 .search-understood,.search-summary{font-size:14px;color:var(--muted-foreground);line-height:1.7;margin:8px 0}.search-source,.search-match{font-size:12px;color:var(--primary)}
 .app-shell .bank-search-result{gap:8px;padding:18px 20px}.app-shell .bank-search-result strong{line-height:1.6}.app-shell .bank-search-result span{line-height:1.75}.search-more{display:block;margin:20px auto;border:1px solid var(--border);padding:10px 24px;border-radius:9px;background:var(--card);color:var(--foreground)}
 .bank-bookmarks{margin:18px 0}.bank-bookmarks summary{cursor:pointer;padding:10px 0}.bank-bookmarks>button{display:block;border:0;background:none;color:var(--primary);padding:10px;text-align:left;cursor:pointer}
-.timer-compact{display:flex;justify-content:center;gap:10px;margin:12px 0;font-size:14px;font-variant-numeric:tabular-nums}.timer-compact button,.timer-collapse{border:0;background:none;color:var(--muted-foreground);padding:8px;cursor:pointer}.timer-collapse{display:block;margin:auto}.timer-compact-mobile,.timer-expanded-mobile{display:none}
-@media(max-width:720px){.timer-expanded-mobile{display:block}.timer-expanded-mobile .timer-collapse{position:fixed;bottom:calc(167px + env(safe-area-inset-bottom));left:12px;z-index:36;background:var(--card);border-radius:8px}.timer-compact-mobile{display:flex;position:static;margin:0;padding:6px 12px 90px;background:var(--background)}.app-shell :is(.papers-view,.exercises-view) .study-content{font-size:20px}.app-shell .reader-utilities{padding:10px 16px}.app-shell :is(.papers-view,.exercises-view) .question-footer{padding:16px}.app-shell .bank-source-filter{flex-wrap:wrap}.search-prompts{align-items:flex-start;flex-direction:column}}
+.timer-compact{display:flex;justify-content:center;gap:10px;margin:12px 0;font-size:14px;font-variant-numeric:tabular-nums}.timer-compact button,.timer-collapse{border:0;background:none;color:var(--muted-foreground);padding:8px;cursor:pointer}.timer-collapse{display:block;margin:auto}
+@media(max-width:720px){.app-shell :is(.papers-view,.exercises-view) .study-content{font-size:20px}.app-shell .reader-utilities{padding:10px 16px}.app-shell :is(.papers-view,.exercises-view) .question-footer{padding:16px}.app-shell .bank-source-filter{flex-wrap:wrap}.search-prompts{align-items:flex-start;flex-direction:column}}
 @media print{.reader-utilities,.timer-compact,.timer-collapse,.search-return{display:none}}
 .app-shell :is(.papers-view,.exercises-view) .study-content p:has(math){max-width:100%;overflow-x:auto;overflow-y:hidden;padding-block:4px}
 
@@ -59,7 +59,6 @@
 .app-shell .sidebar-footer .timer-open{padding-right:36px}
 .app-shell .sidebar-footer :is(.timer-open,.theme-button)>svg{width:19px;height:19px;justify-self:center}
 .app-shell .sidebar-footer .timer-expand{position:absolute;right:0;top:50%;transform:translateY(-50%);width:36px;min-height:44px;padding:4px;font-size:19px}
-.timer-compact-mobile .timer-open{display:flex;align-items:center;gap:8px}.timer-compact-mobile .timer-open svg{width:18px;height:18px}
 /* Consistent knowledge links and compact reader utilities. */
 .app-shell .reader-utilities:not(:has(a,button)){display:none}
 .app-shell :is(.related-panel>div:first-child,.exercise-knowledge>span){font-size:17px;line-height:1.6;gap:8px}

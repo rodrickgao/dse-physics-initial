@@ -4,12 +4,6 @@
 .focus-countdown-progress { stroke: var(--primary); stroke-linecap: round; transition: stroke-dashoffset .5s linear; }
 .focus-countdown .focus-countdown-time { position: relative; font-size: 29px; line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.04em; }
 .app-shell .focus-countdown:hover .focus-countdown-time { color: var(--primary); }
-.app-shell .focus-countdown-mobile { display: none; }
-@media (max-width: 720px) {
-  .app-shell .focus-countdown-mobile { position: fixed; bottom: calc(78px + env(safe-area-inset-bottom)); left: 12px; z-index: 35; display: grid; width: 84px; height: 84px; margin: 0; background: var(--card); box-shadow: 0 3px 16px #17203314; }
-  .focus-countdown-mobile .focus-countdown-time { font-size: 18px; }
-  .app-shell:has(.focus-countdown-mobile) .app-main { padding-bottom: 180px; }
-}
 @media (prefers-reduced-motion: reduce) { .focus-countdown-progress { transition: none; } }
 @media print { .app-shell .focus-countdown { display: none; } }
 
