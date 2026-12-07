@@ -5,7 +5,7 @@ const bankYears = [...new Set(bank.map(paper => paper.year))]
   .sort((a, b) => (Number(b) || 0) - (Number(a) || 0));
 const words = {
   zh: {
-    brand: 'DSE 數學真題庫', home: '返回物理首頁',
+    brand: 'DSE 數學真題庫', home: '返回首頁', textbookResources: '課本自學資源',
     year: '年份', paper: '試卷', nav: '試卷及題號', language: '試卷語言',
     showDirectory: '打開', hideDirectory: '收起', pickQuestion: '選擇題目',
     paperNames: {P1: '卷一', P2: '卷二'}, sample: '樣本試卷', practice: '練習卷',
@@ -17,7 +17,7 @@ const words = {
     provisionalKey: '練習卷暫定答案'
   },
   en: {
-    brand: 'DSE Mathematics', home: 'Back to Physics home',
+    brand: 'DSE Mathematics', home: 'Back to home', textbookResources: 'Textbook self-study resources',
     year: 'Year', paper: 'Paper', nav: 'Papers and questions', language: 'Paper language',
     showDirectory: 'Open', hideDirectory: 'Collapse', pickQuestion: 'Choose question',
     paperNames: {P1: 'Paper 1', P2: 'Paper 2'}, sample: 'Sample paper', practice: 'Practice paper',
@@ -117,6 +117,7 @@ function render() {
   document.documentElement.lang = locale === 'en' ? 'en-HK' : 'zh-Hant-HK';
   document.title = t.brand;
   get('brand').textContent = t.brand;
+  get('textbook-resources-label').textContent = t.textbookResources;
   get('year-label').textContent = t.year;
   get('paper-label').textContent = t.paper;
   get('paper-nav').setAttribute('aria-label', t.nav);

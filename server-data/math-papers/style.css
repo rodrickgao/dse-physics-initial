@@ -16,7 +16,43 @@ a { color: var(--blue) }
 :focus-visible { outline: 3px solid #287dde; outline-offset: 3px }
 .shell { max-width: 1336px; margin-inline: auto; padding-inline: clamp(16px, 4vw, 52px) }
 .masthead { background: #fff; border-bottom: 1px solid var(--line) }
-.masthead-inner { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 12px }
+.masthead-inner {
+  min-height: 68px;
+  display: grid;
+  grid-template-areas: "identity textbooks language";
+  grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+.masthead-identity { grid-area: identity }
+.textbook-resources {
+  grid-area: textbooks;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 44px;
+  padding: .5rem .85rem;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #edf3fa;
+  color: var(--navy);
+  font-size: .925rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+.textbook-resources svg { flex: none }
+.textbook-resources:hover { background: #e3eeff; border-color: #9dc2eb }
+.masthead .language { grid-area: language; justify-self: end }
+@media (max-width: 760px) {
+  .masthead-inner {
+    grid-template-areas: "identity language" "textbooks textbooks";
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 8px;
+    padding-block: 4px 10px;
+  }
+  .textbook-resources { justify-self: stretch }
+}
 .masthead-identity { display: flex; align-items: center; gap: 8px; min-width: 0 }
 .brand { display: inline-flex; gap: 12px; align-items: center; min-width: 0; color: var(--navy); font-size: clamp(16px, 2.2vw, 20px); font-weight: 720; line-height: 1.15 }
 #brand { overflow-wrap: anywhere }
