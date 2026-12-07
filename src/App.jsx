@@ -189,13 +189,14 @@ export function App() {
   }
   if (!dataReady) return withLanguage(<div className="fatal-state">Study data could not be loaded.</div>);
   return <MembershipProvider userId={user.id}>
+    <LanguageSwitch language={language} setLanguage={setLanguage}/>
     <div className={cn('app-shell', 'active-interface', sidebarCollapsed && 'sidebar-collapsed', isSupervision && 'supervision-view')}>
       <a className="skip-link" href="#main-content" onClick={e => { e.preventDefault(); document.getElementById('main-content')?.focus(); }}>跳至主要内容</a>
       <Sidebar collapsed={sidebarCollapsed} toggleCollapsed={toggleSidebar} focusTimer={focusTimer} page={navigationPage}
         navigate={navigate} dark={dark} toggleDark={toggleDark} language={language} mistakeCount={Object.keys(mistakes).length}/>
       <div className="app-main">
         {isSupervision && <SupervisionBar user={user} language={language}/>}
-        <Topbar user={user} onSelectQuestion={openPaper} language={language} setLanguage={setLanguage} submitSearch={submitSearch} page={page}>
+        <Topbar user={user} onSelectQuestion={openPaper} language={language} submitSearch={submitSearch} page={page}>
           {supportControl}
         </Topbar>
         <div className="account-bar">

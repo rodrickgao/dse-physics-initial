@@ -54,7 +54,6 @@
 .supervised-profile-card dt { color: var(--muted-foreground); font-size: .875rem; }
 .supervised-profile-card dd { margin: .18rem 0 0; overflow-wrap: anywhere; }
 @media (max-width: 1100px) {
-  .app-shell.supervision-view .app-main > .topbar { padding-inline-end: 1rem; }
   .app-shell.supervision-view .topbar .global-search { max-width: none; }
 }
 @media (max-width: 520px) {
