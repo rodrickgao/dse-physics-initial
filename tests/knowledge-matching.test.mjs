@@ -19,11 +19,16 @@ test('knowledge searches match simplified and traditional Chinese equally', () =
   assert.equal(data.searchable('ＶＯＬＴＡＧＥ １２３'), data.searchable('voltage 123'));
 });
 
-test('every bilingual year directory runs from 2012 through 2025', () => {
-  const expected = Array.from({length: 14}, (_, i) => 2012 + i);
+test('both paper directories include the native 2026 edition', () => {
   for (const language of ['eng', 'chn']) {
-    assert.deepEqual(data.yearsFor(language).map(y => Number(y.year)), expected);
-    assert.equal(data.entriesByLanguage[language].length, 1116);
+    const directory = data.paperYearsFor(language);
+    assert.deepEqual(directory.map(edition => Number(edition.year)), Array.from({length: 15}, (_, i) => 2012 + i));
+    assert.equal(directory.find(edition => Number(edition.year) === 2025).language, language);
+    assert.equal(directory.at(-1).id, '2026-' + language);
+    assert.notEqual(directory.at(-1).questionLanguage, language === 'chn' ? 'eng' : 'chn');
+    assert.deepEqual(Array.from(directory.at(-1).papers, paper => paper.questions.length), [33, 12, 36]);
+    assert.deepEqual(data.yearsFor(language).map(y => Number(y.year)), directory.map(y => Number(y.year)));
+    assert.equal(data.entriesByLanguage[language].length, 1197);
     const years = data.searchEntries(language, '20').map(e => Number(e.year.year));
     assert.deepEqual(years, [...years].sort((a, b) => a - b));
   }
@@ -31,11 +36,11 @@ test('every bilingual year directory runs from 2012 through 2025', () => {
 
 test('published statistics use exactly the reviewed question links and chapters', () => {
   const stats = data.statistics;
-  const entries = data.entriesByLanguage.eng;
+  const entries = data.entriesByLanguage.eng.filter(entry => Number(entry.year.year) <= 2025);
   assert.equal(stats.summary.uniqueQuestions, entries.length);
   assert.equal(stats.summary.knowledgeLinks, entries.reduce((sum, entry) => sum + entry.network.links.length, 0));
   for (const point of stats.points) {
-    const keys = data.relatedQuestionKeys(point.sequence);
+    const keys = data.relatedQuestionKeys(point.sequence).filter(key => !key.startsWith('2026|'));
     assert.deepEqual([...point.questions].sort(), [...keys].sort(), `point ${point.sequence}`);
     assert.equal(point.frequency, keys.length);
   }
@@ -62,4 +67,33 @@ test('question-to-card links are bilingual, bidirectional, and chronological', (
       assert.ok(data.entryMaps.eng.get(key).network.links.some(link => link.sequence === point.sequence));
     }
   }
+});
+
+test('every 2026 item has reviewed chapters and book-specific links', () => {
+  const entries = data.entriesByLanguage.eng.filter(entry => entry.year.year === '2026');
+  assert.equal(entries.length, 81);
+  for (const {key, question, network, paperIndex} of entries) {
+    assert.ok(network.chapters.length, key);
+    assert.deepEqual(network.chapters, question.chapters, key);
+    assert.deepEqual(network.links.map(link => link.sequence), question.knowledge || [], key);
+    assert.deepEqual(network.links.map(link => link.type), network.links.map((_, index) => index ? 'supporting' : 'primary'), key);
+    if (network.links.length) assert.equal(network.chapters[0], network.links[0].code, key);
+    for (const link of network.links) {
+      const point = data.pointsMap.eng.get(link.sequence);
+      assert.equal(point.link_policy, 'linkable', key);
+      if (paperIndex === 2) assert.equal(point.book_key, 'elective-' + question.section, key);
+      else assert.match(point.book_key, /^compulsory-/, key);
+      assert.equal(link.chapterEn, point.chapter, key);
+      assert.equal(link.chapterZh, data.pointsMap.chn.get(link.sequence).chapter, key);
+      assert.ok(link.evidence, key);
+    }
+  }
+  const row = key => data.entryMaps.eng.get('2026|' + key).network;
+  assert.deepEqual(row('paper-1a|17').links.map(link => link.sequence), [369]);
+  assert.deepEqual(row('paper-1b|6').links.map(link => link.sequence), [158]);
+  assert.equal(row('paper-1b|7').links.length, 0);
+  assert.deepEqual(row('paper-1b|7').relatedLinks.map(link => link.sequence), [161]);
+  assert.deepEqual(entries.filter(entry => !entry.network.links.length).map(entry => entry.key), [
+    '2026|paper-1a|32', '2026|paper-1b|7', '2026|paper-2|4.8',
+  ]);
 });

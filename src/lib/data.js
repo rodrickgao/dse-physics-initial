@@ -26,6 +26,12 @@ export function yearsFor(language) {
   return (siteData?.years || []).filter((year) => year.language === language).sort((a, b) => Number(a.year) - Number(b.year));
 }
 
+export function paperYearsFor(language) {
+  const alternate = language === 'eng' ? 'chn' : 'eng';
+  const byYear = new Map([...yearsFor(alternate), ...yearsFor(language)].map(edition => [Number(edition.year), edition]));
+  return [...byYear.values()].sort((a, b) => Number(a.year) - Number(b.year));
+}
+
 export function questionNumber(question, fallbackIndex) {
   return Number(String(question?.label || "").replace(/\D/g, "")) || fallbackIndex + 1;
 }

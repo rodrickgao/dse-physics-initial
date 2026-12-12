@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import vm from 'node:vm';
-import {officialAnswerHtml, officialAnswerPresentation, originalMarkingHtml, textbookChoiceAnswerHtml} from '../src/lib/study-content.js';
+import {officialAnswerHtml, officialAnswerPresentation, textbookChoiceAnswerHtml} from '../src/lib/study-content.js';
 import {numberKnowledgePoints} from '../src/lib/knowledge-numbering.js';
 import {translate} from '../src/lib/ui-translations.js';
 test('all early Paper 2 MC answers display only the verified letter and retain source scans',()=>{
@@ -23,8 +23,9 @@ test('the reader uses electronic marking for every past-paper edition', () => {
         assert.equal(type, 'marking', id);
         assert.equal(html, record.official, id);
         assert.match(html, /\[[^\]]*\d[MA](?![A-Za-z])[^\]]*\]/, id);
-        const source = originalMarkingHtml(record);
-        assert.match(source, /<img\b/, id);
+        const source = record.officialOriginal || (record.officialScreenshotType === 'original' ? record.officialScreenshot : '') || '';
+        if (file === '2026-eng.json') assert.equal(source, '', id);
+        else assert.match(source, /<img\b/, id);
         for (const [, path] of source.matchAll(/src="([^"]+)"/g)) assert.ok(fs.existsSync(path), id + ' ' + path);
         if (record.officialScreenshotType === 'typeset') assert.notEqual(source, record.officialScreenshot, id);
         counts.marking++;
@@ -39,7 +40,7 @@ test('the reader uses electronic marking for every past-paper edition', () => {
       }
     }
   }
-  assert.deepEqual(counts, { marking: 400, choice: 1826, withdrawn: 6 });
+  assert.deepEqual(counts, { marking: 432, choice: 1956, withdrawn: 6 });
   assert.deepEqual(officialAnswerPresentation({ officialScreenshot: '<p>Scan</p>' }), { html: '<p>Scan</p>', type: 'official' });
 });
 
@@ -65,7 +66,7 @@ test('all Paper 1A verified letters are plain text; deleted questions retain the
   if(match){assert.equal(officialAnswerHtml(r),`<p>${match[1]}</p>`);count++;}
   else {assert.equal(officialAnswerHtml(r),r.officialScreenshot||r.officialOriginal);deleted++;}
  }
- assert.equal(count,932);assert.equal(deleted,4);
+ assert.equal(count,998);assert.equal(deleted,4);
  assert.equal(officialAnswerHtml({officialFormat:'text',official:'<p>Official answer: A because ...</p>',officialScreenshot:'source'}),'source');
 });
 
@@ -84,7 +85,7 @@ test('Paper 2 choice answers display single verified letters and retain the dele
       }
     }
   }
-  assert.equal(letters, 894);
+  assert.equal(letters, 958);
   assert.equal(deleted, 2);
 });
 

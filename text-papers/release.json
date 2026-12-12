@@ -1,10 +1,14 @@
 {
-  "databaseUpdatedAt": "2026-09-14T14:01:18.003455+00:00",
-  "questions": 1116,
-  "editions": 2232,
-  "nativeQuestions": 2232,
-  "detailedSolutions": 2232,
+  "databaseUpdatedAt": "2026-12-12T17:37:47.267286+08:00",
+  "questions": 1197,
+  "editions": 2394,
+  "nativeQuestions": 2394,
+  "detailedSolutions": 2394,
   "pendingSolutions": 0,
-  "sourcePolicy": "Source-reviewed official text and formulas, with original diagram crops. Translated editions are explicitly identified.",
-  "officialTranscriptionsPendingReview": 0
+  "sourcePolicy": "2012–2026 source-reviewed past-paper answers. The 2026 editions contain native question text and electronic marking in both languages.",
+  "officialTranscriptionsPendingReview": 0,
+  "suggestedAnswerEditions": 0,
+  "translatedSolutionEditions": 81,
+  "officiallyReviewed2026Editions": 162,
+  "knowledgeReviewed2026Questions": 81
 }

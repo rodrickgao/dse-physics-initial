@@ -15,17 +15,21 @@ const network = { ...data.DSE_KNOWLEDGE_NETWORK, ...data.DSE_PAPER2_KNOWLEDGE };
 export const points = new Map(numberKnowledgePoints(data.DSE_TEXTBOOK_DATA.languages.chn).map(p => [Number(p.sequence), p]));
 const cardInfo = Object.fromEntries(['chn', 'eng'].map(lang => [lang, new Map(sharedFigureCards(numberKnowledgePoints(data.DSE_TEXTBOOK_DATA.languages[lang])).flatMap(card => (card.members || [card]).map(p => [Number(p.sequence), card])))]));
 export const questions = new Map();
-for (const year of data.DSE_SITE_DATA.years.filter(y => y.language === 'chn')) {
+const paperYears = data.DSE_SITE_DATA.years;
+const catalogueYears = [...paperYears.filter(y => y.language === 'chn'), ...paperYears.filter(y => y.language === 'eng')];
+for (const year of catalogueYears) {
   year.papers.slice(0, 3).forEach((paper, index) => {
     const paperId = ['paper-1a', 'paper-1b', 'paper-2'][index];
     paper.questions.forEach((q, i) => {
       const number = Number(String(q.label || '').replace(/\D/g, '')) || i + 1;
       const key = `${year.year}|${paperId}|${q.id || number}`;
-      const links = (network[key] || network[`${year.year}|${paperId}|${Number(q.knowledgeQuestion) || number}`] || {}).links || [];
+      if (questions.has(key)) return;
+      const links = (network[key] || network[`${year.year}|${paperId}|${Number(q.knowledgeQuestion) || number}`] || {}).links || (q.knowledge || []).map((sequence, index) => ({ sequence, type: index === 0 ? 'primary' : 'supporting' }));
       questions.set(key, { key, kind: q.kind || (index === 0 ? 'multiple-choice' : 'structured'), label: `${year.year} · ${['1A', '1B', '2'][index]} · ${q.label || number}`, points: [...new Set(links.map(l => Number(l.sequence)))].filter(id => points.has(id)) });
       questions.get(key).relatedPoints = ((network[key] || network[`${year.year}|${paperId}|${Number(q.knowledgeQuestion) || number}`] || {}).relatedLinks || []).map(l=>Number(l.sequence)).filter(id=>points.has(id));
       const primary = links.find(link => link.type === 'primary' && points.has(Number(link.sequence))) || links.find(link => points.has(Number(link.sequence)));
-      questions.get(key).primaryChapterCode = points.get(Number(primary?.sequence))?.code || '';
+      questions.get(key).chapters = q.chapters || [];
+      questions.get(key).primaryChapterCode = points.get(Number(primary?.sequence))?.code || q.chapters?.[0] || '';
     });
   });
 }
@@ -55,5 +59,5 @@ for (const q of examples.questions) {
 const pointOrder = new Map([...points.keys()].map((id, i) => [id, i]));
 for (const question of questions.values()) {
   const first = [...question.points].sort((a, b) => pointOrder.get(a) - pointOrder.get(b))[0];
-  question.chapterCode = points.get(first)?.code || '';
+  question.chapterCode = points.get(first)?.code || question.chapters?.[0] || '';
 }

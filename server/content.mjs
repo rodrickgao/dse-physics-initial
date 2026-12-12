@@ -6,7 +6,7 @@ import { numberKnowledgePoints } from '../src/lib/knowledge-numbering.js';
 import { readFileSync, readdirSync, createReadStream, statSync, existsSync } from 'node:fs';
 import { resolve, extname } from 'node:path';
 import { runInNewContext } from 'node:vm';
-import { root, questions, points } from './catalog.mjs';
+import { root, questions, points, pointInfo } from './catalog.mjs';
 import { createContentLimiter } from './content-limits.mjs';
 import { indexQuestion, rankQuestionEntries } from './search-engine.mjs';
 import { analyzeMistakes } from './learning-analysis.mjs';
@@ -109,16 +109,22 @@ export function createContent({ db, clock, membership, membershipEnabled = MEMBE
   for (const file of read('downloads/catalog.json').files) if (file.kind==='paper' && file.edition==='original') files.set('/'+file.url,false);
   const premium = user => !!user && (!membershipEnabled||user.role==='admin'||membership(user.id).active);
   const requirePremium = user => {if (!user) fail(401,'请先登录。'); if (!premium(user)) fail(403,'此内容需要有效会员。');};
-  const displayLinks = ids => ids.map(sequence=>({sequence,chapterZh:points.get(sequence)?.chapter,chapterEn:points.get(sequence)?.chapter}));
+  const displayLinks = ids => ids.map(sequence => {
+    const point = pointInfo(sequence);
+    return { sequence, chapterZh: point.chapter, chapterEn: point.chapterEn };
+  });
   const trialChapters=new Set([...points.values()].filter(p=>p.book_key==='compulsory-1').map(p=>p.code));
   const trialPoint = id => points.get(Number(id))?.book_key === 'compulsory-1';
   const links = (key,user) => {
     const q=questions.get(key), visible=ids=>(ids||[]).filter(id=>premium(user)||trialPoint(id));
-    return {links:displayLinks(visible(q?.points)),relatedLinks:displayLinks(visible(q?.relatedPoints))};
+    const chapters = premium(user) ? q?.chapters : q?.chapters?.filter(code => trialChapters.has(code));
+    return {links:displayLinks(visible(q?.points)),relatedLinks:displayLinks(visible(q?.relatedPoints)),...(chapters?.length ? {chapters} : {})};
   };
   const trialQuestion = id => {
     const q=questions.get(id);
-    return [...(q?.points||[]),...(q?.relatedPoints||[])].some(trialPoint)||(/^(?:ex|tb)-/.test(id||'')&&trialChapters.has(id.split('-')[1]));
+    return [...(q?.points||[]),...(q?.relatedPoints||[])].some(trialPoint) ||
+      q?.chapters?.some(code => trialChapters.has(code)) ||
+      (/^(?:ex|tb)-/.test(id||'')&&trialChapters.has(id.split('-')[1]));
   };
   function validate(url, allowed) {
     for (const key of url.searchParams.keys()) if (!allowed.includes(key) || url.searchParams.getAll(key).length!==1) fail(400,'不支持此请求参数。');
@@ -128,7 +134,7 @@ export function createContent({ db, clock, membership, membershipEnabled = MEMBE
   const select = db.prepare('SELECT source,body FROM protected_content WHERE language=? AND id=?');
   function detail(id,lang,user) {
     const row=select.get(lang,id);if(!row)fail(404,'找不到题目。'); const body=JSON.parse(row.body);
-    const result={...pick(body,['kind','id','number','title','chapter','question','answer','official','officialFormat','officialScreenshot','officialScreenshotType','officialOriginal','tips','think','thinkAnswer']),id,hasReasoning:!!body.reasoning,premiumLocked:!premium(user)};
+    const result={...pick(body,['kind','id','number','title','chapter','question','questionLanguage','answer','official','officialFormat','officialStatus','officialScreenshot','officialScreenshotType','officialOriginal','tips','think','thinkAnswer']),id,hasReasoning:!!body.reasoning,premiumLocked:!premium(user)};
     if(premium(user))result.reasoning=body.reasoning||'';
     result.linksAvailable=premium(user)||trialQuestion(id);
     if(result.linksAvailable){result.network=links(id,user);result.knowledge=result.network.links.map(l=>l.sequence);}

@@ -65,12 +65,17 @@ function officialChoiceLetter(content) {
 }
 
 export function officialAnswerHtml(content, question, yearId) {
+  if (content?.officialStatus === 'suggested_answer') return content.official || '';
   const letter = officialChoiceLetter(content);
   if (letter) return `<p>${letter}</p>`;
-  return content?.officialScreenshot || content?.officialOriginal || scanHtml(question?.answer, yearId);
+  return content?.officialScreenshot || content?.officialOriginal || scanHtml(question?.answer, yearId) ||
+    (content?.officialFormat === 'text' ? content.official || '' : '');
 }
 
 export function officialAnswerPresentation(content, question, yearId) {
+  if (content?.officialStatus === 'suggested_answer') {
+    return { html: content.official || '', type: content.kind === 'structured' ? 'solution' : 'official' };
+  }
   const letter = officialChoiceLetter(content);
   if (letter) return { html: `<p>${letter}</p>`, type: 'official' };
   if (content?.officialFormat === 'text' && content.official?.trim()) {
@@ -80,9 +85,9 @@ export function officialAnswerPresentation(content, question, yearId) {
   return { html: officialAnswerHtml(content, question, yearId), type: 'official' };
 }
 
-export function originalMarkingHtml(content) {
-  return content?.officialOriginal ||
-    (content?.officialScreenshotType === 'original' ? content.officialScreenshot : '') || '';
+export function suggestedAnswerHeading(language, kind) {
+  if (kind === 'structured') return language === 'eng' ? 'Suggested marking' : '建议评分';
+  return language === 'eng' ? 'Suggested answer' : '参考答案';
 }
 
 function mistakePrintSource(entry) {
@@ -96,12 +101,16 @@ export function printableQuestion(entry, content, { language, mode, sourceHeadin
   const title = example ? `${en?'Textbook example':'课本例题'} ${entry.exerciseChapter} · ${entry.question.label}` : entry.source === 'textbook' ? `${en ? 'Textbook' : '课本'} ${entry.exerciseChapter} · ${entry.question.label}` : `${entry.year.year} · ${["1A", "1B", "2"][entry.paperIndex]} · ${entry.question.label}`;
   const pending = translate("详细思路尚待核验；此处不以未核验内容代替。",language);
   const question = content?.question || scanHtml(entry.question.question, entry.year.id);
+  const originalEnglish = !en && content?.questionLanguage === 'eng';
   const official = example || entry.source === 'textbook' ? content?.answer : officialAnswerHtml(content, entry.question, entry.year.id);
+  const answerHeading = content?.officialStatus === 'suggested_answer'
+    ? suggestedAnswerHeading(language, content.kind)
+    : translate("考评局官方解答／评分参考", language);
   const isChoice = entry.paperIndex === 0 || content?.kind === 'multiple-choice' || entry.question.kind === 'multiple-choice';
   return normalizeSplitExponents(`<article class="print-question ${isChoice ? 'print-choice' : 'print-structured'}${entry.source === 'textbook' ? ' textbook-exercise' : ''}" data-question="${escapeHtml(entry.key)}"><div class="print-question-body">${sourceHeading ? `<h2 class="print-source-title">[${escapeHtml(sourceHeading)}]</h2>` : ''}<h2>${escapeHtml(title)}</h2>
-    <div class="study-content question-content">${question}</div></div>
+    <div class="study-content question-content"${originalEnglish ? ' lang="en"' : ''}>${question}</div></div>
     ${mode === "questions" ? (isChoice ? '' : `<div class="working-space"></div>`) : `
-      <h3>2. ${example ? 'Textbook solution' : entry.source === 'textbook' ? (en ? 'Textbook answer / worked solution' : '课本答案／解题过程') : translate("考评局官方解答／评分参考", en ? "eng" : "chn")}</h3><div class="study-content official-content">${official || `<p>${translate("暂缺官方来源。", en ? "eng" : "chn")}</p>`}</div>
+      <h3>2. ${example ? 'Textbook solution' : entry.source === 'textbook' ? (en ? 'Textbook answer / worked solution' : '课本答案／解题过程') : answerHeading}</h3><div class="study-content official-content">${official || `<p>${translate("暂缺官方来源。", en ? "eng" : "chn")}</p>`}</div>
       ${example ? `${content?.tips ? `<h3>Tips</h3><div class="study-content reasoning-content">${content.tips}</div>` : ''}${content?.think ? `<h3>Think about</h3><div class="study-content question-content">${content.think}</div><div class="study-content official-content">${content.thinkAnswer || ''}</div>` : ''}` : entry.source === 'textbook' && !content?.reasoning ? '' : `<h3>3. ${translate("详细思路解答", en ? "eng" : "chn")}</h3><div class="study-content reasoning-content">${content?.reasoning || `<p>${pending}</p>`}</div>`}`}
   </article>`);
 }

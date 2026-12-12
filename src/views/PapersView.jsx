@@ -12,11 +12,17 @@ import { StudyQuestion } from "../components/StudyQuestion";
 import { SourceDownload } from "../components/SourceDownload";
 import { useContentMotion } from '../lib/use-content-motion';
 import { cn } from "../lib/utils";
-import { chapterLabel, sortKnowledge, knowledgeNumber, knowledgeTitle, imageUrl, networkKey, questionIdentity, yearsFor } from "../lib/data";
+import { chapterLabel, sortKnowledge, knowledgeNumber, knowledgeTitle, imageUrl, networkKey, questionIdentity, paperYearsFor } from "../lib/data";
 
 function titleForPaper(paper, index, language) {
   if (language === "eng") return paper.title;
   return ["卷一甲部", "卷一乙部", "卷二", "考生表现报告"][index] || paper.title;
+}
+
+function paperEditionLabel(edition, language) {
+  if (edition.language !== language) return edition.language === 'eng' ? '英文版' : 'Chinese edition';
+  if (edition.language === 'chn' && edition.questionLanguage === 'eng') return '中文解答';
+  return '';
 }
 
 function ScanImages({ yearId, paths, label }) {
@@ -36,7 +42,7 @@ export function PapersView({ mastered = {}, setProgress, saving, directoryVersio
   const reportedDirectoryVersion = useRef(directoryVersion);
   const [yearOpened, setYearOpened] = useState(Boolean(targetKey));
   useEffect(() => { setYearOpened(false); setPickerOpen(false); setQuery(''); }, [directoryVersion]);
-  const years = useMemo(() => yearsFor(language), [language]);
+  const years = useMemo(() => paperYearsFor(language), [language]);
   const [yearIndex, setYearIndex] = useState(0);
   const [paperIndex, setPaperIndex] = useState(0);
   const [questionIndex, setQuestionIndex] = useState(0);
@@ -82,6 +88,7 @@ export function PapersView({ mastered = {}, setProgress, saving, directoryVersio
   }, [targetKey, years, clearTarget]);
 
   const year = years[yearIndex] || years[0];
+  const editionLanguage = year?.language || language;
   const paper = year?.papers[paperIndex] || year?.papers[0];
   const question = paper?.questions[questionIndex] || paper?.questions[0];
   const questionGroups = useMemo(() => {
@@ -98,8 +105,8 @@ export function PapersView({ mastered = {}, setProgress, saving, directoryVersio
   const paperKeys = useMemo(() => year && paperIndex < 3 ? paper.questions.map((item, index) => networkKey(year.year, paperIndex, questionIdentity(item, index))) : [], [year, paper, paperIndex]);
   const paperMastered = paperKeys.length > 0 && paperKeys.every(itemKey => mastered[itemKey]);
   const [network,setNetwork]=useState({links:[]});
-  useEffect(()=>{let live=true;setNetwork({links:[]});if(key&&yearOpened)fetch(studyApiUrl(`content/links?${new URLSearchParams({id:key,language})}`)).then(r=>{if(!r.ok)throw new Error();return r.json();}).then(data=>{if(live)setNetwork(data);}).catch(()=>{});return()=>{live=false;};},[key,language,yearOpened,membership.revision]);
-  const allResults = useMemo(() => searchReady ? searchIndex.results.filter(entry => !yearOpened || entry.yearIndex === yearIndex) : [], [searchIndex, searchReady, query, yearOpened, yearIndex]);
+  useEffect(()=>{let live=true;setNetwork({links:[]});if(key&&yearOpened)fetch(studyApiUrl(`content/links?${new URLSearchParams({id:key,language:editionLanguage})}`)).then(r=>{if(!r.ok)throw new Error();return r.json();}).then(data=>{if(live)setNetwork(data);}).catch(()=>{});return()=>{live=false;};},[key,editionLanguage,yearOpened,membership.revision]);
+  const allResults = useMemo(() => searchReady ? searchIndex.results.filter(entry => !yearOpened || Number(entry.year.year) === Number(year?.year)) : [], [searchIndex, searchReady, yearOpened, year?.year]);
   const results = allResults.slice(0, resultLimit);
   useEffect(() => { if (reportedDirectoryVersion.current !== directoryVersion) { reportedDirectoryVersion.current = directoryVersion; return; } if (yearOpened && key && !targetKey) onQuestionChange?.(key); }, [key, targetKey, onQuestionChange, yearOpened, directoryVersion]);
 
@@ -108,7 +115,7 @@ export function PapersView({ mastered = {}, setProgress, saving, directoryVersio
   const selectPaper = (index) => { setPaperIndex(index); setQuestionIndex(0); };
   const selectQuestion = (index) => { setQuestionIndex(index); setPickerOpen(false); requestAnimationFrame(() => { const heading = document.getElementById('current-question'); heading?.focus({preventScroll:true}); heading?.scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'}); }); };
   const openResult = (entry) => {
-    setYearOpened(true); onYearOpen?.(entry.key); setYearIndex(entry.yearIndex); setPaperIndex(entry.paperIndex); setQuestionIndex(entry.questionIndex); setQuery(""); setPickerOpen(false);
+    setYearOpened(true); onYearOpen?.(entry.key); setYearIndex(years.findIndex(edition => Number(edition.year) === Number(entry.year.year))); setPaperIndex(entry.paperIndex); setQuestionIndex(entry.questionIndex); setQuery(""); setPickerOpen(false);
     window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
   };
   const previous = () => questionIndex > 0 && selectQuestion(questionIndex - 1);
@@ -118,10 +125,19 @@ export function PapersView({ mastered = {}, setProgress, saving, directoryVersio
   return (
     <div ref={contentRef} className="papers-view page-enter">
       <div className="view-heading">
-        <div className="paper-year-heading"><nav className="study-breadcrumb" aria-label="当前位置"><button onClick={onBank}>题库</button><span>›</span><button onClick={returnToDirectory}>真题库</button>{yearOpened && <><span>›</span><span>{year.year}</span></>}</nav>{!yearOpened && <h1>真题库</h1>}{yearOpened && <SourceDownload language={language} year={year.year} paper={["paper-1a", "paper-1b", "paper-2"][paperIndex]} />}{yearOpened && !isSupervision && paperKeys.length > 0 && <Button className="paper-master-all" variant="outline" disabled={saving} aria-pressed={paperMastered} data-complete={paperMastered} title={`${year.year} · ${titleForPaper(paper, paperIndex, language)} · ${paperKeys.length} ${language === 'eng' ? 'questions' : '道题'}`} onClick={() => setProgress(paperKeys, paperMastered ? 'clear' : 'mastered')}><Check />{paperMastered ? '全卷已掌握' : '标记全卷已掌握'}</Button>}</div>
+        <div className="paper-year-heading"><nav className="study-breadcrumb" aria-label="当前位置"><button onClick={onBank}>题库</button><span>›</span><button onClick={returnToDirectory}>真题库</button>{yearOpened && <><span>›</span><span>{year.year}</span></>}</nav>{!yearOpened && <h1>真题库</h1>}{yearOpened && <SourceDownload language={editionLanguage} year={year.year} paper={["paper-1a", "paper-1b", "paper-2"][paperIndex]} />}{yearOpened && !isSupervision && paperKeys.length > 0 && <Button className="paper-master-all" variant="outline" disabled={saving} aria-pressed={paperMastered} data-complete={paperMastered} title={`${year.year} · ${titleForPaper(paper, paperIndex, language)} · ${paperKeys.length} ${language === 'eng' ? 'questions' : '道题'}`} onClick={() => setProgress(paperKeys, paperMastered ? 'clear' : 'mastered')}><Check />{paperMastered ? '全卷已掌握' : '标记全卷已掌握'}</Button>}</div>
       </div>
 
-      {!yearOpened && <section data-tour="paper-years" className="year-directory" aria-label="真题年份目录">{years.map((item,index)=>({item,index})).sort((a,b)=>a.item.year-b.item.year).map(({item,index})=><button className="year-directory-card" key={item.id} onClick={()=>selectYear(index)} aria-label={item.year+' 年真题'}><strong>{item.year}</strong><ArrowRight aria-hidden="true" /></button>)}</section>}
+      {!yearOpened && <section data-tour="paper-years" className="year-directory" aria-label="真题年份目录">
+        {years.map((item, index) => {
+          const label = paperEditionLabel(item, language);
+          const title = language === 'eng' ? item.year + ' past papers' : item.year + ' 年真题';
+          return <button className="year-directory-card" key={item.id} onClick={() => selectYear(index)}
+            aria-label={label ? title + ' · ' + label : title}>
+            <strong>{item.year}{label && <small>{label}</small>}</strong><ArrowRight aria-hidden="true" />
+          </button>;
+        })}
+      </section>}
       {yearOpened && <div className="paper-layout">
         <div className={cn('navigator-shell', pickerOpen && 'is-open')}>
         <NavigatorToggle language={language} controls="paper-navigator"/><button data-tour="paper-picker" className="mobile-picker" aria-expanded={pickerOpen} aria-controls="paper-navigator" onClick={() => setPickerOpen(!pickerOpen)}><span><small>{'选择题目'}</small><strong>{year.year} · {titleForPaper(paper, paperIndex, language)} · {question.label}</strong></span><ChevronDown/></button>
@@ -133,13 +149,13 @@ export function PapersView({ mastered = {}, setProgress, saving, directoryVersio
 
         <article className="question-card" data-study-question={key || undefined}>
           <div className="reader-utilities"><SearchReturn language={language} questionKey={key}/></div><header className="question-header" id="current-question" tabIndex={-1}>
-            <div><p>{year.year} · {titleForPaper(paper, paperIndex, language)}</p><h2>{question.label}</h2></div>
+            <div><p>{[year.year, titleForPaper(paper, paperIndex, language), paperEditionLabel(year, language)].filter(Boolean).join(' · ')}</p><h2>{question.label}</h2></div>
             <div className="question-header-actions">
               {key && <>{onAsk && <Button variant="outline" onClick={onAsk}>问这道题</Button>}<QuestionMarks language={language} questionKey={key} mastered={mastered} mistakes={mistakes} saving={saving} setProgress={setProgress} setMistake={setMistake}/></>}
             </div>
           </header>
           <div className="question-body">
-            {paperIndex < 3 ? <StudyQuestion key={key} year={year} language={language} questionKey={key} question={question} ScanImages={ScanImages}/> : <ReportPage year={year.year} language={language} page={questionIndex}/>}
+            {paperIndex < 3 ? <StudyQuestion key={key} year={year} language={language} questionKey={key} question={question} ScanImages={ScanImages}/> : <ReportPage year={year.year} language={editionLanguage} page={questionIndex}/>}
             {!membership.active && !network.linksAvailable && <MemberNotice/>}{(membership.active||network.linksAvailable) && !!network.links?.length && <section className="related-panel"><div><BookOpen /><strong>{"关联知识点"}</strong></div><div>{sortKnowledge(network.links,language).map((link) => <button key={`${link.sequence}-${link.type}`} onClick={() => openKnowledge(link.sequence)}><span>{knowledgeNumber(link.sequence, language)}</span> · {knowledgeTitle(link.sequence, language)}</button>)}</div></section>}
             {(membership.active||network.linksAvailable) && !!network.relatedLinks?.length && <section className="related-panel"><div><BookOpen /><strong>定律／前置背景（不计直接题频）</strong></div><div>{sortKnowledge(network.relatedLinks,language).map(link => <button key={link.sequence} onClick={() => openKnowledge(link.sequence)}><span>{knowledgeNumber(link.sequence, language)}</span> · {knowledgeTitle(link.sequence, language)}</button>)}</div></section>}
             {membership.active && !network.links?.length && !!network.chapters?.length && <section className="related-panel"><div><BookOpen /><strong>{'相关章节'}</strong></div><div>{network.chapters.map(code => <span className="related-chapter" key={code}>{code} · {chapterLabel(code, language)}</span>)}</div></section>}

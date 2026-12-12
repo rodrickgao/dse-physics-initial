@@ -6,7 +6,7 @@
   .app-shell :is(button,input,select,textarea),.profile-page :is(button,input,select),.auth-page :is(button,input,select){font-size:18px}
   .app-shell .view-heading h1,.app-shell .tutoring-view>h1,.app-shell .profile-welcome h1{font-size:36px;line-height:1.35}
   .app-shell :is(.panel-title h2,.question-header h2,.directory-heading h2,.exercise-directory h2,.exercise-list h2,.exercise-reader>h2){font-size:27px;line-height:1.4}
-  .app-shell :is(.view-heading>div>p,.study-source-note,.stage-guidance,.member-notice,.source-download,.source-download-unavailable,.question-header p){font-size:17px;line-height:1.65}
+  .app-shell :is(.view-heading>div>p,.study-source-note,.stage-guidance,.member-notice,.source-download,.question-header p){font-size:17px;line-height:1.65}
   .app-shell :is(.study-content,.knowledge-content){font-size:21px;line-height:1.8}
   .app-shell .study-stage h3{font-size:23px;line-height:1.5}
   .app-shell .study-stage h3>span{font-size:17px}

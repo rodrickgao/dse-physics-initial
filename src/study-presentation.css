@@ -261,9 +261,6 @@
     color: var(--muted-foreground);
     font-size: .85em;
   }
-  .app-shell .study-flow .study-marking-source {
-    margin-block: .8rem;
-  }
   .app-shell .study-flow .solution-card :is(.solution-equation, p:has(math)) {
     overflow-x: auto;
     scrollbar-width: thin;

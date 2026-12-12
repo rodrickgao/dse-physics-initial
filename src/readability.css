@@ -10,7 +10,7 @@ body{font-size:16px}
 .question-chip-grid button,.year-grid button,.paper-choice-list button,.chapter-list button{font-size:16px;min-height:40px}
 .question-header h2,.panel-title h2,.directory-heading h2{font-size:24px}
 .study-stage h3,.app-shell .study-content,.app-shell .knowledge-content{font-size:18px;line-height:1.65}
-.study-source-note,.member-notice,.source-download,.source-download-unavailable{font-size:15px}
+.study-source-note,.member-notice,.source-download{font-size:15px}
 .knowledge-point-head strong,.knowledge-meta,.knowledge-questions>span,.knowledge-questions button,.related-panel button{font-size:15px}
 .search-result-list strong,.global-question-results strong{font-size:16px}.search-result-list small,.global-question-results small{font-size:14px}
 .mistake-row-copy>p,.mistake-row-copy>strong,.selection-toolbar,.chapter-bars,.top-points{font-size:16px}

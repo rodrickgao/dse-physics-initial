@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {printableQuestion,printDocumentHtml,compareMistakePrintEntries,escapeHtml,normalizeSplitExponents} from '../src/lib/study-content.js';
+import {officialAnswerHtml,printableQuestion,printDocumentHtml,compareMistakePrintEntries,escapeHtml,normalizeSplitExponents} from '../src/lib/study-content.js';
 const entry={key:'2024|paper-1a|1',year:{year:2024,id:'2024-eng'},paperIndex:0,question:{label:'Q1',question:['p1a/q01.jpg'],answerText:'B'}};
 const content={question:'<p>mass / kg <sup>2</sup></p>',official:'<p>OFFICIAL B</p>',officialScreenshot:'<p><img src="OFFICIAL.png" alt="Official answer"/></p>',reasoning:'<p>REASONING</p>'};
 test('reader and print keep imported exponent signs and digits together',()=>{
@@ -41,19 +41,25 @@ test('published study blocks contain only local assets and no active content',()
   const data=JSON.parse(fs.readFileSync(`text-papers/${file}`));
   for(const [key,r] of Object.entries(data)){
    const html=[r.question,r.official,r.reasoning,r.officialScreenshot].join('');
-   assert.match(r.officialScreenshot,/<img /,`${file} ${key} screenshot`);
-   assert.equal(r.officialScreenshot.replace(/<[^>]*>/g,'').trim(),'');
+   if(file==='2026-eng.json') assert.equal(r.officialScreenshot,undefined,key);
+   else {
+    assert.match(r.officialScreenshot,/<img /,file + ' ' + key + ' screenshot');
+    assert.equal(r.officialScreenshot.replace(/<[^>]*>/g,'').trim(),'');
+   }
    assert.doesNotMatch(html,/<script|\bon\w+\s*=|javascript:|file:\/\/|C:\\/i,`${file} ${key}`);
    for(const [,src]of html.matchAll(/<img[^>]+src="([^"]+)"/g))assert.ok(fs.existsSync(src),src);
    for(const field of ['question','official','reasoning'])assert.ok(r[field],`${file} ${key} ${field}`);
   }
  }
 });
-test('current release has complete 2012-2025 question and reasoning coverage',()=>{
+test('current release has complete 2012–2026 bilingual solution coverage',()=>{
  const release=JSON.parse(fs.readFileSync('text-papers/release.json'));
- assert.equal(release.questions,1116);assert.equal(release.editions,2232);
+ assert.equal(release.questions,1197);assert.equal(release.editions,2394);
+ assert.equal(release.suggestedAnswerEditions,0);
+ assert.equal(release.officiallyReviewed2026Editions,162);
+ assert.equal(release.translatedSolutionEditions,81);
  assert.equal(release.pendingSolutions+release.detailedSolutions,release.editions);
- assert.equal(release.pendingSolutions,0);assert.equal(release.nativeQuestions,2232);
+ assert.equal(release.pendingSolutions,0);assert.equal(release.nativeQuestions,2394);
  for(const lang of ['eng','chn']){
   const data=JSON.parse(fs.readFileSync(`text-papers/2025-${lang}.json`));
   assert.equal(Object.keys(data).length,81);
@@ -71,6 +77,45 @@ test('current release has complete 2012-2025 question and reasoning coverage',()
   for(const lang of ['eng','chn'])assert.match(JSON.parse(fs.readFileSync(`text-papers/${year}-${lang}.json`))[`${year}|${key}`].official,/Deleted|刪題|已刪去/);
  }
 });
+test('2026 uses official marking, original evidence and aligned bilingual answers',()=>{
+ const data=JSON.parse(fs.readFileSync('text-papers/2026-eng.json'));
+ const key='2026|paper-2|1.S';
+ const structured={key,year:{year:2026,id:'2026-eng'},paperIndex:2,question:{label:'Q1.S',kind:'structured'}};
+ assert.equal(Object.keys(data).length,81);
+ const translated=JSON.parse(fs.readFileSync('text-papers/2026-chn.json'));
+ assert.deepEqual(Object.keys(translated),Object.keys(data));
+ for (const [id, record] of Object.entries(translated)) {
+  assert.equal(record.questionLanguage,'chn',id);
+  assert.match(record.question.replace(/<[^>]+>/g,''),/\p{Script=Han}/u,id);
+  for (const field of ['question','official','reasoning']) assert.doesNotMatch(data[id][field],/\p{Script=Han}/u,id);
+  assert.equal(data[id].officialScreenshot,undefined,id);
+  assert.match(record.reasoning,/\p{Script=Han}/u,id);
+  assert.equal(record.officialSource.language,'chn',id);
+  assert.equal(record.officialSource.pdfPage,record.officialSource.printedPage+2,id);
+  assert.deepEqual(record.questionSource.printedPages,record.questionSource.pdfPages.map(page=>page-2),id);
+  assert.ok(record.question.match(/src="[^"]+"/g)?.every(source=>source.includes('/2026-phy-zh-')) ?? true,id);
+  if (record.kind === 'multiple-choice') assert.equal(officialAnswerHtml(record),officialAnswerHtml(data[id]),id);
+ }
+ assert.match(data['2026|paper-1a|17'].question,/incident on a concave lens/);
+ assert.match(translated['2026|paper-1a|17'].question,/凹透鏡/);
+ assert.match(translated['2026|paper-1b|2'].question,/氖氣/);
+ assert.match(data['2026|paper-2|2.4'].question,/3\.2 × 10<sup>−13<\/sup> J/);
+ const chineseHtml=printableQuestion(structured,translated[key],{language:'chn',mode:'detailed'});
+ assert.doesNotMatch(chineseHtml,/question-content" lang="en"/);
+ assert.match(chineseHtml,/恆星 S 的視差/);
+ assert.match(chineseHtml,/克卜勒第三定律/);
+ const scoreTags = record => [...record.official.matchAll(/\[(\d+[AM](?:\+\d+[AM])*)\]/g)].map(match=>match[1]);
+ assert.deepEqual(scoreTags(data['2026|paper-1b|6']),['1A','1A','1A','2M']);
+ assert.deepEqual(scoreTags(translated['2026|paper-1b|6']),['1A','1A','1A','2M']);
+ assert.match(translated['2026|paper-1b|11'].official,/65\.3–65\.8 m/);
+ assert.match(translated['2026|paper-2|4.S'].official,/0\.01384 ≈ 0\.014。 \[1M\]/);
+ const html=printableQuestion(structured,data[key],{language:'eng',mode:'detailed'});
+ assert.match(html,/Official answer|marking scheme/i);
+ assert.doesNotMatch(html,/2026-phy-hkeaa-paper-2-1-s\.jpg/);
+ assert.match(html,/Kepler/);
+ assert.match(html,/485\.9 nm/);
+});
+
 test('all 2012 Paper 1A questions have reviewed bilingual text and reasoning',()=>{
  for(const lang of ['eng','chn']){
   const data=JSON.parse(fs.readFileSync(`text-papers/2012-${lang}.json`));

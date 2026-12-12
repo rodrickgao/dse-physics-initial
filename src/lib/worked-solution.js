@@ -176,6 +176,8 @@ function classifyEquation(paragraph) {
 function partPath(labels, previous) {
   const [first] = labels;
   const outer = previous[0];
+  // Consecutive standalone uppercase Roman labels belong to the same level.
+  if (labels.length === 1 && /^[IVX]+$/.test(first) && /^[IVX]+$/.test(outer || '')) return labels;
   const nested = outer && /^[a-z]$/i.test(outer) && labels.length === 1 &&
     (/^[ivx]+$/i.test(first) || /^\d+$/.test(first)) &&
     !(first.length === 1 && first.toLowerCase().charCodeAt(0) === outer.toLowerCase().charCodeAt(0) + 1);

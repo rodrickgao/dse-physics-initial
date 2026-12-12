@@ -222,5 +222,25 @@
     "textQuestions": 81,
     "detailedSolutions": 81,
     "officialText": 81
+  },
+  {
+    "year": 2026,
+    "language": "eng",
+    "records": 81,
+    "textQuestions": 81,
+    "detailedSolutions": 81,
+    "officialText": 81,
+    "sourceReviewedAnswers": 81
+  },
+  {
+    "year": 2026,
+    "language": "chn",
+    "records": 81,
+    "textQuestions": 81,
+    "detailedSolutions": 81,
+    "officialText": 81,
+    "translatedSolutions": 81,
+    "sourceReviewedAnswers": 81,
+    "sourceReviewedQuestions": 81
   }
 ]

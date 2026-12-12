@@ -96,7 +96,14 @@ export function App() {
   useEffect(() => { if(!isSupervision && user?.role === 'student' && user.profileComplete) return startPageVisits(editingProfile ? 'profile' : undefined); }, [user?.id,user?.profileComplete,editingProfile]);
   useEffect(() => { enableActivity(!isSupervision && user?.role === 'student' && user.profileComplete); return () => enableActivity(false); }, [user?.id, user?.profileComplete]);
   const [page, setPage] = useState(() => activeRoute(location.hash).page);
-  const [language, setLanguage] = useState(() => { try { const saved = localStorage.getItem("dse-physics-language-v1"); return ["eng", "chn"].includes(saved) ? saved : "chn"; } catch { return "chn"; } });
+  const [language, setLanguage] = useState(() => {
+    const requested = new URLSearchParams(location.search).get('language');
+    if (['eng', 'chn'].includes(requested)) return requested;
+    try {
+      const saved = localStorage.getItem('dse-physics-language-v1');
+      return ['eng', 'chn'].includes(saved) ? saved : 'chn';
+    } catch { return 'chn'; }
+  });
   setUiLanguage(language);
   const [dark, setDark] = useState(() => document.documentElement.classList.contains("dark"));
   const [mistakes, setMistakes] = useState({});

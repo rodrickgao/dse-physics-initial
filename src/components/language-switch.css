@@ -1,12 +1,10 @@
-.language-switch,.top-support{position:fixed;top:max(12px,env(safe-area-inset-top));z-index:45;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-height:44px;padding:0;border:0;border-radius:10px;background:transparent;color:var(--muted-foreground,#64748b);cursor:pointer;box-shadow:none;touch-action:manipulation}
-.language-switch{right:max(16px,env(safe-area-inset-right))}
-.top-support{right:calc(max(16px,env(safe-area-inset-right)) + 52px)}
+.language-switch,.top-support{z-index:45;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-height:44px;padding:0;border:0;border-radius:10px;background:transparent;color:var(--muted-foreground,#64748b);cursor:pointer;box-shadow:none;touch-action:manipulation}
+.top-support{position:fixed;top:max(12px,env(safe-area-inset-top));right:calc(max(16px,env(safe-area-inset-right)) + 52px)}
 .language-switch svg,.top-support svg{width:20px;height:20px;flex-shrink:0}
 .language-switch:hover,.top-support:hover{background:var(--accent,#eef2ff);color:var(--primary,#2563eb)}
 .language-switch:focus-visible,.top-support:focus-visible{outline:2px solid var(--primary,#2563eb);outline-offset:2px}
-body>.language-switch{position:fixed;margin:0;animation:none}
+body>.language-switch{position:fixed;top:max(8px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));margin:0;animation:none}
 .app-shell .app-main>.topbar{padding-inline-end:calc(max(16px,env(safe-area-inset-right)) + 52px)}
-@media(min-width:721px){body:has(.app-shell)>.language-switch{top:max(2px,env(safe-area-inset-top))}}
 .topbar-actions .top-support{position:static;flex:none}
 .profile-page{padding-top:80px!important}
 body .management-shell>main{padding-top:80px}

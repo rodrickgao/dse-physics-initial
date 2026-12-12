@@ -10,7 +10,7 @@ test('every current question restores its exact source, year/paper or textbook c
   else{const chapter=question.key.split('-')[1];assert.equal(location.source,question.key.startsWith('ex-')?'examples':'textbook');assert.equal(location.chapterCode,chapter);assert.equal(location.bookKey,[...points.values()].find(point=>point.code===chapter)?.book_key);}
   count++;
  }
- assert.equal(count,2468);
+ assert.equal(count,2549);
 });
 test('paper 2 subquestion IDs and compulsory 3A/3B references retain their picker path',()=>{
  assert.deepEqual(teacherQuestionLocation('2012|paper-2|1.3'),{source:'past-paper',year:'2012',paper:'paper-2'});
