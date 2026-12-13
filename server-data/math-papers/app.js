@@ -10,7 +10,7 @@ const bankYears = [...new Set(bank.map(paper => paper.year))]
   .sort((a, b) => (Number(b) || 0) - (Number(a) || 0));
 const words = {
   zh: {
-    brand: 'DSE 数学真题库', home: '返回首页', textbookResources: '课本自学资源',
+    brand: 'DSE 数学真题库', home: '返回首页',
     year: '年份', paper: '试卷', nav: '试卷及题号', language: '试卷语言',
     showDirectory: '选择试卷及题目', hideDirectory: '收起', pickQuestion: '选择题目',
     paperNames: {P1: '卷一', P2: '卷二'}, sample: '样本试卷', practice: '练习卷',
@@ -22,7 +22,7 @@ const words = {
     provisionalKey: '练习卷暂定答案'
   },
   en: {
-    brand: 'DSE Mathematics', home: 'Back to home', textbookResources: 'Textbook self-study resources',
+    brand: 'DSE Mathematics', home: 'Back to home',
     year: 'Year', paper: 'Paper', nav: 'Papers and questions', language: 'Paper language',
     showDirectory: 'Choose paper and question', hideDirectory: 'Collapse', pickQuestion: 'Choose question',
     paperNames: {P1: 'Paper 1', P2: 'Paper 2'}, sample: 'Sample paper', practice: 'Practice paper',
@@ -133,8 +133,8 @@ function render() {
   current = {locale, year, paper: paper.paper, item: item.id};
   document.documentElement.lang = locale === 'en' ? 'en-HK' : 'zh-Hant-HK';
   document.title = t.brand;
-  get('brand').textContent = t.brand;
-  get('textbook-resources-label').textContent = t.textbookResources;
+  get('brand').src = locale === 'en' ? '/math-en.svg' : '/math-zh.svg';
+  get('brand').alt = locale === 'en' ? 'DDMath' : '高多多数学';
   get('year-label').textContent = t.year;
   get('paper-label').textContent = t.paper;
   get('paper-nav').setAttribute('aria-label', t.nav);

@@ -1,0 +1,29 @@
+:root[data-subject="math"] {
+  --math-brand:#0b7152;
+  --math-accent:#087855;
+  --math-action:#0c7957;
+  --math-hover:#086346;
+  --math-ink:#183c30;
+  --math-muted:#516e62;
+  --math-bg:#f3f8f5;
+  --math-surface:#fff;
+  --math-line:#d5e6db;
+  --math-soft:#e2f3e9;
+  --math-ring:#15875e;
+  accent-color:var(--math-accent);
+}
+:root.dark[data-subject="math"] {
+  --math-brand:#b2f3d0;
+  --math-accent:#87e2b4;
+  --math-action:#14805b;
+  --math-hover:#107552;
+  --math-ink:#ecfaf1;
+  --math-muted:#afcbbd;
+  --math-bg:#11261e;
+  --math-surface:#1b382d;
+  --math-line:#315143;
+  --math-soft:#275541;
+  --math-ring:#75dca8;
+}
+:root[data-subject="math"] :focus-visible {outline-color:var(--math-ring)!important}
+:root.dark[data-subject="math"] img.math-signature {filter:brightness(0) saturate(100%) invert(93%) sepia(13%) saturate(725%) hue-rotate(86deg)!important}

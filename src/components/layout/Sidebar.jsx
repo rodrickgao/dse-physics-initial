@@ -39,10 +39,11 @@ export function Sidebar({ math, page, navigate, dark, toggleDark, language, mist
   const toggleLabel=collapsed?(english?'Expand navigation':'展开目录'):(english?'Collapse navigation':'收起目录');
   const themeLabel=dark?(english?'Light mode':'浅色模式'):(english?'Dark mode':'深色模式');
   const subject = math ? 'math' : 'home';
+  const brand = math ? (english ? 'DDMath' : '高多多数学') : (english ? 'DDPhysics' : '高多多物理');
   const SubjectIcon = math ? Sigma : Atom;
   const switchLabel = english ? 'Switch subject' : '切换科目';
   return <aside className="sidebar" aria-label={english?'Main navigation':'主目录'}>
-    <div className="sidebar-heading"><button className="brand" aria-label={english ? 'DDPhysics home' : '高多多物理首页'} title={english ? 'DDPhysics' : '高多多物理'} onClick={() => navigate(subject)}><BrandLogo language={language}/></button>
+    <div className="sidebar-heading"><button className="brand" aria-label={brand + (english ? ' home' : '首页')} title={brand} onClick={() => navigate(subject)}><BrandLogo math={math} language={language}/></button>
     <button className="sidebar-toggle" onClick={toggleCollapsed} aria-expanded={!collapsed} aria-controls="main-navigation" aria-label={toggleLabel} title={toggleLabel}>{collapsed?<PanelLeftOpen/>:<PanelLeftClose/>}</button></div>
     {!isSupervision && <label className="subject-picker" title={switchLabel}>
       <SubjectIcon aria-hidden="true" size={21}/>

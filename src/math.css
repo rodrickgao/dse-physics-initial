@@ -1,0 +1,64 @@
+/* Mathematics palette is scoped to the current subject, including modal portals. */
+:root[data-subject="math"] {
+  --studio-blue:var(--math-accent);
+  --studio-bg:var(--math-bg);
+  --studio-panel:var(--math-surface);
+  --studio-muted:var(--math-muted);
+  --studio-ink:var(--math-ink);
+  --studio-line:var(--math-line);
+  --primary:var(--math-action);
+  --foreground:var(--math-ink);
+  --muted-foreground:var(--math-muted);
+  --background:var(--math-bg);
+  --card:var(--math-surface);
+  --border:var(--math-line);
+  --accent:var(--math-soft);
+  --ring:var(--math-ring);
+  color-scheme:light;
+}
+:root.dark[data-subject="math"] {color-scheme:dark}
+html[data-subject="math"] body .active-interface {
+  --primary:var(--math-action);
+  color:var(--math-ink);
+  background:var(--math-bg)!important;
+}
+html[data-subject="math"] .active-interface :is(.sidebar,.mobile-nav,.mobile-more-menu,.focus-panel) {
+  background:var(--math-surface)!important;
+  border-color:var(--math-line)!important;
+}
+html[data-subject="math"] .active-interface :is(.subject-picker,.nav-item.active,.nav-item:hover,.mobile-nav button.active,.library-icon,.timer-compact button:hover,.theme-button:hover) {
+  background:var(--math-soft)!important;color:var(--math-accent)!important;
+}
+html[data-subject="math"] .active-interface :is(.subject-picker select,.nav-item.active strong,.dse-countdown strong,.dse-goal-value,.workspace-breadcrumb strong,.focus-readout,.library-icon svg,.timer-open:hover,.math-library-arrow) {color:var(--math-accent)!important}
+html[data-subject="math"] .sidebar-collapsed .subject-picker select {color:transparent!important}
+html[data-subject="math"] .active-interface :is(.nav-dot,.active-nav-trail) {background:var(--math-accent)!important;box-shadow:none!important}
+html[data-subject="math"] .active-interface :is(.home-view h1,.math-library-label strong,.focus-view h1) {color:var(--math-ink)!important}
+html[data-subject="math"] .active-interface :is(.focus-progress,.focus-countdown-progress) {stroke:var(--math-accent)!important}
+html[data-subject="math"] .active-interface :is(.focus-track,.focus-countdown-track) {stroke:var(--math-line)!important}
+html[data-subject="math"] .active-interface .study-dashboard .continue-study {
+  background:radial-gradient(ellipse at 68% 135%,#32a878,transparent 58%),linear-gradient(112deg,#0a6048,#10805d 65%,#0b7254)!important;
+  box-shadow:0 10px 28px #082e2210!important;
+}
+html[data-subject="math"] .continue-study::before,html[data-subject="math"] .continue-study::after {display:none}
+html[data-subject="math"] .continue-study p {color:#daf3e5!important}
+.home-view .continue-study svg.math-plot {position:absolute;width:auto;max-width:none;z-index:-1;pointer-events:none;height:128%;top:-14%;left:56%;transform:translateX(-50%);color:#92e5b9;opacity:.78;mask-image:linear-gradient(90deg,transparent,#000 22% 78%,transparent)}
+.math-start {color:var(--math-brand)}
+.math-start:hover {background:#dff8ea}
+html[data-subject="math"] .home-view .math-library-card:hover {box-shadow:inset 0 0 0 1px var(--math-ring)!important}
+html[data-subject="math"] .tour-highlight-edge {stroke:var(--math-ring)}
+html[data-subject="math"] .tour-mask-shade {fill:#041c15a6}
+html[data-subject="math"] .tour-panel {background:var(--math-surface);color:var(--math-ink)}
+html[data-subject="math"] .tour-panel .tour-start {background:var(--math-action)!important;color:white!important}
+.math-heading .math-signature {display:none}
+@media(max-width:780px){
+  body .active-interface .topbar .math-heading:after {content:none}
+  body .active-interface .topbar .math-heading .math-signature {display:block;width:120px;max-width:100%;height:auto}
+  .home-view .continue-study svg.math-plot {left:92%;opacity:.53;width:102%;height:auto;top:50%;transform:translate(-50%,-50%)}
+}
+
+html[data-subject="math"] .active-interface .nav-list .nav-item.active {border-color:var(--math-line)!important;box-shadow:none!important}
+html[data-subject="math"] .active-interface .skip-link {color:var(--math-accent)}
+html[data-subject="math"] .active-interface .study-dashboard .continue-study h2 {color:#fff!important}
+html[data-subject="math"] .active-interface .sidebar .math-signature {width:100%;max-width:164px}
+html[data-subject="math"] .sidebar-collapsed .sidebar .math-signature {width:34px}
+html[data-subject="math"] .active-interface .math-heading:after {content:none!important}

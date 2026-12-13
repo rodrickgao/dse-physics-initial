@@ -30,11 +30,6 @@ body .active-interface .home-view .library-card{min-height:104px!important;paddi
 body .active-interface .home-view .library-detail{color:var(--studio-muted)!important}
 body .active-interface .home-view .student-learning-guide{padding:20px 24px!important}
 body .active-interface .home-view h2 small{color:var(--studio-blue);margin-inline:6px}
-.studio-books summary{height:100%;list-style:none}
-.studio-books[open] summary{height:auto}
-.studio-books[open] svg.math-library-arrow{rotate:90deg}
-.studio-books>div{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:8px}
-.studio-books>div a{display:flex;gap:6px;align-items:center;background:var(--studio-panel);color:var(--studio-blue);font-size:13px;border-radius:10px;padding:12px}
 .studio-kicker{display:block;color:var(--studio-blue);font-size:14px;font-weight:650;margin-block:16px 8px}
 .studio-year{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:14px;margin-bottom:12px}
 .studio-year select,.studio-filter{background:var(--studio-panel);border:1px solid var(--studio-line);padding:9px;border-radius:12px;min-width:0;max-width:100%;color:var(--studio-ink)}
@@ -53,7 +48,7 @@ body .active-interface .mistakes-view .mistake-row{box-shadow:none!important;bor
 @keyframes studio-in{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
 @keyframes studio-pop{0%{scale:.82}55%{scale:1.15}100%{scale:1}}
 @media(prefers-reduced-motion:no-preference){
- .studio-tip,.studio-books[open]>div,.studio-print[open] section,.active-interface :is(.question-card,.official-content,.worked-solution,.global-question-results,.bank-search-result,.is-open .paper-navigator){animation:studio-in .24s var(--ease-studio) both}
+ .studio-tip,.studio-print[open] section,.active-interface :is(.question-card,.official-content,.worked-solution,.global-question-results,.bank-search-result,.is-open .paper-navigator){animation:studio-in .24s var(--ease-studio) both}
  .active-interface .question-mark[aria-pressed=true] svg{animation:studio-pop .32s var(--ease-studio)}
  .active-interface :is(button,.library-card,.active-nav-trail){transition:background-color .2s,color .2s,box-shadow .24s,translate .22s var(--ease-studio),transform .2s var(--ease-studio),scale .16s}
  .active-interface,.active-interface :is(.sidebar,.topbar,.question-card){transition:background-color .25s,color .25s}
@@ -151,8 +146,5 @@ body .active-interface dialog.paper-navigator .question-chip-grid button{min-hei
 .sidebar-collapsed .subject-picker svg:first-child{left:50%;transform:translateX(-50%)}
 .sidebar-collapsed .subject-picker svg:last-child{display:none}
 body .active-interface .mobile-nav[data-math=true]{grid-template-columns:repeat(4,1fr)!important}
-.math-start{display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;padding:12px 22px;min-height:44px;background:white;color:#163d76;border-radius:99px;text-decoration:none;font-weight:650}
-.math-start:hover{background:#e8f1ff}
-.studio-books summary::-webkit-details-marker{display:none}
-@media(min-width:1000px){.studio-books>div{grid-template-columns:repeat(3,1fr)}}
+.math-start{display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;padding:12px 22px;min-height:44px;background:white;border-radius:99px;text-decoration:none;font-weight:650}
 body .active-interface .topbar .tour-help{width:44px!important;height:44px!important;border-radius:12px!important}

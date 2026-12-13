@@ -19,8 +19,7 @@ export const coreSteps=[
 const intro=(id,target,title,body,permission='signed-in')=>step(id,target,title,body,['了解后点击「下一步」。','Click “Next” when ready.'],{permission});
 export const pageTours={
   math: [
-    guideStep('books','math-books',["查看课本", "Browse textbooks"],["点击「课本自学资源」，展开目录。", "Select Textbook self-study resources to see all volumes."],{mode:'action',complete:'details[open] [data-tour="math-books"]'}),
-    guideStep('volume','math-volume',["下载课本", "Download a textbook"],["点击册号即可下载对应的 PDF。", "Select a volume to download its PDF."],{interactive:false}),
+    guideStep('books','math-books',['课本自学资源','Textbook resources'],['点击后在新标签页打开 GitHub。','Open the textbooks on GitHub in a new tab.'],{interactive:true}),
     guideStep('math-paper','math-paper',["打开数学真题", "Open maths papers"],["点击「进入真题」，按年份选卷。", "Select Open past papers to browse by year."],{mode:'action'})
   ],
   "home": [

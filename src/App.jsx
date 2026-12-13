@@ -176,6 +176,23 @@ export function App() {
   const clearPaperTarget = useCallback(() => setPaperTarget(""), []);
   const clearKnowledgeTarget = useCallback(() => setKnowledgeTarget(null), []);
   const math = !isSupervision && (page === 'math' || (['focus','support','membership'].includes(page) && location.hash.endsWith('?subject=math')));
+  useEffect(() => {
+    if (!math || !user) return;
+    const root = document.documentElement;
+    const icon = document.querySelector('link[rel="icon"]');
+    const theme = document.querySelector('meta[name="theme-color"]');
+    const previous = {icon:icon.href, color:theme.content, title:document.title};
+    root.dataset.subject = 'math';
+    icon.href = '/math-icon.svg';
+    theme.content = '#0b7254';
+    document.title = language === 'eng' ? 'DDMath · DSE Mathematics' : '高多多数学 · DSE 数学';
+    return () => {
+      delete root.dataset.subject;
+      icon.href = previous.icon;
+      theme.content = previous.color;
+      document.title = previous.title;
+    };
+  }, [math, language, user?.id]);
   const navigationPage = ['papers', 'exercises', 'examples'].includes(page) ? 'bank' : page;
   const supportControl = user && !isSupervision && <button className="top-support" type="button" onClick={()=>navigate('support')} aria-label={language==='eng'?'Technical support':'技术支持'} title={language==='eng'?'Technical support':'技术支持'}><CircleHelp aria-hidden="true" strokeWidth={1.75}/></button>;
   const withLanguage = content => <>{supportControl}<LanguageSwitch language={language} setLanguage={setLanguage}/>{content}</>;

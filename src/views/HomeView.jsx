@@ -11,6 +11,20 @@ export function MathHome({ language }) {
     <section className="welcome-row"><h1>{en ? 'Mathematics' : '数学'}</h1></section>
     <div className="study-dashboard">
       <section className="continue-study">
+        <svg className="math-plot" viewBox="0 0 480 180" aria-hidden="true">
+          <defs>
+            <pattern id="math-grid" width="30" height="30" patternUnits="userSpaceOnUse">
+              <path d="M30 0H0V30" fill="none" stroke="currentColor" opacity=".23"/>
+            </pattern>
+          </defs>
+          <rect width="480" height="180" fill="url(#math-grid)"/>
+          <g fill="none" stroke="currentColor">
+            <path opacity=".36" d="M0 90H480M240 0V180"/>
+            <path opacity=".75" strokeWidth="2" d="M60 -90Q240 390 420 -90"/>
+            <path opacity=".62" strokeWidth="1.5" d="M0 180L480 0"/>
+          </g>
+          <g fill="currentColor"><circle cx="150" cy="90" r="4"/><circle cx="330" cy="90" r="4"/><circle cx="240" cy="150" r="4"/></g>
+        </svg>
         <div>
           <h2>{en ? 'DSE past papers' : 'DSE 数学真题'}</h2>
           <p>{en ? 'Practise by year and paper' : '按年份和试卷练习'}</p>
@@ -19,14 +33,14 @@ export function MathHome({ language }) {
           {en ? 'Open past papers' : '进入真题'} <ArrowRight size={18}/>
         </a>
       </section>
-      <details className="studio-books"><summary data-tour="math-books" className="library-card math-library-card">
+      <a href={mathTextbooksUrl} target="_blank" rel="noopener noreferrer" data-tour="math-books" className="library-card math-library-card">
         <span className="library-icon"><BookOpen aria-hidden="true" strokeWidth={1.7}/></span>
         <span className="math-library-label">
           <strong>{en ? 'Textbook self-study resources' : '课本自学资源'}</strong>
-          <span className="library-detail">{en ? 'Six book volumes · PDF' : '4A 至 6B · 六册 PDF'}</span>
+          <span className="library-detail">{en ? '4A–6B · View on GitHub' : '4A 至 6B · 前往 GitHub'}</span>
         </span>
-        <ArrowRight className="math-library-arrow" aria-hidden="true" strokeWidth={1.7}/>
-      </summary><div>{[369,360,449,390,307,399].map((size,i)=>{const book=['4A','4B','5A','5B','6A','6B'][i];return <a data-tour={i===0?"math-volume":undefined} key={book} href={mathTextbooksUrl+'/releases/latest/download/'+book+'.pdf'}>{book} · {size} MB <ExternalLink size={14}/></a>})}</div></details>
+        <ExternalLink className="math-library-arrow" aria-hidden="true" strokeWidth={1.7}/>
+      </a>
     </div>
   </div>;
 }
