@@ -49,10 +49,13 @@ test('home topics require viewing, persist by account, and return only for new r
  }finally{await f.close();}
 });
 
-test('weak-topic tutorials use home, keep step eight read-only and omit exercise recommendations',()=>{
+test('the hands-on tour opens the linked paper and waits for its solution',()=>{
  const eight=coreSteps[7],nine=coreSteps[8];
- assert.deepEqual(eight.route,['home']);assert.equal(eight.interactive,false);
- assert.deepEqual(nine.route,['home']);assert.deepEqual(nine.advanceOnNavigate,['textbook']);
+ assert.deepEqual(eight.route,['textbook','',{knowledge:2}]);
+ assert.equal(eight.target,'knowledge-question-2');
+ assert.deepEqual(nine.route,['papers','2015|paper-1b|1']);
+ assert.equal(nine.mode,'action');
+ assert.equal(nine.complete,'[data-tour="paper-answer"]');
  assert.doesNotMatch(JSON.stringify([eight,nine]),/推荐题|recommended|textbook exercises/i);
  assert.ok(pageTours.mistakes.every(s=>!JSON.stringify(s.target).includes('knowledge-profile')));
 });

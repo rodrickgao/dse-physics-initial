@@ -3,20 +3,26 @@ import { MEMBERSHIP_ENABLED } from './access-policy.js';
 // Only browsing routes are prepared. Tutorials never invoke mutations or payments.
 const t=(zh,en)=>({chn:zh,eng:en});
 const step=(id,target,title,body,instruction,extra={})=>({id,target,title:t(...title),body:t(...body),instruction:t(...instruction),permission:'signed-in',mode:'intro',...extra});
+const guideStep=(id,target,title,instruction,extra)=>step(id,target,title,['',''],instruction,extra);
 export const coreSteps=[
- step('open','example-chapter-101',["打开例题", "Open an example"],["用必修一体验做题、错题复习和知识点关联。", "Try questions, mistake review and knowledge links in Compulsory 1."],['点击 101 章，打开例题 1。','Click chapter 101 to open Example 1.'],{mode:'action',route:['examples','',{book:'compulsory-1'}],complete:'[data-tour="example-state"][data-ready="true"][data-question="ex-101-1"]'}),
- step('solution','example-solution',["查看解答", "Check the solution"],["先读题思考，再核对解答。", "Think through the question, then check the solution."],['点击「查看解答」。','Click “Show solution”.'],{mode:'action',route:['examples','ex-101-1'],complete:'[data-tour="example-state"][data-ready="true"][data-question="ex-101-1"][data-answer="true"]'}),
- step('mastered','mark-mastered',["标记已掌握", "Mark as mastered"],["会做的题用钩标记。标记会保存，之后可修改。", "Tick questions you understand. Marks are saved and can be changed."],['点击钩，标记已掌握。','Click the tick to mark it mastered.'],{mode:'action',route:['examples','ex-101-1'],complete:'[data-tour="example-state"][data-question="ex-101-1"] [data-tour="mark-mastered"][aria-pressed="true"]:not(:disabled)'}),
- step('mark','mark-mistake',["加入错题库", "Save a mistake"],["星号保存错题，并替换已掌握状态。", "The star saves a mistake and replaces mastery."],['点击星号，保存成功后进入错题库。','Click the star. After saving, we will open your mistake book.'],{mode:'action',route:['examples','ex-101-1'],complete:'[data-tour="example-state"][data-question="ex-101-1"] [data-tour="mark-mistake"][aria-pressed="true"]:not(:disabled)'}),
- step('mistake-review','tour-mistake-open',["复习错题", "Review a mistake"],["错题可重做、导出，或标为已掌握。", "Revisit, export or mark saved mistakes as mastered."],['点击这道题的「打开」。','Click “Open” on this question.'],{mode:'action',route:['mistakes'],complete:'[data-tour="example-state"][data-ready="true"][data-question="ex-101-1"]'}),
- step('question-knowledge','question-knowledge',["题目关联知识点", "Question to knowledge"],["查看本题相关概念。必修一关联免费开放。", "Review related concepts. Compulsory 1 links are free."],['点击关联知识点，打开知识卡。','Click the related knowledge point to open its card.'],{mode:'action',route:['examples','ex-101-1'],complete:'[data-tour="knowledge-card"][data-study-knowledge-card="2"]'}),
- step('knowledge-question','knowledge-question-2',["知识点关联题目", "Knowledge to questions"],["用关联题目练习刚学的概念。", "Practise the concept with linked questions."],['点击任一道关联题目。','Click a related question.'],{mode:'action',route:['textbook','',{knowledge:2}],complete:'[data-tour="example-state"][data-ready="true"][data-question]:not([data-question=""]), [data-tour="paper-solution"], [data-tour="exercise-ready"]'}),
- step('analysis-open','knowledge-profile',["薄弱知识点", "Topics to review"],["主页显示最薄弱的 3 个知识点，展开可查看全部。", "Home shows your three weakest topics. Expand to see all."],['点击「下一步」。','Click “Next”.'],{route:['home'],interactive:false}),
- step('analysis-report','knowledge-profile',["选择复习内容", "Choose what to review"],["打开知识点查看后，回到主页可点击叉号隐藏。再次做错相关题目时会重新显示。", "After reading a topic, return home and use the cross to hide it. A new related mistake brings it back."],['也可点击「下一步」。','You can also click “Next”.'],{route:['home'],advanceOnNavigate:['textbook']}),
- step('replay','tour-help',["随时重看", "Replay anytime"],["顶部「使用教程」可重看。示范题已保存到错题库，复习后可标为已掌握。", "Replay from User guide at the top. Your saved example can be marked mastered after review."],['点击「下一步」，结束教程。','Click “Next” to finish the guide.'])
+ guideStep('open','example-chapter-101',["打开例题", "Open an example"],["点击第 101 章，打开例题 1。", "Select Chapter 101 to open Example 1."],{mode:'action',route:['examples','',{book:'compulsory-1'}],complete:'[data-tour="example-state"][data-ready="true"][data-question="ex-101-1"]'}),
+ guideStep('solution','example-solution',["查看解答", "Show solution"],["点击「查看解答」，展开解题步骤。", "Select Show solution to see the steps."],{mode:'action',route:['examples','ex-101-1'],complete:'[data-tour="example-state"][data-ready="true"][data-question="ex-101-1"][data-answer="true"]'}),
+ guideStep('check-answer','example-solution',['收起解答','Hide solution'],['点击「收起解答」，返回题目。','Select Hide solution to return to the question.'],{mode:'action',route:['examples','ex-101-1'],complete:'[data-tour="example-state"][data-ready="true"][data-question="ex-101-1"][data-answer="false"]'}),
+ guideStep('mastered','mark-mastered',["标为已掌握", "Mark as mastered"],["点击 ✓，标记已掌握。", "Select ✓ to mark this question as mastered."],{mode:'action',route:['examples','ex-101-1'],complete:'[data-tour="example-state"][data-question="ex-101-1"] [data-tour="mark-mastered"][aria-pressed="true"]:not(:disabled)'}),
+ guideStep('mark','mark-mistake',["加入错题库", "Save a mistake"],["点击 ☆，将已掌握改为错题。", "Select ☆ to move this question from Mastered to Mistakes."],{mode:'action',route:['examples','ex-101-1'],complete:'[data-tour="example-state"][data-question="ex-101-1"] [data-tour="mark-mistake"][aria-pressed="true"]:not(:disabled)'}),
+ guideStep('mistake-review','tour-mistake-open',["复习错题", "Review a mistake"],["点击「打开」，重做这道题。", "Select Open to try the question again."],{mode:'action',route:['mistakes'],complete:'[data-tour="example-state"][data-ready="true"][data-question="ex-101-1"]'}),
+ guideStep('question-knowledge','question-knowledge',["查看关联知识点", "View related knowledge"],["点击知识点名称，打开知识卡。", "Select the topic name to open its card."],{mode:'action',route:['examples','ex-101-1'],complete:'[data-tour="knowledge-card"][data-study-knowledge-card="2"]'}),
+ guideStep('knowledge-question','knowledge-question-2',["打开关联真题", "Open a related question"],["点击「2015 · 1B · Q1」，打开真题。", "Select 2015 · 1B · Q1 to open the question."],{mode:'action',route:['textbook','',{knowledge:2}],complete:'[data-tour="example-state"][data-ready="true"][data-question]:not([data-question=""]), [data-tour="paper-solution"], [data-tour="exercise-ready"]'}),
+ guideStep('paper-check','paper-solution',["查看评分参考", "View the marking scheme"],["点击「查看解答」，展开评分参考。", "Select Show solution to see the marking scheme."],{mode:'action',route:['papers','2015|paper-1b|1'],complete:'[data-tour="paper-answer"]'}),
+ guideStep('paper-answer','paper-answer',["评分参考", "Marking scheme"],["在这里查看各小题的评分要点。", "Check the marking points for each part here."],{interactive:false})
 ];
 const intro=(id,target,title,body,permission='signed-in')=>step(id,target,title,body,['了解后点击「下一步」。','Click “Next” when ready.'],{permission});
 export const pageTours={
+  math: [
+    guideStep('books','math-books',["查看课本", "Browse textbooks"],["点击「课本自学资源」，展开目录。", "Select Textbook self-study resources to see all volumes."],{mode:'action',complete:'details[open] [data-tour="math-books"]'}),
+    guideStep('volume','math-volume',["下载课本", "Download a textbook"],["点击册号即可下载对应的 PDF。", "Select a volume to download its PDF."],{interactive:false}),
+    guideStep('math-paper','math-paper',["打开数学真题", "Open maths papers"],["点击「进入真题」，按年份选卷。", "Select Open past papers to browse by year."],{mode:'action'})
+  ],
   "home": [
     {
       "id": "dashboard",
@@ -596,6 +602,4 @@ if (!MEMBERSHIP_ENABLED) {
   };
   clean(pageTours);
   clean(coreSteps);
-  const linked = coreSteps.find(step=>step.id==='question-knowledge');
-  linked.body = {chn:'查看本题相关概念。',eng:'Review related concepts.'};
 }

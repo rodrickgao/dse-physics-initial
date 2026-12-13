@@ -12,7 +12,7 @@ export function QuestionMarks({ language, questionKey, mastered, mistakes, savin
     {saved && <span className="supervised-mark"><Star aria-hidden="true"/>{mistake}</span>}
   </>;
   return <>
-    <Button data-tour="mark-mastered" data-mark-kind="mastered" className="question-mark" size="icon" variant="outline" disabled={saving} aria-label={mastery} title={mastery} aria-pressed={done} onClick={() => setProgress([questionKey], done ? 'clear' : 'mastered')}><Check aria-hidden="true"/></Button>
-    <Button data-tour="mark-mistake" data-mark-kind="mistake" className="question-mark" size="icon" variant="outline" disabled={saving} aria-label={mistake} title={mistake} aria-pressed={saved} onClick={() => setMistake(questionKey, !saved)}><Star aria-hidden="true" className={saved ? 'fill-current' : ''}/></Button>
+    <Button data-tour="mark-mastered" data-mark-kind="mastered" className="question-mark" size="icon" variant="outline" disabled={saving} aria-label={mastery} title={mastery} aria-pressed={done} onClick={() => setProgress([questionKey], done ? 'clear' : 'mastered')}><Check aria-hidden="true"/><span>{mastery}</span></Button>
+    <Button data-tour="mark-mistake" data-mark-kind="mistake" className="question-mark" size="icon" variant="outline" disabled={saving} aria-label={mistake} title={mistake} aria-pressed={saved} onClick={() => setMistake(questionKey, !saved)}><Star aria-hidden="true" className={saved ? 'fill-current' : ''}/><span>{mistake}</span></Button>
   </>;
 }

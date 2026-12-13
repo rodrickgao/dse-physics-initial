@@ -27,7 +27,7 @@ export function HomeWeakTopics({language,revision,openKnowledge}) {
  const contentRef=useRef(null);
  useContentMotion(contentRef,expanded,'',{ready:Boolean(currentData)});
  return <section data-tour="knowledge-profile" className="qdna-profile student-learning-guide">
-  <h2>{en?'Topics to review':'薄弱知识点'}</h2>
+  <h2>{en?'Topics to review':'薄弱知识点'} {currentData&&<small>{points.length}</small>}</h2>
   {error&&<p role="alert">{error} <button onClick={()=>setRetry(v=>v+1)} disabled={busy!==null}>{en?'Retry':'重试'}</button></p>}
   {!currentData?!error&&<p role="status">{en?'Loading…':'正在加载…'}</p>:points.length?<>
    <div ref={contentRef} id={listId} className="student-weak-points">{shown.map(p=><div className="home-weak-topic" data-review-topic={p.knowledge_id} key={p.topic_key}>

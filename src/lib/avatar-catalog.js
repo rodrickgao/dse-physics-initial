@@ -14,4 +14,4 @@ export const POSES = [{ id: 'wave', name: '招手' }, { id: 'think', name: '思�
 export const AVATARS = PHYSICISTS.flatMap(person => POSES.map(pose => ({ id: `${person.id}-${pose.id}`, person: person.id, name: `${person.name} · ${pose.name}`, url: `/assets/avatars/${person.id}-${pose.id}.webp` })));
 export const AVATAR_IDS = new Set(AVATARS.map(a => a.id));
 export const GRADES = ['中四', '中五', '中六'];
-export const TARGETS = ['5', '5*', '5**'];
+export const TARGETS = ['1','2','3','4','5', '5*', '5**'];

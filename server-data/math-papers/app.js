@@ -1,25 +1,30 @@
 'use strict';
 
 const bank = window.mathPapers;
+try {
+  const theme=localStorage.getItem('dse-physics-theme-v1');
+  document.documentElement.classList.toggle('dark',theme?theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches);
+} catch {}
+
 const bankYears = [...new Set(bank.map(paper => paper.year))]
   .sort((a, b) => (Number(b) || 0) - (Number(a) || 0));
 const words = {
   zh: {
-    brand: 'DSE 數學真題庫', home: '返回首頁', textbookResources: '課本自學資源',
-    year: '年份', paper: '試卷', nav: '試卷及題號', language: '試卷語言',
-    showDirectory: '打開', hideDirectory: '收起', pickQuestion: '選擇題目',
-    paperNames: {P1: '卷一', P2: '卷二'}, sample: '樣本試卷', practice: '練習卷',
-    A: '甲部', A1: '甲部（1）', A2: '甲部（2）', B: '乙部', all: '題號',
-    question: n => `第 ${n} 題`, page: n => `第 ${n} 頁`,
-    previous: '上一題', next: '下一題',
-    showAnswer: '查看解答', hideAnswer: '收起解答', unavailable: '暫無解答',
-    officialKey: '官方答案', referenceKey: '參考答案', otherLanguage: '（英文卷）',
-    provisionalKey: '練習卷暫定答案'
+    brand: 'DSE 数学真题库', home: '返回首页', textbookResources: '课本自学资源',
+    year: '年份', paper: '试卷', nav: '试卷及题号', language: '试卷语言',
+    showDirectory: '选择试卷及题目', hideDirectory: '收起', pickQuestion: '选择题目',
+    paperNames: {P1: '卷一', P2: '卷二'}, sample: '样本试卷', practice: '练习卷',
+    A: '甲部', A1: '甲部（1）', A2: '甲部（2）', B: '乙部', all: '题号',
+    question: n => `第 ${n} 题`, page: n => `第 ${n} 页`,
+    previous: '上一题', next: '下一题',
+    showAnswer: '查看解答', hideAnswer: '收起解答', unavailable: '暂无解答',
+    officialKey: '官方答案', referenceKey: '参考答案', otherLanguage: '（英文卷）',
+    provisionalKey: '练习卷暂定答案'
   },
   en: {
     brand: 'DSE Mathematics', home: 'Back to home', textbookResources: 'Textbook self-study resources',
     year: 'Year', paper: 'Paper', nav: 'Papers and questions', language: 'Paper language',
-    showDirectory: 'Open', hideDirectory: 'Collapse', pickQuestion: 'Choose question',
+    showDirectory: 'Choose paper and question', hideDirectory: 'Collapse', pickQuestion: 'Choose question',
     paperNames: {P1: 'Paper 1', P2: 'Paper 2'}, sample: 'Sample paper', practice: 'Practice paper',
     A: 'Section A', A1: 'Section A(1)', A2: 'Section A(2)', B: 'Section B', all: 'Questions',
     question: n => `Question ${n}`, page: n => `Page ${n}`,
@@ -32,6 +37,7 @@ const words = {
 
 const get = id => document.getElementById(id);
 const mobileDirectory = window.matchMedia('(max-width: 820px)');
+let keepAnswer = false;
 const directoryPreference = 'dse-math-directory-collapsed';
 let directoryCollapsed = false;
 let pickerOpen = false;
@@ -88,8 +94,19 @@ function selector(element, options, chosen) {
   element.value = chosen;
 }
 
+const sheet=get('math-sheet');
+get('sheet-close').onclick=()=>sheet.close();
+sheet.onclose=()=>{pickerOpen=false;updateDirectory()};
 function updateDirectory() {
   const t = words[current.locale];
+  const showSheet=mobileDirectory.matches&&pickerOpen;
+  get('sheet-title').textContent=t.pickQuestion;
+  get('sheet-close').setAttribute('aria-label',current.locale==='en'?'Close':'关闭');
+  if(showSheet&&!sheet.open){
+    sheet.append(get('paper-nav'));sheet.showModal();
+  }else if(!showSheet&&sheet.contains(get('paper-nav'))){
+    get('mobile-picker').after(get('paper-nav'));sheet.close();
+  }
   get('paper-nav').hidden = mobileDirectory.matches ? !pickerOpen : directoryCollapsed;
   get('workspace').classList.toggle('directory-collapsed', !mobileDirectory.matches && directoryCollapsed);
   get('directory-toggle').setAttribute('aria-expanded', String(!directoryCollapsed));
@@ -128,6 +145,7 @@ function render() {
   get('reader').setAttribute('aria-label', t.question(item.number));
   get('home').setAttribute('aria-label', t.home);
   get('home').title = t.home;
+  get('home').setAttribute('data-subject',locale==='en'?'Home':'首页');
   get('language').querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', button.value === locale));
   selector(get('year'), bankYears.map(entry => [
     entry, (t[entry] || entry) + (years.includes(entry) ? '' : t.otherLanguage)
@@ -153,7 +171,7 @@ function render() {
   const header = node('div', 'reader-header');
   const questionTitle = node('h1', '', title);
   questionTitle.tabIndex = -1;
-  header.append(questionTitle);
+  header.append(node('p','paper-caption',(t[year] || year)+' · '+t.paperNames[paper.paper]),questionTitle);
   const body = node('div', 'reader-body');
   const transcription = window.mathTextBank?.papers[`${paperLocale}-${year}-${paper.paper}`]?.[item.number];
   const choiceKey = paper.paper === 'P2' ? window.mathTextBank?.keys[year]?.[item.number - 1] : undefined;
@@ -194,6 +212,8 @@ function render() {
     toggle.setAttribute('aria-expanded', String(!answer.hidden));
     toggle.textContent = answer.hidden ? t.showAnswer : t.hideAnswer;
   });
+  if (keepAnswer && hasAnswer) toggle.click();
+  keepAnswer = false;
   body.append(toggle, answer);
   const pager = node('div', 'pager');
   for (const [direction, name] of [[-1, t.previous], [1, t.next]]) {
@@ -202,6 +222,8 @@ function render() {
   }
   card.append(header, body, pager);
   get('reader').replaceChildren(card);
+  const tip=get('math-tip');
+  if(tip)tip.querySelector('span').textContent=locale==='en'?'Choose a year, paper and question in the directory. Switch language without closing your answer.':'在目录中选择年份、试卷和题号。切换语言时，已展开的解答会保留。';
 }
 
 mobileDirectory.addEventListener('change', updateDirectory);
@@ -227,6 +249,8 @@ get('year').addEventListener('change', event => {
 get('paper').addEventListener('change', event => { location.hash = address(current.locale, current.year, event.target.value); });
 get('language').addEventListener('click', event => {
   if (!event.target.value || current.locale === event.target.value) return;
+  try {localStorage.setItem('dse-physics-language-v1',event.target.value==='en'?'eng':'chn')}catch{}
+  keepAnswer = !!document.querySelector('.answer-toggle[aria-expanded=true]');
   location.hash = address(event.target.value, current.year, current.paper, current.item);
 });
 document.addEventListener('click', event => {
@@ -248,4 +272,17 @@ window.addEventListener('hashchange', () => {
   }
   jumpToQuestion = false;
 });
+try {
+ if(!localStorage.getItem('studio-math-tip')){
+   const tip=node('aside','math-hint');
+   tip.id='math-tip';
+   const dismiss=node('button','', '×');
+   dismiss.setAttribute('aria-label','关闭 / Close');
+   dismiss.onclick=()=>tip.remove();
+   tip.append(node('span',''),dismiss);
+   document.body.append(tip);
+   localStorage.setItem('studio-math-tip','1');
+   setTimeout(()=>tip.remove(),6500);
+ }
+}catch{}
 render();

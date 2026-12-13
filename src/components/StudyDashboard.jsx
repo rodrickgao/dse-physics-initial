@@ -12,13 +12,13 @@ export function StudyDashboard({ userId, language, lastQuestion, mistakes, maste
     <section className="continue-study">
       <div>
         <h2>{last?.key ? (en ? 'Continue learning' : '继续上次学习') : (en ? 'Start learning' : '开始学习')}</h2>
-        {last?.key && <p>{questionLabelFromKey(last.key)}</p>}
+        <p>{en?'Physics':'物理'} · {last?.key ? questionLabelFromKey(last.key) : (en?'Choose a paper or practise by chapter':'按年份选真题，或按章节练习')}</p>
       </div>
       <button onClick={() => last?.key ? openQuestion(last.key) : navigate('bank')}>
         {last?.key ? (en ? 'Continue' : '继续学习') : (en ? 'Open question bank' : '进入题库')}
       </button>
     </section>
-    {children}
     <HomeWeakTopics key={userId} language={language} revision={revision} openKnowledge={openKnowledge}/>
+    {children}
   </div>;
 }

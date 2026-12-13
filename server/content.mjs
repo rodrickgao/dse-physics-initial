@@ -201,8 +201,11 @@ export function createContent({ db, clock, membership, membershipEnabled = MEMBE
         const query=url.searchParams.get('q')||'';if(query.length>200)fail(400,'搜索内容过长。');
         const size=integer(url,'limit',30,50), offset=integer(url,'offset',0,10000);if(size<1)fail(400,'无效分页。');
         const source=url.searchParams.get('source')||'all';if(!['all','past-paper','textbook','examples','knowledge'].includes(source))fail(400,'无效题目类型。');
-        const ranked=query.trim()?rankQuestionEntries(indexes[lang].filter(r=>source==='all'||r.entry.source===source),query):[];
-        return send({results:ranked.slice(offset,offset+size).map(publicRow),total:ranked.length,hasMore:offset+size<ranked.length});
+        const matches=query.trim()?rankQuestionEntries(indexes[lang],query):[];
+        const counts={all:matches.length,'past-paper':0,textbook:0,examples:0,knowledge:0};
+        for(const entry of matches) counts[entry.source]=(counts[entry.source]||0)+1;
+        const ranked=source==='all'?matches:matches.filter(entry=>entry.source===source);
+        return send({counts,results:ranked.slice(offset,offset+size).map(publicRow),total:ranked.length,hasMore:offset+size<ranked.length});
       }
       if(route==='links') {
         validate(url,['language','id']);const id=url.searchParams.get('id');if(!trialQuestion(id))requirePremium(user);limit(req,res,reader,'links');if(!questions.has(id))fail(404,'找不到题目。');return send({...links(id,user),linksAvailable:true});

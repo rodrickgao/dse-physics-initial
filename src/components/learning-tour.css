@@ -58,3 +58,12 @@ html[data-tour-active] [data-tour-spotlight]:focus-visible { outline:none!import
 @media(prefers-reduced-motion:reduce) {
   .learning-tour * { animation:none!important;transition:none!important; }
 }
+
+.tour-panel:is([data-tour-step="menu"],[data-tour-step="welcome"]) header {position:absolute;top:10px;right:10px}
+.tour-panel:is([data-tour-step="menu"],[data-tour-step="welcome"]) h2 {margin:0 40px 4px 0}
+.tour-panel footer .tour-start {width:100%}
+.tour-panel footer .tour-skip {
+  width:100%;background:transparent;border:0;color:#666c76;cursor:pointer;font-weight:400;
+}
+.dark .tour-panel footer .tour-skip {color:#b4bac4}
+.tour-panel footer .tour-skip:hover {text-decoration:underline}

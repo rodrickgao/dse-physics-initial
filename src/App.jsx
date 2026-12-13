@@ -157,7 +157,7 @@ export function App() {
   const dataReady = Boolean(window.DSE_SITE_DATA && window.DSE_TEXTBOOK_DATA && window.DSE_STATISTICS);
   const pageMotion = useRef(null);
   useContentMotion(pageMotion, `${editingProfile ? 'profile' : page}:${language}`, '', { initial: true, ready: Boolean(authReady && user?.profileComplete && dataReady) });
-  const navigate = useCallback((next, question = '', options = {}) => { if (isSupervision && !studentViewPages.has(next)) return; setEditingProfile(false); if(next==='textbook'&&options.knowledge)setKnowledgeTarget(Number(options.knowledge)); if (!isSupervision && next === 'ask' && readRoute(location.hash).page !== 'ask') setAskTarget(currentTeacherContext(readRoute(location.hash).page)); setPage(next); if (["exercises", "examples"].includes(next)) {setExerciseTarget(question);setExerciseBook(options.book || '');} if (next !== "papers") setPaperQuery(""); if (next === 'papers') { setPaperTarget(question); if (!question) setPaperDirectoryVersion(v => v + 1); } const hash = pageHash(next, question, options); if (location.hash !== hash) history.pushState({ page: next }, "", hash); if (!question) window.scrollTo({ top: 0, behavior: "instant" }); }, []);
+  const navigate = useCallback((next, question = '', options = {}) => { if (isSupervision && !studentViewPages.has(next)) return; setEditingProfile(false); if(next==='textbook'&&options.knowledge)setKnowledgeTarget(Number(options.knowledge)); if (!isSupervision && next === 'ask' && readRoute(location.hash).page !== 'ask') setAskTarget(currentTeacherContext(readRoute(location.hash).page)); setPage(next); if(next==="bank")setBankQuery(""); if (["exercises", "examples"].includes(next)) {setExerciseTarget(question);setExerciseBook(options.book || '');} if (next !== "papers") setPaperQuery(""); if (next === 'papers') { setPaperTarget(question); if (!question) setPaperDirectoryVersion(v => v + 1); } const keepMath = ['focus','support','membership'].includes(next) && (location.hash === '#math' || location.hash.endsWith('?subject=math')); const hash = pageHash(next, question, options) + (keepMath ? '?subject=math' : ''); if (location.hash !== hash) history.pushState({ page: next }, "", hash); if (!question) window.scrollTo({ top: 0, behavior: "instant" }); }, []);
   useEffect(() => { const handler = () => { const route = activeRoute(location.hash); setEditingProfile(false); setPage(route.page); if (route.page === "ask") setAskTarget(null); if(route.page === "textbook") setKnowledgeTarget(Number(new URLSearchParams(location.hash.split("?")[1]).get("knowledge")) || null); if (["exercises", "examples"].includes(route.page)) {setExerciseTarget(route.question);setExerciseBook(exerciseBookFromHash(location.hash));} if (route.page === 'papers') { setPaperTarget(route.question || ''); if (!route.question) setPaperDirectoryVersion(v => v + 1); } }; addEventListener("popstate", handler); addEventListener('hashchange', handler); return () => { removeEventListener("popstate", handler); removeEventListener('hashchange', handler); }; }, []);
   useEffect(() => { try { if (!isSupervision) localStorage.setItem("dse-physics-language-v1", language); } catch { /* Reading remains available in private browsers. */ } document.documentElement.lang = language === "eng" ? "en" : "zh-CN"; }, [language]);
   const toggleDark = () => { const next = !dark; setDark(next); document.documentElement.classList.toggle("dark", next); try { if (!isSupervision) localStorage.setItem(THEME_STORAGE_KEY, next ? "dark" : "light"); } catch { /* Session-only preference. */ } };
@@ -172,9 +172,10 @@ export function App() {
   },[user?.id,page,exerciseTarget,paperTarget]);
   useReaderReturn(page,user?.id);
   const openKnowledge = (sequence, review = {}) => { rememberReader(user?.id); track('knowledge_view', String(sequence)); setKnowledgeTarget(Number(sequence)); navigate("textbook", '', {knowledge:Number(sequence),weakRevision:review.weakRevision}); };
-  const submitSearch = (query) => { track('search', query); setBankQuery(query); navigate("bank"); };
+  const submitSearch = (query) => { track('search', query); navigate("bank"); setBankQuery(query); history.replaceState(history.state,'','#bank?'+new URLSearchParams({q:query})); };
   const clearPaperTarget = useCallback(() => setPaperTarget(""), []);
   const clearKnowledgeTarget = useCallback(() => setKnowledgeTarget(null), []);
+  const math = !isSupervision && (page === 'math' || (['focus','support','membership'].includes(page) && location.hash.endsWith('?subject=math')));
   const navigationPage = ['papers', 'exercises', 'examples'].includes(page) ? 'bank' : page;
   const supportControl = user && !isSupervision && <button className="top-support" type="button" onClick={()=>navigate('support')} aria-label={language==='eng'?'Technical support':'技术支持'} title={language==='eng'?'Technical support':'技术支持'}><CircleHelp aria-hidden="true" strokeWidth={1.75}/></button>;
   const withLanguage = content => <>{supportControl}<LanguageSwitch language={language} setLanguage={setLanguage}/>{content}</>;
@@ -196,22 +197,20 @@ export function App() {
   }
   if (!dataReady) return withLanguage(<div className="fatal-state">Study data could not be loaded.</div>);
   return <MembershipProvider userId={user.id}>
-    <LanguageSwitch language={language} setLanguage={setLanguage}/>
     <div className={cn('app-shell', 'active-interface', sidebarCollapsed && 'sidebar-collapsed', isSupervision && 'supervision-view')}>
       <a className="skip-link" href="#main-content" onClick={e => { e.preventDefault(); document.getElementById('main-content')?.focus(); }}>跳至主要内容</a>
-      <Sidebar collapsed={sidebarCollapsed} toggleCollapsed={toggleSidebar} focusTimer={focusTimer} page={navigationPage}
+      <Sidebar math={math} collapsed={sidebarCollapsed} toggleCollapsed={toggleSidebar} focusTimer={focusTimer} page={navigationPage}
         navigate={navigate} dark={dark} toggleDark={toggleDark} language={language} mistakeCount={Object.keys(mistakes).length}/>
       <div className="app-main">
         {isSupervision && <SupervisionBar user={user} language={language}/>}
-        <Topbar user={user} onSelectQuestion={openPaper} language={language} submitSearch={submitSearch} page={page}>
-          {supportControl}
-        </Topbar>
+        <Topbar math={math} user={user} onSelectQuestion={openPaper} language={language} submitSearch={submitSearch} page={page}>
+          {supportControl}<LanguageSwitch inline language={language} setLanguage={setLanguage}/>
         <div className="account-bar">
           <MembershipStatus/>
           {!isSupervision && <LearningTour key={user.id} userId={user.id} page={editingProfile ? 'profile' : page} language={language} navigate={navigate}/>}
           {user.avatarUrl && <img className="account-avatar" src={user.avatarUrl} alt={isSupervision ? '' : '我的头像'}/>}
           {!isSupervision && <span>{user.role === 'admin' ? '开发者' : user.nickname || user.email}</span>}
-          {user.role === 'student' && <button data-tour="profile-settings" className="account-settings" disabled={saving}
+          {user.role === 'student' && <button data-tour="profile-settings" className="account-settings" title={language==="eng"?"Profile settings":"个人设置"} disabled={saving}
             onClick={() => setEditingProfile(value => isSupervision ? !value : true)}>
             <Settings aria-hidden="true"/>
             {isSupervision
@@ -222,6 +221,7 @@ export function App() {
           {user.role === 'admin' && <button onClick={() => navigate('admin')}>统计后台</button>}
           {user.role === 'admin' && <button disabled={saving} onClick={logout}>退出登录</button>}
         </div>
+        </Topbar>
         <main data-tour="page-root" data-tour-page={editingProfile ? 'profile' : page} id="main-content"
           tabIndex={-1} className="content" ref={pageMotion} data-motion-surface="page">
           {editingProfile ? isSupervision
@@ -229,6 +229,7 @@ export function App() {
             : <ProfileView embedded logoutError={syncError} user={user} language={language}
                 onSaved={next => { setUser(next); setEditingProfile(false); }} onLogout={logout} onCancel={() => setEditingProfile(false)}/>
             : <>
+                {['examples','exercises','papers'].includes(page)&&<nav className="studio-tabs studio-sections" aria-label={language==='eng'?'Practice type':'练习类型'}>{[['papers','真题','Past papers'],['exercises','课本习题','Exercises'],['examples','课本例题','Examples']].map(([id,z,e])=><button key={id} aria-pressed={page===id} onClick={()=>navigate(id)}>{language==='eng'?e:z}</button>)}</nav>}
                 {!isSupervision && <PomodoroView timer={focusTimer} language={language} visible={page === 'focus'}/>}
                 {syncError && <p className="account-error" role="alert">{syncError}</p>}
                 {!isSupervision && legacy.length > 0 && user.role === 'student' && <div className="import-banner">
@@ -244,7 +245,7 @@ export function App() {
               </>}
         </main>
       </div>
-      <MobileNavigation page={navigationPage} language={language} navigate={navigate} focusTime={focusTimer?.time}/>
+      <MobileNavigation math={math} page={navigationPage} language={language} navigate={navigate} focusTime={focusTimer?.time}/>
     </div>
   </MembershipProvider>;
 }

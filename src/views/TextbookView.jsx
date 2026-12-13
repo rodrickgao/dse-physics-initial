@@ -178,7 +178,7 @@ export function TextbookView({ mastered = {}, mistakes = {}, language, targetSeq
     <div className="textbook-view page-enter">
       {reviewError&&<p role="alert">{reviewError.message} <button onClick={()=>saveReview(reviewError.review)}>{en?'Retry':'重试'}</button></p>}
       <div className="view-heading textbook-heading">
-        <div><h1>{en ? "Textbook knowledge library" : "课本知识库"}</h1></div>
+        <div><h1>{en ? "Knowledge library" : "课本知识库"}</h1></div>
         <div className="textbook-count"><strong>{allCards.length}</strong><span>{en ? "knowledge points" : "个知识点"}</span></div>
       </div>
       <div data-tour="knowledge-search" className="knowledge-search-wrap"><Search /><Input type="search" aria-label={en ? "Search knowledge points" : "搜索知识点"} ref={searchRef} value={query} onChange={(event) => setQuery(event.target.value)} placeholder={en ? "Search all knowledge points" : "搜索全部知识点"} />{query && <button aria-label={en ? "Clear search" : "清空搜索"} onClick={() => { setQuery(""); searchRef.current?.focus(); }}><X /></button>}</div>

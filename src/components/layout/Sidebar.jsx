@@ -1,7 +1,7 @@
 import { isSupervision } from '../../lib/supervision';
 import { MEMBERSHIP_ENABLED } from '../../lib/access-policy';
 import { useLayoutEffect, useRef } from 'react';
-import { BookOpen, Clock3, PanelLeftClose, PanelLeftOpen, CircleAlert, FileQuestion, Home, Crown, Moon, Sun } from 'lucide-react';
+import { Atom, Sigma, ChevronsUpDown, MessageCircle, BookOpen, Clock3, PanelLeftClose, PanelLeftOpen, CircleAlert, FileQuestion, Home, Crown, Moon, Sun } from 'lucide-react';
 import { BrandLogo } from '../BrandLogo';
 import { FocusCountdown } from '../FocusCountdown';
 import { useMembership } from '../Membership';
@@ -11,13 +11,13 @@ import { cn } from '../../lib/utils';
 const NAVIGATION = [
   { id: "home", zh: "主页", en: "Home", icon: Home },
   { id: "bank", zh: "题库", en: "Question bank", icon: FileQuestion },
-  { id: "textbook", zh: "课本知识库", en: "Knowledge", icon: BookOpen },
-  { id: "mistakes", zh: "错题库", en: "Mistakes", icon: CircleAlert },
+  { id: "textbook", zh: "课本知识库", en: "Knowledge library", icon: BookOpen },
+  { id: "mistakes", zh: "错题库", en: "Mistake notebook", icon: CircleAlert },
   { id: "membership", zh: "开通会员", en: "Membership", icon: Crown },
-  { id: "ask", zh: "问老师", en: "Ask a teacher", icon: BookOpen },
+  { id: "ask", zh: "问老师", en: "Ask a teacher", icon: MessageCircle },
 ];
 
-export function Sidebar({ page, navigate, dark, toggleDark, language, mistakeCount, focusTimer, collapsed, toggleCollapsed }) {
+export function Sidebar({ math, page, navigate, dark, toggleDark, language, mistakeCount, focusTimer, collapsed, toggleCollapsed }) {
   const navigation = useRef(null);
   useLayoutEffect(() => {
     const nav = navigation.current;
@@ -38,10 +38,22 @@ export function Sidebar({ page, navigate, dark, toggleDark, language, mistakeCou
   const membership=useMembership(),english=language==='eng';
   const toggleLabel=collapsed?(english?'Expand navigation':'展开目录'):(english?'Collapse navigation':'收起目录');
   const themeLabel=dark?(english?'Light mode':'浅色模式'):(english?'Dark mode':'深色模式');
+  const subject = math ? 'math' : 'home';
+  const SubjectIcon = math ? Sigma : Atom;
+  const switchLabel = english ? 'Switch subject' : '切换科目';
   return <aside className="sidebar" aria-label={english?'Main navigation':'主目录'}>
-    <div className="sidebar-heading"><button className="brand" aria-label={english ? 'DDPhysics home' : '高多多物理首页'} title={english ? 'DDPhysics' : '高多多物理'} onClick={() => navigate("home")}><BrandLogo language={language}/></button>
+    <div className="sidebar-heading"><button className="brand" aria-label={english ? 'DDPhysics home' : '高多多物理首页'} title={english ? 'DDPhysics' : '高多多物理'} onClick={() => navigate(subject)}><BrandLogo language={language}/></button>
     <button className="sidebar-toggle" onClick={toggleCollapsed} aria-expanded={!collapsed} aria-controls="main-navigation" aria-label={toggleLabel} title={toggleLabel}>{collapsed?<PanelLeftOpen/>:<PanelLeftClose/>}</button></div>
-    <nav ref={navigation} id="main-navigation" className="nav-list" aria-label="Main navigation"><span className="active-nav-trail" aria-hidden="true"/>{NAVIGATION.filter(item => item.id !== 'membership' || (MEMBERSHIP_ENABLED && !isSupervision)).map(({ id, zh, en, icon: Icon }) => {
+    {!isSupervision && <label className="subject-picker" title={switchLabel}>
+      <SubjectIcon aria-hidden="true" size={21}/>
+      <select aria-label={switchLabel} value={subject} onChange={event => navigate(event.target.value)}>
+        <option value="home">{english ? 'Physics' : '物理'}</option>
+        <option value="math">{english ? 'Mathematics' : '数学'}</option>
+      </select>
+      <ChevronsUpDown size={16} aria-hidden="true"/>
+    </label>}
+    <nav ref={navigation} id="main-navigation" className="nav-list" aria-label="Main navigation"><span className="active-nav-trail" aria-hidden="true"/>{NAVIGATION.filter(item => !math || ["home","membership"].includes(item.id)).filter(item => item.id !== 'membership' || (MEMBERSHIP_ENABLED && !isSupervision)).map(({ id, zh, en, icon: Icon }) => {
+      if (id === "home") id = subject;
       const label = isSupervision && id === 'ask' ? (english ? 'Question history' : '提问记录') : id==='membership'&&membership.active?(english?'My membership':'我的会员'):(english?en:zh);
       return <button key={id} aria-label={label} title={collapsed?label:undefined} aria-current={page === id ? "page" : undefined} className={cn("nav-item", page === id && "active")} onClick={() => navigate(id)}><Icon /><span className="nav-label"><strong>{label}</strong></span>{id === "mistakes" && mistakeCount > 0 ? <em className="nav-count">{mistakeCount}</em> : page === id && <span className="nav-dot" />}</button>;
     })}</nav>

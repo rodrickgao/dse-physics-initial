@@ -13,16 +13,16 @@ export function WelcomeView({ language, onAuth, loginButton }) {
   return <main className="physics-welcome" lang={en ? 'en' : 'zh-CN'}>
     <header className="physics-welcome-header">
       <BrandLogo language={language} />
-      <button ref={loginButton} type="button" onClick={() => onAuth('login')}>{en ? 'Log in' : '登录'}</button>
+      <button ref={loginButton} type="button" onClick={() => onAuth('login')}>{en ? 'Sign in' : '登录'}</button>
     </header>
     <section className="physics-hero">
       <div className="physics-hero-copy">
-        <h1>{en ? 'DSE Physics / Mathematics' : 'DSE物理/数学'}{' '}<span>{en ? 'Make every mark count' : '吃透每一分'}</span></h1>
+        <h1>{en ? 'DSE Physics / Mathematics' : 'DSE 物理与数学'}{' '}<span>{en ? 'Make every mark count' : '吃透每一分'}</span></h1>
         <ul className="physics-promotion" role="list">
           <li>{en ? 'Built by a top IBGM student' : '神科 IBGM 学霸打造'}</li>
           {!MEMBERSHIP_ENABLED && <li>{en ? 'All features are free' : '全部功能免费'}</li>}
           <li>{en ? 'Topic exercises for every DSE Physics chapter' : 'DSE 物理所有章节练习'}</li>
-          <li>{en ? 'All Mathematics and Physics past papers with worked solutions (2012–2026)' : '数学，物理2012-2026全真题+详解'}</li>
+          <li>{en ? '2012–2026 maths and physics papers, with answers and selected worked solutions' : '2012–2026 数学与物理真题、答案及部分详解'}</li>
         </ul>
         <div className="physics-hero-actions">
           <button type="button" onClick={() => onAuth('register')}>{en ? 'Get started' : '开始学习'}</button>

@@ -47,6 +47,16 @@ export function PapersView({ mastered = {}, setProgress, saving, directoryVersio
   const [paperIndex, setPaperIndex] = useState(0);
   const [questionIndex, setQuestionIndex] = useState(0);
   const [pickerOpen, setPickerOpen] = useState(false);
+  const selector=useRef(null);
+  const Directory=pickerOpen?'dialog':'aside';
+  useEffect(()=>{
+    if(!pickerOpen||!selector.current)return;
+    const sheet=selector.current;
+    sheet.showModal();
+    const resize=()=>{if(!document.querySelector('[data-tour="paper-picker"]')?.offsetWidth)setPickerOpen(false)};
+    window.addEventListener('resize',resize);
+    return()=>{sheet.close();window.removeEventListener('resize',resize)};
+  },[pickerOpen]);
   const [query, setQuery] = useState(initialQuery);
   const [resultLimit, setResultLimit] = useState(30);
   const searchRef = useRef(null);
@@ -112,8 +122,13 @@ export function PapersView({ mastered = {}, setProgress, saving, directoryVersio
 
   const returnToDirectory = () => { setYearOpened(false); setPickerOpen(false); setQuery(''); clearTarget?.(); onDirectory?.(); };
   const selectYear = (index) => { const selected=years[index]; setYearOpened(true); setQuery(''); setYearIndex(index); setPaperIndex(0); setQuestionIndex(0); onYearOpen?.(networkKey(selected.year,0,questionIdentity(selected.papers[0].questions[0],0))); window.scrollTo({top:0,behavior:'instant'}); };
-  const selectPaper = (index) => { setPaperIndex(index); setQuestionIndex(0); };
-  const selectQuestion = (index) => { setQuestionIndex(index); setPickerOpen(false); requestAnimationFrame(() => { const heading = document.getElementById('current-question'); heading?.focus({preventScroll:true}); heading?.scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'}); }); };
+  const rememberSelection = (paperNumber, index) => {
+    const item=year.papers[paperNumber]?.questions[index];
+    if(item && paperNumber<3) onQuestionChange?.(networkKey(year.year,paperNumber,questionIdentity(item,index)));
+  };
+  const selectPaper = (index) => { rememberSelection(index,0);setPaperIndex(index); setQuestionIndex(0); };
+  const [direction,setDirection]=useState(1);
+  const selectQuestion = (index) => { rememberSelection(paperIndex,index);setDirection(index<questionIndex?-1:1); setQuestionIndex(index); setPickerOpen(false); requestAnimationFrame(() => { const heading = document.getElementById('current-question'); heading?.focus({preventScroll:true}); heading?.scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'}); }); };
   const openResult = (entry) => {
     setYearOpened(true); onYearOpen?.(entry.key); setYearIndex(years.findIndex(edition => Number(edition.year) === Number(entry.year.year))); setPaperIndex(entry.paperIndex); setQuestionIndex(entry.questionIndex); setQuery(""); setPickerOpen(false);
     window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
@@ -141,13 +156,14 @@ export function PapersView({ mastered = {}, setProgress, saving, directoryVersio
       {yearOpened && <div className="paper-layout">
         <div className={cn('navigator-shell', pickerOpen && 'is-open')}>
         <NavigatorToggle language={language} controls="paper-navigator"/><button data-tour="paper-picker" className="mobile-picker" aria-expanded={pickerOpen} aria-controls="paper-navigator" onClick={() => setPickerOpen(!pickerOpen)}><span><small>{'选择题目'}</small><strong>{year.year} · {titleForPaper(paper, paperIndex, language)} · {question.label}</strong></span><ChevronDown/></button>
-        <aside data-tour="paper-directory" className="paper-navigator" id="paper-navigator" aria-label={'选题目录'}>
-          <div className="navigator-block"><p>{"试卷"}</p><div className="paper-choice-list">{year.papers.map((item, index) => <button key={`${item.title}-${index}`} className={cn(index === paperIndex && "active")} onClick={() => selectPaper(index)}><span>{titleForPaper(item, index, language)}</span><small>{item.questions.length}</small></button>)}</div></div>
+        <Directory ref={selector} onCancel={()=>setPickerOpen(false)} data-tour="paper-directory"  className="paper-navigator" id="paper-navigator" aria-label={'选题目录'}>
+          {pickerOpen&&<div className="sheet-heading">{language==='eng'?'Choose question':'选择题目'}<button aria-label={language==='eng'?'Close':'关闭'} onClick={()=>setPickerOpen(false)}>×</button></div>}
+          <label className="studio-year">{language==='eng'?'Year':'年份'}<select value={yearIndex} onChange={e=>selectYear(Number(e.target.value))}>{years.map((y,i)=><option value={i} key={y.id}>{y.year} {paperEditionLabel(y,language)}</option>)}</select></label><div className="navigator-block"><p>{"试卷"}</p><div className="paper-choice-list">{year.papers.map((item, index) => <button key={`${item.title}-${index}`} className={cn(index === paperIndex && "active")} onClick={() => selectPaper(index)}><span>{titleForPaper(item, index, language)}</span><small>{item.questions.length}</small></button>)}</div></div>
           <div className="navigator-block question-block"><p>{"题目／页数"}</p><div className={cn("question-groups", questionGroups.length > 1 && "sectioned")}>{questionGroups.map((group) => <section className="question-group" key={group.id}>{group.label && <h3>{group.label}</h3>}<div className="question-chip-grid">{group.questions.map(({ item, index }) => { const itemKey = paperIndex < 3 ? networkKey(year.year, paperIndex, questionIdentity(item, index)) : ""; return <button key={`${item.label}-${index}`} className={cn(index === questionIndex && "active", mistakes[itemKey] && "mistake", mastered[itemKey] && "mastered")} onClick={() => selectQuestion(index)}>{item.label.replace("Page ", "P")}{mastered[itemKey] && " ✓"}</button>; })}</div></section>)}</div></div>
-        </aside>
+        </Directory>
         </div>
 
-        <article className="question-card" data-study-question={key || undefined}>
+        <article key={key} style={{'--slide-from':direction*12+'px'}} className="question-card"  data-study-question={key || undefined}>
           <div className="reader-utilities"><SearchReturn language={language} questionKey={key}/></div><header className="question-header" id="current-question" tabIndex={-1}>
             <div><p>{[year.year, titleForPaper(paper, paperIndex, language), paperEditionLabel(year, language)].filter(Boolean).join(' · ')}</p><h2>{question.label}</h2></div>
             <div className="question-header-actions">

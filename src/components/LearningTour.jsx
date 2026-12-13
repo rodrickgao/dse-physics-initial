@@ -1,3 +1,4 @@
+import {Compass} from 'lucide-react';
 import {useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';
 import {Button} from './ui/button';
@@ -14,7 +15,7 @@ export function LearningTour({userId,page,language,navigate}){
  const [progress,setProgress]=useState(()=>readTour(storage(),userId));
  const progressRef=useRef(progress);progressRef.current=progress;
  const [view,setView]=useState(()=>['not-started','in-progress'].includes(readTour(storage(),userId).status)?{kind:'welcome'}:null);
- const [offer,setOffer]=useState(null),[layout,setLayout]=useState(null),[missing,setMissing]=useState(false),[saved,setSaved]=useState(true);
+ const [layout,setLayout]=useState(null),[missing,setMissing]=useState(false),[saved,setSaved]=useState(true);
  const [settledStep,setSettledStep]=useState('');
  const panel=useRef(null),origin=useRef(null),target=useRef(null),run=useRef(null),advanced=useRef('');
  const steps=view?.tour==='core'?coreSteps:pageSteps(view?.tour||page);
@@ -29,8 +30,11 @@ export function LearningTour({userId,page,language,navigate}){
  }
  function prepare(step){if(step?.route)navigate(...step.route);}
  function start(tour,resume=false){
-  origin.current=document.activeElement;setOffer(null);
-  const index=tour==='core'&&resume?Math.min(coreSteps.length-1,progressRef.current.lastCompleted+1):0;
+  origin.current=document.activeElement;
+  let index=tour==='core'&&resume?Math.min(coreSteps.length-1,progressRef.current.lastCompleted+1):0;
+  // A reload closes the inline solution. Resume at the button that reveals it.
+  if(resume && ['check-answer','paper-answer'].includes(coreSteps[index].id))index--;
+  if(tour==='math' && view?.kind==='welcome')commit({...progressRef.current,status:'skipped'});
   if(tour==='core')commit({...progressRef.current,status:'in-progress',lastCompleted:resume?progressRef.current.lastCompleted:-1,skippedSteps:resume?progressRef.current.skippedSteps:[]});
   else {if(tour!==page)navigate(tour);commit({...progressRef.current,pages:{...progressRef.current.pages,[tour]:'in-progress'}});}
   prepare((tour==='core'?coreSteps:pageSteps(tour))[index]);setView({kind:'run',tour,index,completed:[]});
@@ -57,8 +61,6 @@ export function LearningTour({userId,page,language,navigate}){
   if(advanced.current===identity)return;
   advanced.current=identity;run.current.advance();
  },[page,current,view?.tour,view?.index]);
- // First visits offer a dismissible, non-modal invitation. Offering is persisted
- // too: ignoring it never causes a popup every time the user revisits a page.
  useEffect(()=>{if(view)document.documentElement.dataset.tourActive='true';else delete document.documentElement.dataset.tourActive;return()=>{delete document.documentElement.dataset.tourActive;};},[!!view]);
  useLayoutEffect(()=>{
   if(!current){setLayout(null);setMissing(false);target.current=null;return;}
@@ -109,7 +111,7 @@ export function LearningTour({userId,page,language,navigate}){
   // Committed marks and async route content wake the guide immediately. The
   // interval only covers layout changes that do not resize the target itself.
   const mutations=new MutationObserver(records=>{if(records.some(record=>!record.target.closest?.('.learning-tour')))schedule();});
-  mutations.observe(document.querySelector('.app-shell')||document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['aria-pressed','disabled','open','data-ready','data-question','data-answer']});
+  mutations.observe(document.querySelector('.app-shell')||document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['aria-pressed','disabled','open','data-ready','data-question','data-answer','aria-expanded']});
   update();observeTarget();if(panel.current)observer.observe(panel.current);
   const timer=setInterval(schedule,400);
   window.addEventListener('scroll',schedule,{passive:true,capture:true});window.addEventListener('resize',schedule);
@@ -135,14 +137,15 @@ export function LearningTour({userId,page,language,navigate}){
   return()=>document.removeEventListener('keydown',key,true);
  },[!!view]);
  useEffect(()=>{if(view?.kind==='run'&&view.tour!=='core'&&page!==view.tour){commit({...progressRef.current,pages:{...progressRef.current.pages,[view.tour]:'skipped'}});setView(null);restoreFocus();}},[page]);
- const menu=()=>{origin.current=document.activeElement;setOffer(null);setView({kind:'menu'});};
+ const menu=()=>{origin.current=document.activeElement;setView({kind:'menu'});};
  useEffect(()=>{window.addEventListener('ddphysics:open-tutorials',menu);return()=>window.removeEventListener('ddphysics:open-tutorials',menu);},[]);
  const panelLayout=layout;
  const stepReady=view?.kind!=='run'||(layout&&settledStep===`${view.tour}:${view.index}`);
  const panelPending=view?.kind==='run'&&!stepReady&&!missing;
- const title=view?.kind==='welcome'?say(progress.status==='in-progress'?'继续上次的入门体验？':'欢迎来到 DDPhysics',progress.status==='in-progress'?'Continue your tour?':'Welcome to DDPhysics'):view?.kind==='menu'?say('使用教程','User guide'):view?.kind==='done'?say('教程结束','Tutorial complete'):current?.title[language];
- return <><button data-tour="tour-help" className="tour-help" onClick={menu}>{say('使用教程','User guide')}</button>
- {offer&&!view&&createPortal(<aside className="tour-invite" aria-label={say('页面教学','Page guide')}><span>{say('第一次来到这里？用两分钟了解操作。','New to this page? Take a short guide.')}</span><button onClick={()=>start(offer)}>{say('看看怎么用','Show me around')}</button><button aria-label={say('暂时跳过页面教学','Skip this page guide')} onClick={()=>{commit({...progressRef.current,pages:{...progressRef.current.pages,[offer]:'skipped'}});setOffer(null);}}>×</button></aside>,document.body)}
+ const mathGuide=page==='math';
+ const intro=view?.kind==='welcome'||view?.kind==='menu';
+ const title=intro?say('使用教程','User guide'):view?.kind==='done'?say('教程结束','Tutorial complete'):current?.title[language];
+ return <><button data-tour="tour-help" className="tour-help" onClick={menu} title={say('使用教程','User guide')} aria-label={say('使用教程','User guide')}><Compass size={20} aria-hidden="true"/></button>
  {view&&createPortal(<div className="learning-tour" data-tour-overlay="true">
   {layout&&stepReady? <svg className="tour-mask" aria-hidden="true">
    <path className="tour-mask-shade" fillRule="evenodd" d={`M0 0 H${layout.width} V${layout.height} H0 Z ${roundedSpotlightPath(layout)}`}/>
@@ -153,14 +156,17 @@ export function LearningTour({userId,page,language,navigate}){
    </g>
   </svg>:<div className="tour-shade" style={{inset:0}}/>}
   <section ref={panel} tabIndex={-1} role="dialog" aria-modal={view.kind!=='run'||!layout||current?.interactive===false?true:undefined} aria-labelledby="tour-title" aria-describedby="tour-body" aria-hidden={panelPending||undefined} className={`tour-panel ${panelLayout?'tour-positioned':''} ${panelPending?'tour-pending':''}`} style={panelLayout?{'--tour-x':`${panelLayout.x}px`,'--tour-y':`${panelLayout.y}px`,width:panelLayout.pw}:undefined} data-tour-step={current?.id||view.kind}>
-   <header><span>{view.kind==='run'?say(`第 ${view.index+1} 步，共 ${steps.length} 步`,`Step ${view.index+1} of ${steps.length}`):'DDPhysics'}</span><button onClick={close} aria-label={say('退出教程','Exit tutorial')}>×</button></header>
+   <header><span>{view.kind==='run'?say(`第 ${view.index+1} 步，共 ${steps.length} 步`,`Step ${view.index+1} of ${steps.length}`):''}</span><button onClick={close} aria-label={say('退出教程','Exit tutorial')}>×</button></header>
    <h2 id="tour-title">{title}</h2>
    <div key={current?.id||view.kind} id="tour-body" aria-live="polite">
-   {view.kind==='run'?<><p>{current.body[language]}</p><strong>{current.instruction[language]}</strong>{(!layout||missing)&&<p role="status">{missing?say('此区域暂不可用，可点「下一步」跳过，或点 × 退出。','This area is unavailable. Click Next to skip, or × to exit.'):say('正在加载…','Loading…')}</p>}{reviewing&&<p>{say('回看时无需重复操作。','No need to repeat the action.')}</p>}</>:view.kind==='done'?<p>{say('随时点击顶部「使用教程」重看。','Replay anytime from User guide at the top.')}</p>:view.kind==='menu'?<p>{say('边操作边学会做题、标记、知识点关联与推荐练习。','Learn questions, marks, knowledge links and recommendations by doing.')}</p>:<p>{say('跟着操作学会做题与复习。钩和星会保存真实标记，可随时退出。','Learn to practise and review. Ticks and stars save real marks. Exit anytime.')}</p>}
+   {view.kind==='run'?<><p>{current.instruction[language]}</p>{(!layout||missing)&&<p role="status">{missing?say('此区域暂不可用，可点「下一步」跳过，或点 × 退出。','This area is unavailable. Click Next to skip, or × to exit.'):say('正在加载…','Loading…')}</p>}{reviewing&&<p>{say('回看时无需重复操作。','No need to repeat the action.')}</p>}</>:view.kind==='done'?<p>{say('点击顶部指南针图标，随时重练。','Use the compass at the top to practise again.')}</p>:<p>{say('花一分钟时间熟悉网站的使用。','Take a minute to learn how to use the site.')}</p>}
    {!saved&&<p role="status">{say('浏览器不允许保存进度，本次仍可使用教程。','Progress cannot be saved in this browser, but you can still use the guide.')}</p>}
    </div>
    <footer>
-    {view.kind==='run'?<><Button variant="outline" disabled={view.index===0} onClick={()=>{prepare(steps[view.index-1]);setView({...view,index:view.index-1});}}>{say('上一步','Back')}</Button><Button disabled={!missing&&(!layout||(current.mode==='action'&&!reviewing))} onClick={missing?skipStep:advance}>{say('下一步','Next')}</Button></>:view.kind==='done'?<Button onClick={close}>{say('开始学习','Continue learning')}</Button>:<>{progress.status==='in-progress'&&<Button onClick={()=>start('core',true)}>{say('继续教程','Resume tour')}</Button>}<Button onClick={()=>start('core')}>{view.kind==='welcome'&&progress.status!=='in-progress'?say('开始体验','Start exploring'):say('重新开始完整教程','Restart full tour')}</Button><Button variant="ghost" onClick={close}>{say('暂时跳过','Skip for now')}</Button></>}
+    {view.kind==='run'?<><Button variant="outline" disabled={view.index===0} onClick={()=>{prepare(steps[view.index-1]);setView({...view,index:view.index-1});}}>{say('上一步','Back')}</Button>{(current.mode!=='action'||reviewing||missing)&&<Button disabled={!missing&&(!layout||(current.mode==='action'&&!reviewing))} onClick={missing?skipStep:advance}>{view.index===steps.length-1&&!missing?say('完成','Finish'):say('下一步','Next')}</Button>}</>:view.kind==='done'?<Button onClick={close}>{say('开始学习','Continue learning')}</Button>:<>
+      <Button className="tour-start" onClick={()=>start(mathGuide?'math':'core',!mathGuide&&progress.status==='in-progress')}>{say('开始','Start')}</Button>
+      <button type="button" className="tour-skip" onClick={close}>{say('暂时跳过','Skip for now')}</button>
+    </>}
    </footer>
   </section>
  </div>,document.body)}

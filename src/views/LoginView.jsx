@@ -132,7 +132,8 @@ export function LoginView({ language, onLogin }) {
     <section className="auth-card" key={screen} aria-labelledby="login-title">
       <button type="button" className="login-return" disabled={busy} onClick={backToWelcome}
         aria-label={en ? 'Back to DDPhysics home' : '返回高多多物理首页'}><BrandLogo language={language}/></button>
-      <h1 id="login-title" ref={authTitle} tabIndex={-1}>
+      {screen==='register'&&<small className="studio-kicker">{en?(awaitingCode?'2 / 3 · Verify email':'1 / 3 · Email'):(awaitingCode?'2 / 3 · 验证邮箱':'1 / 3 · 邮箱')}</small>}
+      <h1 id="login-title"  ref={authTitle} tabIndex={-1}>
         {registering ? (en ? 'Create an account' : '注册账号')
           : resetting ? (en ? 'Set or reset your password' : '设定或重设密码')
           : (en ? 'Sign in' : '登录')}

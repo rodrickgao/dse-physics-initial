@@ -79,7 +79,8 @@ export function rankQuestionEntries(index, query) {
     if (!bodyPhrase && !metadataPhrase && !allFields && !semantic && !lexical) return [];
     // Continuous question text outranks topic-only matches; years remain easy to find.
     const exact = numeric && metadataPhrase ? 900 : bodyPhrase ? 800 : allBody ? 700 : metadataPhrase ? 600 : allFields ? 500 : 0;
-    const score = exact + coverage*220 + matched.length*25 + matched.filter(c=>item.bodyConcepts?.includes(c.id)).length*30 + termMatches.length*8;
+    const titleMatch = entry.source === 'knowledge' && compact(normalizeQuestionSearch(entry.label?.split('·').at(-1))) === phrase;
+    const score = (titleMatch ? 3000 : 0) + exact + coverage*220 + matched.length*25 + matched.filter(c=>item.bodyConcepts?.includes(c.id)).length*30 + termMatches.length*8;
     const excerptTerms=[...terms,...matched.flatMap(c=>c.aliases)];
     return [{ ...entry, score, matchLabels:matched.map(c=>c.label), matchLabelsEn:matched.map(c=>c.aliases.find(a=>/^[a-z]/.test(a))), excerpt: item.questionText ? excerpt(item.questionText, phrase, excerptTerms) : entry.chapter || entry.network?.keywords }];
   }).sort((a, b) => b.score - a.score || a.yearIndex - b.yearIndex || a.paperIndex - b.paperIndex || a.questionIndex - b.questionIndex);

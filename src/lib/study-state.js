@@ -1,7 +1,7 @@
 import { isSupervision } from './supervision.js';
 import { MEMBERSHIP_ENABLED } from './access-policy.js';
 export const PRIMARY_YEAR = 2012;
-export const PAGES = ['home', 'support', 'bank', 'ask', 'papers', 'textbook', 'exercises', 'examples', 'mistakes', 'focus', 'membership', 'payment', 'receipt', 'activating', 'member-success', 'admin'].filter(page=>MEMBERSHIP_ENABLED||!['membership','payment','receipt','activating','member-success'].includes(page));
+export const PAGES = ['home', 'math', 'support', 'bank', 'ask', 'papers', 'textbook', 'exercises', 'examples', 'mistakes', 'focus', 'membership', 'payment', 'receipt', 'activating', 'member-success', 'admin'].filter(page=>MEMBERSHIP_ENABLED||!['membership','payment','receipt','activating','member-success'].includes(page));
 
 export function readRoute(hash = '') {
   const [name, query = ''] = hash.replace(/^#/, '').split('?');

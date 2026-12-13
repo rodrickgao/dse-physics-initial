@@ -39,7 +39,7 @@ export function StudyQuestion({ year, language, questionKey, question, ScanImage
       {error && <p role="alert">{"未能加载文字版。"}<Button variant="outline" onClick={() => setRevision(revision + 1)}>{"重新加载"}</Button></p>}
     </section>
     <Button data-tour="paper-solution" className="stage-toggle" disabled={loading || error} aria-expanded={stage >= 2} aria-controls="official-stage" onClick={() => { if (stage < 2) track('answer_view', questionKey); setStage(stage >= 2 ? 1 : 2); }}>{stage >= 2 ? ("收起解答") : ("查看解答")}</Button>
-    {stage >= 2 && <section className="study-stage" id="official-stage"><h3><span>2</span>{suggested ? suggestedAnswerHeading(language, record.kind) : "标答／评分参考"}</h3>
+    {stage >= 2 && <section className="study-stage" id="official-stage" data-tour="paper-answer"><h3><span>2</span>{suggested ? suggestedAnswerHeading(language, record.kind) : "标答／评分参考"}</h3>
       {official && rich(official.html, official.type)}
       {!membership.active && <MemberNotice>会员专享 · 详解</MemberNotice>}<Button disabled={loading || error || !membership.active} className="stage-toggle" aria-expanded={stage >= 3} aria-controls="reasoning-stage" onClick={() => { if (stage < 3) track('reasoning_view', questionKey); setStage(stage >= 3 ? 2 : 3); }}>{stage >= 3 ? ("收起详解") : ("查看详解")}</Button>
     </section>}

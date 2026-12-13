@@ -13,7 +13,7 @@ export async function validateProfile(body, current) {
   const nickname = body.nickname.trim().normalize('NFC');
   if ([...nickname].length < 1 || [...nickname].length > 24 || /[\p{Cc}\p{Cf}]/u.test(nickname)) invalid('暱稱須為 1–24 個字，不能包含控制字元。');
   if (!GRADES.includes(body.grade)) invalid('請選擇中四、中五或中六。');
-  if (!TARGETS.includes(body.target)) invalid('請選擇目標等級 5、5* 或 5**。');
+  if (!TARGETS.includes(body.target)) invalid('請選擇目標等級。');
   const region = body.region === undefined ? (current.region || '') : body.region;
   if (typeof region !== 'string' || (region && !REGION_IDS.has(region))) invalid('請選擇有效的地區。');
   const rawMajor = body.targetMajor === undefined ? (current.target_major || '') : body.targetMajor;
