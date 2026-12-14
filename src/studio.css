@@ -77,7 +77,6 @@ body .active-interface .mistake-tabs{display:flex;gap:6px;flex-wrap:wrap}
 body .active-interface .mistake-tabs button{min-width:0!important;min-height:44px;padding:8px 12px!important}
 body .studio-undo{bottom:152px}
 .studio-mastered button{display:flex;align-items:center;justify-content:space-between;width:100%;padding:16px;border-bottom:1px solid var(--studio-line);color:var(--studio-blue)}
-.studio-sections{max-width:540px;margin:0 auto 18px}
 body .active-interface .studio-tabs button{min-height:40px}
 body .active-interface .nav-item:not(.active){color:var(--studio-muted)}
 body .active-interface .nav-item{min-height:43px}

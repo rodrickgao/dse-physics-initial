@@ -246,7 +246,6 @@ export function App() {
             : <ProfileView embedded logoutError={syncError} user={user} language={language}
                 onSaved={next => { setUser(next); setEditingProfile(false); }} onLogout={logout} onCancel={() => setEditingProfile(false)}/>
             : <>
-                {['examples','exercises','papers'].includes(page)&&<nav className="studio-tabs studio-sections" aria-label={language==='eng'?'Practice type':'练习类型'}>{[['papers','真题','Past papers'],['exercises','课本习题','Exercises'],['examples','课本例题','Examples']].map(([id,z,e])=><button key={id} aria-pressed={page===id} onClick={()=>navigate(id)}>{language==='eng'?e:z}</button>)}</nav>}
                 {!isSupervision && <PomodoroView timer={focusTimer} language={language} visible={page === 'focus'}/>}
                 {syncError && <p className="account-error" role="alert">{syncError}</p>}
                 {!isSupervision && legacy.length > 0 && user.role === 'student' && <div className="import-banner">
