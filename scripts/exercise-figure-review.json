@@ -102,20 +102,20 @@
     "id": "tb-207-7",
     "field": "question",
     "original": "<p><i><b>Two bumper cars </b></i><i><b>X</b></i><i><b> and </b></i><i><b>Y</b></i><i><b> are travelling towards </b></i><i><b>the right. </b></i><i><b>X</b></i><i><b> is travelling at 1.5 m s</b></i><i><b><sup>−1</sup></b></i><i><b> while </b></i><i><b>Y</b></i><i><b> is </b></i><i><b>travelling at 1.1 m s</b></i><i><b><sup>−1</sup></b></i><i><b> when they collide. The </b></i><i><b>velocities of </b></i><i><b>X</b></i><i><b> and </b></i><i><b>Y</b></i><i><b> are 1.1 m s</b></i><i><b><sup>−1</sup></b></i><i><b> and 1.6 m s</b></i><i><b><sup>−1</sup></b></i><i><b> </b></i><i><b>towards the right after the collision (Fig e). What </b></i><i><b>is the ratio of the mass of </b></i><i><b>X</b></i><i><b> to that of </b></i><i><b>Y</b></i><i><b>? Assume </b></i><i><b>that the external net force acting on the bumper </b></i><i><b>car system is negligible.</b></i></p><p class=\"study-figure\"><img src=\"assets/textbook-exercises/media/4eba150cedabed6d7cb2fdd3.png\" alt=\"\" style=\"width:303.1px\"/></p><p><i><b>1.5 m s</b></i><i><b><sup>–1</sup></b></i><i><b>1.1 m s</b></i><i><b><sup>–1</sup></b></i><i><b>1.1 m s</b></i><i><b><sup>–1</sup></b></i><i><b>1.6 m s</b></i><i><b><sup>–1</sup></b></i></p><p class=\"study-figure\"><img src=\"assets/textbook-exercises/media/14f67d1ac674cd1b591665cb.png\" alt=\"\" style=\"width:361.3px\"/></p><p><i><b>A </b></i><i><b> </b></i><i><b>1 : 0.8</b></i></p><p><i><b>B </b></i><i><b> </b></i><i><b>1 : 1</b></i></p><p><i><b>C </b></i><i><b> </b></i><i><b>1 : 1.17</b></i></p><p><i><b>D </b></i><i><b> </b></i><i><b>1 : 1.4</b></i></p>",
-    "replacement": "<p><i><b>Two bumper cars </b></i><i><b>X</b></i><i><b> and </b></i><i><b>Y</b></i><i><b> are travelling towards </b></i><i><b>the right. </b></i><i><b>X</b></i><i><b> is travelling at 1.5 m s</b></i><i><b><sup>−1</sup></b></i><i><b> while </b></i><i><b>Y</b></i><i><b> is </b></i><i><b>travelling at 1.1 m s</b></i><i><b><sup>−1</sup></b></i><i><b> when they collide. The </b></i><i><b>velocities of </b></i><i><b>X</b></i><i><b> and </b></i><i><b>Y</b></i><i><b> are 1.1 m s</b></i><i><b><sup>−1</sup></b></i><i><b> and 1.6 m s</b></i><i><b><sup>−1</sup></b></i><i><b> </b></i><i><b>towards the right after the collision (Fig e). What </b></i><i><b>is the ratio of the mass of </b></i><i><b>X</b></i><i><b> to that of </b></i><i><b>Y</b></i><i><b>? Assume </b></i><i><b>that the external net force acting on the bumper </b></i><i><b>car system is negligible.</b></i></p><p class=\"study-figure\"><img src=\"assets/textbook-exercises/media/207-7-complete-labels.png\" alt=\"Bumper cars X and Y with all four speeds before and after collision\" style=\"width:460px\"></p><p><i><b>A </b></i><i><b> </b></i><i><b>1 : 0.8</b></i></p><p><i><b>B </b></i><i><b> </b></i><i><b>1 : 1</b></i></p><p><i><b>C </b></i><i><b> </b></i><i><b>1 : 1.17</b></i></p><p><i><b>D </b></i><i><b> </b></i><i><b>1 : 1.4</b></i></p>",
+    "replacement": "<p><i><b>Two bumper cars </b></i><i><b>X</b></i><i><b> and </b></i><i><b>Y</b></i><i><b> are travelling towards </b></i><i><b>the right. </b></i><i><b>X</b></i><i><b> is travelling at 1.5 m s</b></i><i><b><sup>−1</sup></b></i><i><b> while </b></i><i><b>Y</b></i><i><b> is </b></i><i><b>travelling at 1.1 m s</b></i><i><b><sup>−1</sup></b></i><i><b> when they collide. The </b></i><i><b>velocities of </b></i><i><b>X</b></i><i><b> and </b></i><i><b>Y</b></i><i><b> are 1.1 m s</b></i><i><b><sup>−1</sup></b></i><i><b> and 1.6 m s</b></i><i><b><sup>−1</sup></b></i><i><b> </b></i><i><b>towards the right after the collision (Fig e). What </b></i><i><b>is the ratio of the mass of </b></i><i><b>X</b></i><i><b> to that of </b></i><i><b>Y</b></i><i><b>? Assume </b></i><i><b>that the external net force acting on the bumper </b></i><i><b>car system is negligible.</b></i></p><p class=\"study-figure\"><img src=\"assets/textbook-exercises/media/9a315a0372fcfdff6457c92a.png\" alt=\"Before collision: X 1.5, Y 1.1 m/s. After collision: X 1.1, Y 1.6 m/s. All velocities are to the right.\" style=\"width:490px\"/></p><p><i><b>A </b></i><i><b> </b></i><i><b>1 : 0.8</b></i></p><p><i><b>B </b></i><i><b> </b></i><i><b>1 : 1</b></i></p><p><i><b>C </b></i><i><b> </b></i><i><b>1 : 1.17</b></i></p><p><i><b>D </b></i><i><b> </b></i><i><b>1 : 1.4</b></i></p>",
     "source": {
       "pdf": "DSEPHY_TE_207_TN_.pdf",
       "sha256": "ae54b7606391d6298236c3ec7af7fc9878e7ff14d5a5f628b8bcb3d2632c025e",
       "page": 43,
       "rect": [
         333,
-        173,
+        172,
         581,
-        282
+        281
       ]
     },
-    "image": "assets/textbook-exercises/media/207-7-complete-labels.png",
-    "imageSha256": "cde4de9d4800175b9726dfe966fcd0efe305083f91fe722fe3a24568d2b39591",
+    "image": "assets/textbook-exercises/media/9a315a0372fcfdff6457c92a.png",
+    "imageSha256": "9a315a0372fcfdff6457c92a4d990c8ec6c177b798949932679a053eba40d930",
     "removedLabels": [
       "1.5 m s–11.1 m s–11.1 m s–11.6 m s–1"
     ],
