@@ -3,6 +3,7 @@ import { QuestionMarks } from '../components/QuestionMarks';
 import { readerStage, isReaderReturn } from '../lib/reader-return';
 import { useSourceSearch } from '../lib/use-source-search';
 import { NavigatorToggle } from '../components/NavigatorToggle';
+import { QuestionConcept } from '../components/QuestionConcept';
 import { SearchReturn } from '../components/SearchReturn';
 import { StudyContent } from '../components/StudyContent';
 import { useEffect, useRef, useState } from 'react';
@@ -83,7 +84,7 @@ export function ExamplesView({ language, targetKey, targetBook, navigate, openKn
           {record.tips && <section className="study-stage"><h3><span>3</span>{en ? 'Tips' : '提示'}</h3>{rich(record.tips,'reasoning')}</section>}
           {record.think && <section className="study-stage"><h3><span>{record.tips ? 4 : 3}</span>{en ? 'Think about' : '想一想'}</h3>{rich(record.think,'question')}<Button className="stage-toggle" aria-expanded={thinkAnswer} onClick={() => setThinkAnswer(!thinkAnswer)}>{thinkAnswer ? (en ? 'Hide Think about answer' : '收起思考题解答') : (en ? 'Show Think about answer' : '查看思考题解答')}</Button>{thinkAnswer && <div className="example-supplement"><h4>{en ? 'Supplementary answer' : '补充解答'}</h4>{rich(record.thinkAnswer,'solution')}</div>}</section>}
         </>}
-      </div>{record && relatedPoints.length>0 && <section className="related-panel"><div><BookOpen/><strong>{en?'Related knowledge':'关联知识点'}</strong></div>{record.linksAvailable?<div>{relatedPoints.map(p=><button data-tour="question-knowledge" key={p.sequence} onClick={()=>openKnowledge(p.sequence)}>{p.number} · {knowledgeTitle(p.sequence, language)}</button>)}</div>:<MemberNotice/>}</section>}</div><div className="question-footer exercise-paging"><Button variant="outline" disabled={position <= 0} onClick={() => open(items[position-1].id)}><ArrowLeft/>{en ? 'Previous' : '上一题'}</Button><span>{position+1} / {items.length}</span><Button data-tour="example-next" variant="outline" disabled={position < 0 || position === items.length-1} onClick={() => open(items[position+1].id)}>{en ? 'Next' : '下一题'}<ArrowRight/></Button></div></article>
+      </div><QuestionConcept concept={record?.network?.concept} language={language}/>{record && relatedPoints.length>0 && <section className="related-panel"><div><BookOpen/><strong>{en?'Related knowledge':'关联知识点'}</strong></div>{record.linksAvailable?<div>{relatedPoints.map(p=><button data-tour="question-knowledge" key={p.sequence} onClick={()=>openKnowledge(p.sequence)}>{p.number} · {knowledgeTitle(p.sequence, language)}</button>)}</div>:<MemberNotice/>}</section>}</div><div className="question-footer exercise-paging"><Button variant="outline" disabled={position <= 0} onClick={() => open(items[position-1].id)}><ArrowLeft/>{en ? 'Previous' : '上一题'}</Button><span>{position+1} / {items.length}</span><Button data-tour="example-next" variant="outline" disabled={position < 0 || position === items.length-1} onClick={() => open(items[position+1].id)}>{en ? 'Next' : '下一题'}<ArrowRight/></Button></div></article>
     </div>}
 
   </div>;

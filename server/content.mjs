@@ -13,6 +13,7 @@ import { analyzeMistakes } from './learning-analysis.mjs';
 
 
 const read = name => JSON.parse(readFileSync(resolve(root, name), 'utf8'));
+const questionConcepts = read('server/question-concepts.json');
 const context = {window:{}};
 for (const name of ['site-data','statistics-data','textbook-data']) runInNewContext(readFileSync(resolve(root, `${name}.js`),'utf8'),context);
 const paperPrintEntries = { chn: new Map(), eng: new Map() };
@@ -115,10 +116,12 @@ export function createContent({ db, clock, membership, membershipEnabled = MEMBE
   });
   const trialChapters=new Set([...points.values()].filter(p=>p.book_key==='compulsory-1').map(p=>p.code));
   const trialPoint = id => points.get(Number(id))?.book_key === 'compulsory-1';
-  const links = (key,user) => {
+  const links = (key,user,language) => {
     const q=questions.get(key), visible=ids=>(ids||[]).filter(id=>premium(user)||trialPoint(id));
     const chapters = premium(user) ? q?.chapters : q?.chapters?.filter(code => trialChapters.has(code));
-    return {links:displayLinks(visible(q?.points)),relatedLinks:displayLinks(visible(q?.relatedPoints)),...(chapters?.length ? {chapters} : {})};
+    const concept = language && premium(user) && !q?.points?.length && !q?.relatedPoints?.length
+      ? questionConcepts[key]?.[language] : null;
+    return {...(concept ? {concept} : {}),links:displayLinks(visible(q?.points)),relatedLinks:displayLinks(visible(q?.relatedPoints)),...(chapters?.length ? {chapters} : {})};
   };
   const trialQuestion = id => {
     const q=questions.get(id);
@@ -137,7 +140,7 @@ export function createContent({ db, clock, membership, membershipEnabled = MEMBE
     const result={...pick(body,['kind','id','number','title','chapter','question','questionLanguage','answer','official','officialFormat','officialStatus','officialScreenshot','officialScreenshotType','officialOriginal','tips','think','thinkAnswer']),id,hasReasoning:!!body.reasoning,premiumLocked:!premium(user)};
     if(premium(user))result.reasoning=body.reasoning||'';
     result.linksAvailable=premium(user)||trialQuestion(id);
-    if(result.linksAvailable){result.network=links(id,user);result.knowledge=result.network.links.map(l=>l.sequence);}
+    if(result.linksAvailable){result.network=links(id,user,lang);result.knowledge=result.network.links.map(l=>l.sequence);}
     result.kind=questions.get(id)?.kind || body.kind;
     return result;
   }
@@ -208,7 +211,7 @@ export function createContent({ db, clock, membership, membershipEnabled = MEMBE
         return send({counts,results:ranked.slice(offset,offset+size).map(publicRow),total:ranked.length,hasMore:offset+size<ranked.length});
       }
       if(route==='links') {
-        validate(url,['language','id']);const id=url.searchParams.get('id');if(!trialQuestion(id))requirePremium(user);limit(req,res,reader,'links');if(!questions.has(id))fail(404,'找不到题目。');return send({...links(id,user),linksAvailable:true});
+        validate(url,['language','id']);const id=url.searchParams.get('id');if(!trialQuestion(id))requirePremium(user);limit(req,res,reader,'links');if(!questions.has(id))fail(404,'找不到题目。');return send({...links(id,user,lang),linksAvailable:true});
       }
       if(route==='related') {
         validate(url,['language','points','offset','limit']);limit(req,res,reader,'links');

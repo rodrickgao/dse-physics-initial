@@ -89,29 +89,22 @@ test('Paper 2 choice answers display single verified letters and retain the dele
   assert.equal(deleted, 2);
 });
 
-test('textbook choice answers show single letters or their documented exceptions', () => {
-  const exceptions = new Set(['tb-207-16', 'tb-3A03-9']);
+test('textbook choice answers show a single letter in each edition', () => {
   for (const language of ['eng', 'chn']) {
     const folder = 'assets/textbook-exercises/' + language;
-    let letters = 0, exceptional = 0;
+    let letters = 0;
     for (const file of fs.readdirSync(folder).filter(file => file.endsWith('.json'))) {
       for (const record of Object.values(JSON.parse(fs.readFileSync(folder + '/' + file)))) {
         if (record.kind !== 'multiple-choice') continue;
         const answer = textbookChoiceAnswerHtml(record.answer);
-        if (language === 'chn' && exceptions.has(record.id)) {
-          assert.equal(answer, record.answer);
-          exceptional++;
-        } else {
-          assert.match(answer, /^<p>[ABCD]<\/p>$/, language + ' ' + record.id);
-          letters++;
-          if (language === 'chn' && record.id === 'tb-3A03-8') {
-            assert.equal(answer, '<p>C</p>');
-            assert.match(record.reasoning, /誤植|不符/);
-          }
+        assert.match(answer, /^<p>[ABCD]<\/p>$/, language + ' ' + record.id);
+        letters++;
+        if (language === 'chn' && record.id === 'tb-3A03-8') {
+          assert.equal(answer, '<p>C</p>');
+          assert.match(record.reasoning, /誤植|不符/);
         }
       }
     }
-    assert.equal(letters + exceptional, 501);
-    assert.equal(exceptional, language === 'chn' ? 2 : 0);
+    assert.equal(letters, 501);
   }
 });

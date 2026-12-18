@@ -2414,7 +2414,8 @@
   {
     "id": "tb-105-25",
     "links": [
-      24
+      24,
+      33
     ],
     "method": "reviewed",
     "score": 19.43,
@@ -2445,7 +2446,8 @@
         15.64
       ]
     ],
-    "question": "A cylinder with a movable piston contains some ideal gas of volume V (Fig u). A pressure sensor is connected to the cylinder to measure the gas pressure p inside. Some weights are placed on the piston. The temperature of the gas is kept at 23 °C. A graph of p against 1 V is shown in Figure v. (a) The number of weights on this piston is adjustable. Suggest th"
+    "question": "A cylinder with a movable piston contains some ideal gas of volume V (Fig u). A pressure sensor is connected to the cylinder to measure the gas pressure p inside. Some weights are placed on the piston. The temperature of the gas is kept at 23 °C. A graph of p against 1 V is shown in Figure v. (a) The number of weights on this piston is adjustable. Suggest th",
+    "evidence": "第 (b) 问要求从 p 对 1/V 的斜率求物质的量，必须把 pV = nRT 改写为 p = nRT/V。"
   },
   {
     "id": "tb-105-26",
@@ -4095,7 +4097,7 @@
         3.29
       ]
     ],
-    "question": "A man of weight W paints the ceiling with a paint roller of weight w (Fig k). Fig k At a certain instant, he holds the roller vertically and exerts an upward force F on it to press it against the ceiling. He and the roller remain stationary. What is the normal force acting on the man by the ground? A W − w + F B W + w + F C W − F D W + F"
+    "question": "A man of weight W paints the ceiling with a paint roller of weight w (Fig k). At a certain instant, he holds the roller vertically and exerts an upward force F on it to press it against the ceiling. He and the roller remain stationary. What is the normal force acting on the man by the ground? A W − w + F B W + w + F C W − F D W + F"
   },
   {
     "id": "tb-203-23",
@@ -4420,7 +4422,7 @@
         3.58
       ]
     ],
-    "question": "A man takes a lift to go up from the ground floor (Fig y). Fig y (a) Draw the free-body diagrams for the man and the lift separately. (4 marks) (b) Write down an action-and-reaction pair in this situation. (1 mark) (c) The masses of the man and the lift are 65 kg and 900 kg respectively. What is the normal force acting on the man by the lift floor when the l"
+    "question": "A man takes a lift to go up from the ground floor (Fig y). (a) Draw the free-body diagrams for the man and the lift separately. (4 marks) (b) Write down an action-and-reaction pair in this situation. (1 mark) (c) The masses of the man and the lift are 65 kg and 900 kg respectively. What is the normal force acting on the man by the lift floor when the lift ac"
   },
   {
     "id": "tb-203-33",
@@ -4665,7 +4667,7 @@
         0.72
       ]
     ],
-    "question": "A trolley travels down an inclined plane from rest. Its v − t graph is shown in Figure d. Then the inclined angle of the plane is decreased and the trolley travels down the plane from rest again. Which of the following best shows the new v − t graph (the red line) of the trolley? t t t t"
+    "question": "A trolley travels down an inclined plane from rest. Its v − t graph is shown in Figure d. Then the inclined angle of the plane is decreased and the trolley travels down the plane from rest again. Which of the following best shows the new v − t graph (the red line) of the trolley?"
   },
   {
     "id": "tb-204-7",
@@ -4838,7 +4840,7 @@
         3.33
       ]
     ],
-    "question": "Blocks X and Y are placed on a smooth plane inclined at 30° to the horizontal. A horizontal force of 50 N acts on X (Fig j). The weight of X is 20 N and the weight of Y is 30 N. Find the magnitude of the force acting on X by Y . A 0 B 7.32 N Y C 26.0 N D 36.6 N"
+    "question": "Blocks X and Y are placed on a smooth plane inclined at 30° to the horizontal. A horizontal force of 50 N acts on X (Fig j). The weight of X is 20 N and the weight of Y is 30 N. Find the magnitude of the force acting on X by Y . A 0 B 7.32 N C 26.0 N D 36.6 N"
   },
   {
     "id": "tb-204-14",
@@ -4990,7 +4992,7 @@
         1.97
       ]
     ],
-    "question": "A robot flies by pushing air with force F 1 through its back and force F 2 through its legs (Fig v). F 1 makes an angle of 30° with the vertical while F 2 points vertically downwards. (a) Explain why the robot F 1 can fly by pushing air downwards. (3 marks) F 2 (b) Describe how the robot can Fig v remain stationary in the air. (2 marks) (c) The robot is now "
+    "question": "A robot flies by pushing air with force F 1 through its back and force F 2 through its legs (Fig v). F 1 makes an angle of 30° with the vertical while F 2 points vertically downwards. (a) Explain why the robot can fly by pushing air downwards. (3 marks) (b) Describe how the robot can remain stationary in the air. (2 marks) (c) The robot is now accelerating a"
   },
   {
     "id": "tb-204-26",
@@ -5407,7 +5409,7 @@
         9.14
       ]
     ],
-    "question": "The side view of a folding table is shown (Fig e). Its weight is 150 N. A horizontal force F acts at the top end of the table. What is the minimum value of F needed to make the table topple? A 10 N F B 12 N C 14.4 N D 72 N"
+    "question": "The side view of a folding table is shown (Fig e). Its weight is 150 N. A horizontal force F acts at the top end of the table. What is the minimum value of F needed to make the table topple? A 10 N B 12 N C 14.4 N D 72 N"
   },
   {
     "id": "tb-205-6",
@@ -5566,7 +5568,7 @@
         6.84
       ]
     ],
-    "question": "(For Q9−10). A uniform gangplank of weight 200 N is hinged smoothly to a ferry at point O . It is held stationary by a string attached to its c.g. (Fig i). In which direction does the force acting on the gangplank by the ferry at O point (Fig j)? A P B Q C R D S Fig j S"
+    "question": "(For Q9−10). A uniform gangplank of weight 200 N is hinged smoothly to a ferry at point O . It is held stationary by a string attached to its c.g. (Fig i). In which direction does the force acting on the gangplank by the ferry at O point (Fig j)? A P B Q C R D S"
   },
   {
     "id": "tb-205-11",
@@ -5632,7 +5634,7 @@
         14.79
       ]
     ],
-    "question": "A pot holder is hung on a vertical fence (Fig l). P and Q are the two contact points between the holder and the fence. The force acting on the holder at Q by the fence is along the horizontal direction. The common c.g. of the pot and the holder is at C . Which arrow best shows the direction of the force acting on the holder at P by the fence? A W X B X Z C Y"
+    "question": "A pot holder is hung on a vertical fence (Fig l). P and Q are the two contact points between the holder and the fence. The force acting on the holder at Q by the fence is along the horizontal direction. The common c.g. of the pot and the holder is at C . Which arrow best shows the direction of the force acting on the holder at P by the fence? A W B X C Y D Z"
   },
   {
     "id": "tb-205-13",
@@ -6124,7 +6126,7 @@
         1.27
       ]
     ],
-    "question": "A block is allowed to slide down a smooth inclined plane from rest from different positions (Fig e). When the block is released from X , its velocity at Z is v . When the block is released from Y , its velocity at Z is 2 v . If the vertical distance between X and Z is h , what is the vertical distance between Y and Z ? Fig e Z A 2 h B 2 h C 4 h D 8 h"
+    "question": "A block is allowed to slide down a smooth inclined plane from rest from different positions (Fig e). When the block is released from X , its velocity at Z is v . When the block is released from Y , its velocity at Z is 2 v . If the vertical distance between X and Z is h , what is the vertical distance between Y and Z ? A 2 h B 2 h C 4 h D 8 h"
   },
   {
     "id": "tb-206-8",
@@ -6976,7 +6978,7 @@
         7.7
       ]
     ],
-    "question": "An egg falls on some cotton wool and stops. The graph below shows how the net force F acting on it changes with time t (Fig h). Fig h Which of the following graphs in green best shows how F varies with t if the egg falls on the hard floor instead of the cotton wool?"
+    "question": "An egg falls on some cotton wool and stops. The graph below shows how the net force F acting on it changes with time t (Fig h). Which of the following graphs in green best shows how F varies with t if the egg falls on the hard floor instead of the cotton wool?"
   },
   {
     "id": "tb-207-10",
@@ -7013,9 +7015,11 @@
   {
     "id": "tb-207-11",
     "links": [
-      92
+      92,
+      90,
+      81
     ],
-    "method": "chapter-scoped text match",
+    "method": "reviewed",
     "score": 10.71,
     "evidenceTerms": [
       "stick",
@@ -7039,7 +7043,8 @@
         8.52
       ]
     ],
-    "question": "Cart X is initially at rest on the horizontal part of a smooth track (Fig i). Cart Y moving at velocity v collides with X and they stick together after collision. The two carts have the same mass. Ignore their sizes. What is the maximum height h that the carts can reach? A v 2 8g B v 2 4g C v 2 2g D 2 v 2 g"
+    "question": "Cart X is initially at rest on the horizontal part of a smooth track (Fig i). Cart Y moving at velocity v collides with X and they stick together after collision. The two carts have the same mass. Ignore their sizes. What is the maximum height h that the carts can reach? A v 2 8g B v 2 4g C v 2 2g D 2 v 2 g",
+    "evidence": "碰撞粘在一起后速率为 v/2，再把碰后的动能转为重力势能，得到 h = v²/(8g)。两个阶段分别用两条守恒定律。"
   },
   {
     "id": "tb-207-12",
@@ -7072,9 +7077,10 @@
   {
     "id": "tb-207-13",
     "links": [
-      89
+      89,
+      77
     ],
-    "method": "chapter-scoped text match",
+    "method": "reviewed",
     "score": 9.4,
     "evidenceTerms": [
       "momentum",
@@ -7095,7 +7101,8 @@
         7.59
       ]
     ],
-    "question": "Objects X and Y move in the same direction and have the same KE. The mass of X is twice that of Y . If the momentum of X is p , what is the momentum of Y ? A p 2 B p 2 C 2 p D 2p"
+    "question": "Objects X and Y move in the same direction and have the same KE. The mass of X is twice that of Y . If the momentum of X is p , what is the momentum of Y ? A p 2 B p 2 C 2 p D 2p",
+    "evidence": "动能相同时，用 p² = 2mK 才能比较不同质量物体的动量大小。"
   },
   {
     "id": "tb-207-14",
@@ -7128,7 +7135,8 @@
   {
     "id": "tb-207-15",
     "links": [
-      90
+      90,
+      93
     ],
     "method": "reviewed",
     "score": 19.04,
@@ -7154,7 +7162,8 @@
         14.69
       ]
     ],
-    "question": "Astronaut Y of mass 160 kg floats away at 0.2 m s −1 towards the right after the safety cord connecting him to a space station breaks. Astronaut X of mass 180 kg immediately chases Y at 0.4 m s −1 (Fig l). X catches Y and they move together after meeting. Then X uses the device on his back to eject gas at 50 m s −1 at a rate of 20 g s −1 . To which direction"
+    "question": "Astronaut Y of mass 160 kg floats away at 0.2 m s −1 towards the right after the safety cord connecting him to a space station breaks. Astronaut X of mass 180 kg immediately chases Y at 0.4 m s −1 (Fig l). X catches Y and they move together after meeting. Then X uses the device on his back to eject gas at 50 m s −1 at a rate of 20 g s −1 . To which direction",
+    "evidence": "喷气推力由动量变化率求得，0.02 × 50 = 1 N，进而求得制动时间 104 s。"
   },
   {
     "id": "tb-207-16",
@@ -7220,9 +7229,10 @@
   {
     "id": "tb-207-18",
     "links": [
-      90
+      90,
+      77
     ],
-    "method": "chapter-scoped text match",
+    "method": "reviewed",
     "score": 6.47,
     "evidenceTerms": [
       "conservation",
@@ -7243,7 +7253,8 @@
         4.75
       ]
     ],
-    "question": "Carts X and Y have the same mass of 0.5 kg. They move in the same direction along a smooth horizontal straight track. Initially, X moves at 2 m s −1 and Y moves at 1 m s −1 (Fig o). X moves at 1 m s −1 towards the right after colliding with Y . What is the work done on Y by X ? Fig o smooth horizontal track A 0.25 J B 0.5 J C 0.75 J D 1 J"
+    "question": "Carts X and Y have the same mass of 0.5 kg. They move in the same direction along a smooth horizontal straight track. Initially, X moves at 2 m s −1 and Y moves at 1 m s −1 (Fig o). X moves at 1 m s −1 towards the right after colliding with Y . What is the work done on Y by X ? A 0.25 J B 0.5 J C 0.75 J D 1 J",
+    "evidence": "求得 Y 碰后速率为 2 m/s 后，要用动能增量求功，ΔK = 0.75 J。"
   },
   {
     "id": "tb-207-19",
@@ -7341,9 +7352,10 @@
   {
     "id": "tb-207-26",
     "links": [
+      95,
       94
     ],
-    "method": "chapter-scoped text match",
+    "method": "reviewed",
     "score": 16.55,
     "evidenceTerms": [
       "impact",
@@ -7370,7 +7382,8 @@
         11.45
       ]
     ],
-    "question": "A ball of mass 0.2 kg moves to the left on a smooth horizontal surface and hits an object. The ball moves at 1.5 m s −1 towards the right after the impact. The net force F net acting on it points to the right during the impact and varies with time t as shown (Fig v). The area under the graph is 0.7 N s. Fig v t (a) State the physical meaning of the area unde"
+    "question": "A ball of mass 0.2 kg moves to the left on a smooth horizontal surface and hits an object. The ball moves at 1.5 m s −1 towards the right after the impact. The net force F net acting on it points to the right during the impact and varies with time t as shown (Fig v). The area under the graph is 0.7 N s. (a) State the physical meaning of the area under the gr",
+    "evidence": "力对时间图的面积给出 0.7 N·s 冲量，以向右为正，0.2(1.5 − u) = 0.7，故 u = −2 m/s。"
   },
   {
     "id": "tb-207-27",
@@ -7439,9 +7452,11 @@
   {
     "id": "tb-207-29",
     "links": [
-      92
+      92,
+      419,
+      90
     ],
-    "method": "chapter-scoped text match",
+    "method": "reviewed",
     "score": 30.08,
     "evidenceTerms": [
       "elastic",
@@ -7466,14 +7481,16 @@
         17.28
       ]
     ],
-    "question": "Trolley X , with a spring attached to its front end, collides head-on with trolley Y on a smooth horizontal runway (Fig z). Before the collision, X moves at 0.9 m s −1 and Y moves at 0.6 m s −1 in the opposite direction. The mass of X is 0.5 kg and the mass of Y is 1 kg. The collision is elastic. (a) The spring is compressed during the collision. At the inst"
+    "question": "Trolley X , with a spring attached to its front end, collides head-on with trolley Y on a smooth horizontal runway (Fig z). Before the collision, X moves at 0.9 m s −1 and Y moves at 0.6 m s −1 in the opposite direction. The mass of X is 0.5 kg and the mass of Y is 1 kg. The collision is elastic. (a) The spring is compressed during the collision. At the inst",
+    "evidence": "弹簧压缩量最大时两车同速，需先用水平动量守恒求共同速度，再求弹性势能。"
   },
   {
     "id": "tb-207-30",
     "links": [
+      95,
       94
     ],
-    "method": "chapter-scoped text match",
+    "method": "reviewed",
     "score": 15.22,
     "evidenceTerms": [
       "impact",
@@ -7500,7 +7517,8 @@
         12.04
       ]
     ],
-    "question": "A driver not wearing a seat belt would be thrown forwards and would hit the windscreen if his car crashes. The net force that he would experience if he hits the windscreen is approximated in Figure aa. (a) Find the area under the graph. (1 mark) (b) What is the physical meaning of the area in (a)? (1 mark) (c) Find the average net force acting on the driver "
+    "question": "A driver not wearing a seat belt would be thrown forwards and would hit the windscreen if his car crashes. The net force that he would experience if he hits the windscreen is approximated in Figure aa. (a) Find the area under the graph. (1 mark) (b) What is the physical meaning of the area in (a)? (1 mark) (c) Find the average net force acting on the driver ",
+    "evidence": "先从三角形面积求冲量 1,250 N·s，再除以 0.10 s 得平均力 12,500 N。"
   },
   {
     "id": "tb-207-31",
@@ -7599,9 +7617,10 @@
   {
     "id": "tb-207-34",
     "links": [
+      95,
       94
     ],
-    "method": "chapter-scoped text match",
+    "method": "reviewed",
     "score": 17.78,
     "evidenceTerms": [
       "impact",
@@ -7626,7 +7645,8 @@
         10.8
       ]
     ],
-    "question": "A trolley of mass 0.5 kg is released on a frictionless track which is inclined at an angle of 10° to the horizontal (Fig ae). It collides with a fixed barrier at the lower end of the track. Figure af shows how the force F acting on the trolley by the barrier changes with time t . Figure ag shows how the trolley’s velocity v change with t . The direction up t"
+    "question": "A trolley of mass 0.5 kg is released on a frictionless track which is inclined at an angle of 10° to the horizontal (Fig ae). It collides with a fixed barrier at the lower end of the track. Figure af shows how the force F acting on the trolley by the barrier changes with time t . Figure ag shows how the trolley’s velocity v change with t . The direction up t",
+    "evidence": "图中给的是障碍物的力。与动量变化比较时，还须计入沿斜面向下的重力分量所产生的冲量。"
   },
   {
     "id": "tb-207-35",
@@ -7657,7 +7677,7 @@
         12.28
       ]
     ],
-    "question": "A water wheel turns when a stream of water hits the paddles (Fig ah). Fig ah (a) A force acts on the paddle when it is hit by a stream of water. Explain this by considering the momentum of the water. (3 marks) (b) If curved paddles are used, water can leave the paddle in the opposite direction (Fig ai). (i) Explain why the curved paddle results in a larger f"
+    "question": "A water wheel turns when a stream of water hits the paddles (Fig ah). (a) A force acts on the paddle when it is hit by a stream of water. Explain this by considering the momentum of the water. (3 marks) (b) If curved paddles are used, water can leave the paddle in the opposite direction (Fig ai). (i) Explain why the curved paddle results in a larger force wh"
   },
   {
     "id": "tb-207-36",
@@ -7740,7 +7760,7 @@
         4.37
       ]
     ],
-    "question": "A man throws a hammer at a sports event (Fig a). When the hammer leaves his hands at point X , it moves at an angle of 40° above the horizontal. It reaches the maximum height after 1.5 s. Find its speed at X . Fig a A 14.4 m s −1 B 17.2 m s −1 C 19.2 m s −1 D 22.9 m s −1"
+    "question": "A man throws a hammer at a sports event (Fig a). When the hammer leaves his hands at point X , it moves at an angle of 40° above the horizontal. It reaches the maximum height after 1.5 s. Find its speed at X . A 14.4 m s −1 B 17.2 m s −1 C 19.2 m s −1 D 22.9 m s −1"
   },
   {
     "id": "tb-208-2",
@@ -7835,7 +7855,7 @@
         8.6
       ]
     ],
-    "question": "Two objects, P and Q , are projected from the same level at the same time. P is projected vertically upwards at a speed of 30 m s −1 while Q is projected at an angle of 60° to the vertical at a speed of 60 m s −1 (Fig d). The objects land on positions at the same level. Fig d P Q Which of the following statements are correct? (1) P and Q land at the same tim"
+    "question": "Two objects, P and Q , are projected from the same level at the same time. P is projected vertically upwards at a speed of 30 m s −1 while Q is projected at an angle of 60° to the vertical at a speed of 60 m s −1 (Fig d). The objects land on positions at the same level. Which of the following statements are correct? (1) P and Q land at the same time. (2) P a"
   },
   {
     "id": "tb-208-6",
@@ -8020,7 +8040,7 @@
         7.93
       ]
     ],
-    "question": "A transport helicopter flies horizontally at a constant velocity of 20 m s −1 at a height of 125 m (Fig o). It releases a package to a target site on the ground. target site Fig o (a) How long does it take for the package to fall from the helicopter to the ground? (2 marks) (b) Find the horizontal distance of the helicopter from the target site when the pack"
+    "question": "A transport helicopter flies horizontally at a constant velocity of 20 m s −1 at a height of 125 m (Fig o). It releases a package to a target site on the ground. (a) How long does it take for the package to fall from the helicopter to the ground? (2 marks) (b) Find the horizontal distance of the helicopter from the target site when the package is released. ("
   },
   {
     "id": "tb-208-18",
@@ -8982,7 +9002,8 @@
   {
     "id": "tb-209-27",
     "links": [
-      98
+      98,
+      96
     ],
     "method": "reviewed",
     "score": 12.76,
@@ -9008,7 +9029,8 @@
         10.07
       ]
     ],
-    "question": "A boy sits on the edge of a merry-go-round of radius 1.5 m (Fig ab). The merry-go-round rotates uniformly for a period of 2 s. The boy throws a stone vertically upwards from a height 1 m above the ground when he reaches point X . The maximum height the stone reaches is 3 m above the ground. The stone then falls onto the ground. (a) Find the linear speed of t"
+    "question": "A boy sits on the edge of a merry-go-round of radius 1.5 m (Fig ab). The merry-go-round rotates uniformly for a period of 2 s. The boy throws a stone vertically upwards from a height 1 m above the ground when he reaches point X . The maximum height the stone reaches is 3 m above the ground. The stone then falls onto the ground. (a) Find the linear speed of t",
+    "evidence": "圆周运动只给出水平初速。飞行时间取决于竖直运动，水平距离等于水平初速乘飞行时间。"
   },
   {
     "id": "tb-210-1",
@@ -10820,7 +10842,8 @@
   {
     "id": "tb-3A02-16",
     "links": [
-      111
+      111,
+      117
     ],
     "method": "reviewed",
     "score": 17.41,
@@ -10844,12 +10867,14 @@
         12.62
       ]
     ],
-    "question": "In Figure m, the part of the Pyrex rod in the oil seems to disappear. The refractive indices of water and oil are 1.33 and 1.47 respectively. (a) Estimate the refractive index of Pyrex. (1 mark) (b) Estimate the speed of light in Pyrex. (2 marks) (c) State the conditions for total internal reflection to occur at the oil-water interface. (3 marks)"
+    "question": "In Figure m, the part of the Pyrex rod in the oil seems to disappear. The refractive indices of water and oil are 1.33 and 1.47 respectively. (a) Estimate the refractive index of Pyrex. (1 mark) (b) Estimate the speed of light in Pyrex. (2 marks) (c) State the conditions for total internal reflection to occur at the oil-water interface. (3 marks)",
+    "evidence": "油到水时临界角为 arcsin(1.33/1.47) ≈ 64.8°。第 (c) 问还要求判断全内反射条件。"
   },
   {
     "id": "tb-3A02-17",
     "links": [
-      111
+      111,
+      117
     ],
     "method": "reviewed",
     "score": 11.68,
@@ -10876,7 +10901,8 @@
         6.28
       ]
     ],
-    "question": "(a) A common plane mirror consists of a glass sheet coated with silver on the back surface. When a light beam from an object falls on the mirror, it travels as shown in Figure n and several images of the object are formed. According to Figure n, name the phenomena that occur at P and Q . (2 marks) (b) A prism can be used as a ‘mirror’. (i) Which phenomenon i"
+    "question": "(a) A common plane mirror consists of a glass sheet coated with silver on the back surface. When a light beam from an object falls on the mirror, it travels as shown in Figure n and several images of the object are formed. According to Figure n, name the phenomena that occur at P and Q . (2 marks) (b) A prism can be used as a ‘mirror’. (i) Which phenomenon i",
+    "evidence": "棱镜替代平面镜的部分要求辨认全内反射并画出光路。"
   },
   {
     "id": "tb-3A02-18",
@@ -10948,7 +10974,8 @@
   {
     "id": "tb-3A02-20",
     "links": [
-      111
+      111,
+      117
     ],
     "method": "reviewed",
     "score": 33.8,
@@ -10974,7 +11001,8 @@
         17.38
       ]
     ],
-    "question": "A light beam is directed at a tank at an angle. The tank contains some sugar solution with a higher concentration near the bottom. The light beam bends downwards when passing through the solution (Fig r). (a) Describe how the refractive index of the sugar solution changes with the concentration. (1 mark) (b) The light beam now moves to a higher position and "
+    "question": "A light beam is directed at a tank at an angle. The tank contains some sugar solution with a higher concentration near the bottom. The light beam bends downwards when passing through the solution (Fig r). (a) Describe how the refractive index of the sugar solution changes with the concentration. (1 mark) (b) The light beam now moves to a higher position and ",
+    "evidence": "第 (b) 问要求判断光在浓度逐渐变化的糖液中是否发生全内反射，需要比较传播方向与折射率变化。"
   },
   {
     "id": "tb-3A02-21",
@@ -11482,6 +11510,7 @@
   {
     "id": "tb-3A03-10",
     "links": [
+      124,
       120,
       119
     ],
@@ -11511,7 +11540,8 @@
         21.83
       ]
     ],
-    "question": "An object is placed at a distance u from a lens, forming an image at a distance v from the lens on the other side. Which of the following descriptions about the lens is correct? A convex lens; focal length = uv u+v B convex lens; focal length = uv u−v C concave lens; focal length = uv u+v D concave lens; focal length = uv u−v"
+    "question": "An object is placed at a distance u from a lens, forming an image at a distance v from the lens on the other side. Which of the following descriptions about the lens is correct? A convex lens; focal length = uv u+v B convex lens; focal length = uv u−v C concave lens; focal length = uv u+v D concave lens; focal length = uv u−v",
+    "evidence": "已知物距与实像像距，用薄透镜公式得到 f = uv/(u + v)。单凭成像类型不能选出正确的式子。"
   },
   {
     "id": "tb-3A03-11",
@@ -13329,7 +13359,8 @@
     "id": "tb-3B05-24",
     "links": [
       138,
-      141
+      141,
+      145
     ],
     "method": "reviewed",
     "score": 20.04,
@@ -13357,7 +13388,8 @@
         18.98
       ]
     ],
-    "question": "Tom stands in a swimming pool as shown in Figure u. A toy boat is floating on the water surface. Tom moves his left hand up and down on the water surface to produce a continuous water wave. Assume the wave does not reflect at the side of the pool. (a) Tom thinks that the water wave can push the boat forwards. Explain whether he is correct. (2 marks) (b) Tom "
+    "question": "Tom stands in a swimming pool as shown in Figure u. A toy boat is floating on the water surface. Tom moves his left hand up and down on the water surface to produce a continuous water wave. Assume the wave does not reflect at the side of the pool. (a) Tom thinks that the water wave can push the boat forwards. Explain whether he is correct. (2 marks) (b) Tom ",
+    "evidence": "两手同相振动，程差为 42 − 30 = 12 cm，即 1.5 个波长，须用相消干涉解释船的运动。"
   },
   {
     "id": "tb-3B05-25",
@@ -13659,9 +13691,10 @@
   {
     "id": "tb-3B06-5",
     "links": [
-      149
+      141,
+      133
     ],
-    "method": "chapter-scoped text match",
+    "method": "reviewed",
     "score": 6.89,
     "evidenceTerms": [
       "slit",
@@ -13683,7 +13716,8 @@
         6.26
       ]
     ],
-    "question": "X and Y are visible lights of different colours. When they pass through a single slit, the diffraction pattern of X spreads out more than that of Y . This implies that A X travels slower than Y . B X travels faster than Y . C the frequency of X is higher than that of Y . D the frequency of X is lower than that of Y ."
+    "question": "X and Y are visible lights of different colours. When they pass through a single slit, the diffraction pattern of X spreads out more than that of Y . This implies that A X travels slower than Y . B X travels faster than Y . C the frequency of X is higher than that of Y . D the frequency of X is lower than that of Y .",
+    "evidence": "X、Y 通过同一道单缝，X 的衍射图样更宽。X 的波长较长，同介质下频率较低。题中没有双缝。"
   },
   {
     "id": "tb-3B06-6",
@@ -13782,9 +13816,9 @@
   {
     "id": "tb-3B06-9",
     "links": [
-      149
+      141
     ],
-    "method": "chapter-scoped text match",
+    "method": "reviewed",
     "score": 14.65,
     "evidenceTerms": [
       "slit",
@@ -13807,7 +13841,8 @@
         11.49
       ]
     ],
-    "question": "Infra-red radiation undergoes diffraction after passing through a slit. Which of the following changes can increase the amount of diffraction? (1) Increase the width of the slit. (2) Increase the wavelength of the infra-red radiation. (3) Increase the amplitude of the infra-red radiation. A (1) only B (2) only C (1) and (3) only D (2) and (3) only"
+    "question": "Infra-red radiation undergoes diffraction after passing through a slit. Which of the following changes can increase the amount of diffraction? (1) Increase the width of the slit. (2) Increase the wavelength of the infra-red radiation. (3) Increase the amplitude of the infra-red radiation. A (1) only B (2) only C (1) and (3) only D (2) and (3) only",
+    "evidence": "红外线通过一道狭缝。增大波长能增强衍射，增大缝宽会削弱衍射，振幅不决定衍射角。"
   },
   {
     "id": "tb-3B06-10",
@@ -14023,9 +14058,10 @@
   {
     "id": "tb-3B06-20",
     "links": [
-      149
+      149,
+      151
     ],
-    "method": "chapter-scoped text match",
+    "method": "reviewed",
     "score": 39.05,
     "evidenceTerms": [
       "slit",
@@ -14055,14 +14091,16 @@
         21.69
       ]
     ],
-    "question": "You are given a double slit, a laser pointer, a screen and a metre rule (Fig h). (a) Describe an experiment to estimate the wavelength of the light emitted from the laser pointer. Write the equations involved in calculating the wavelength. (5 marks) (b) State one safety precaution for the experiment in (a). (1 mark) (c) Explain why replacing the double slit "
+    "question": "You are given a double slit, a laser pointer, a screen and a metre rule (Fig h). (a) Describe an experiment to estimate the wavelength of the light emitted from the laser pointer. Write the equations involved in calculating the wavelength. (5 marks) (b) State one safety precaution for the experiment in (a). (1 mark) (c) Explain why replacing the double slit ",
+    "evidence": "第 (c) 问要求解释改用衍射光栅为何提高测量准确度，应补充光栅亮纹的特点。"
   },
   {
     "id": "tb-3B06-21",
     "links": [
-      149
+      149,
+      151
     ],
-    "method": "chapter-scoped text match",
+    "method": "reviewed",
     "score": 35.52,
     "evidenceTerms": [
       "slit",
@@ -14091,7 +14129,8 @@
         19.36
       ]
     ],
-    "question": "Monochromatic light is directed onto a double slit with slit separation 6 × 10 –4 m. Bright fringes with a fringe separation of 0.7 mm are formed on a screen 1.2 m behind the double slit. (a) Find the wavelength of light. (2 marks) (b) The screen is then moved to a position which is 6 m behind the double slit. Find the fringe separation. (1 mark) (c) The dou"
+    "question": "Monochromatic light is directed onto a double slit with slit separation 6 × 10 –4 m. Bright fringes with a fringe separation of 0.7 mm are formed on a screen 1.2 m behind the double slit. (a) Find the wavelength of light. (2 marks) (b) The screen is then moved to a position which is 6 m behind the double slit. Find the fringe separation. (1 mark) (c) The dou",
+    "evidence": "前两问计算双缝条纹，最后一问专门比较换成光栅后亮纹的变化。"
   },
   {
     "id": "tb-3B06-22",
@@ -14162,9 +14201,10 @@
   {
     "id": "tb-3B06-24",
     "links": [
-      152
+      111,
+      133
     ],
-    "method": "chapter-scoped text match",
+    "method": "reviewed",
     "score": 2.03,
     "evidenceTerms": [
       "line",
@@ -14186,7 +14226,8 @@
         1.23
       ]
     ],
-    "question": "A beam of UV radiation of wavelength 100 nm enters medium X from the air (Fig j). The green lines show its wavefronts and the orange line shows its travelling direction. It travels at 2.16 × 10 8 m s −1 in X . (a) Find the wavelength λ of the UV radiation in X . (2 marks) (b) Find the frequency f of the UV radiation in air and in X . (3 marks) (c) Find the a"
+    "question": "A beam of UV radiation of wavelength 100 nm enters medium X from the air (Fig j). The green lines show its wavefronts and the orange line shows its travelling direction. It travels at 2.16 × 10 8 m s −1 in X . (a) Find the wavelength λ of the UV radiation in X . (2 marks) (b) Find the frequency f of the UV radiation in air and in X . (3 marks) (c) Find the a",
+    "evidence": "紫外线由空气进入介质，频率不变。波长变为 100 × 2.16/3.00 = 72 nm，再用折射定律求方向。没有光栅或级次。"
   },
   {
     "id": "tb-3B06-25",
@@ -14222,9 +14263,10 @@
   {
     "id": "tb-3B06-26",
     "links": [
-      149
+      149,
+      145
     ],
-    "method": "chapter-scoped text match",
+    "method": "reviewed",
     "score": 27.94,
     "evidenceTerms": [
       "slit",
@@ -14251,7 +14293,8 @@
         11.9
       ]
     ],
-    "question": "An aluminium sheet with two narrow slits, X and Y , is placed in front of a microwave transmitter. X and Y are equidistant from the transmitter (Fig l). P is a point on the other side of the aluminium sheet and is equidistant from X and Y . A receiver connected to a computer is moved along PR . The computer records the data and generates a graph showing the "
+    "question": "An aluminium sheet with two narrow slits, X and Y , is placed in front of a microwave transmitter. X and Y are equidistant from the transmitter (Fig l). P is a point on the other side of the aluminium sheet and is equidistant from X and Y . A receiver connected to a computer is moved along PR . The computer records the data and generates a graph showing the ",
+    "evidence": "两缝微波到接收点的程差为 4 cm，对应 2λ。需按极大值的级次判定程差。"
   },
   {
     "id": "tb-3B06-27",
@@ -14397,9 +14440,11 @@
   {
     "id": "tb-3B07-2",
     "links": [
+      156,
+      158,
       375
     ],
-    "method": "chapter-scoped text match",
+    "method": "reviewed",
     "score": 13.59,
     "evidenceTerms": [
       "decibel",
@@ -14423,7 +14468,8 @@
         7.66
       ]
     ],
-    "question": "Which of the following statements about sound intensity level are correct? (1) With its sound intensity level higher than a certain level, a sound can be classified as ultrasound. (2) It depends on the amplitude of sound waves. (3) It is measured in decibels. A (1) and (2) only B (1) and (3) only C (2) and (3) only D (1), (2) and (3)"
+    "question": "Which of the following statements about sound intensity level are correct? (1) With its sound intensity level higher than a certain level, a sound can be classified as ultrasound. (2) It depends on the amplitude of sound waves. (3) It is measured in decibels. A (1) and (2) only B (1) and (3) only C (2) and (3) only D (1), (2) and (3)",
+    "evidence": "超声按频率划分，声强级则与振幅有关。现有声级卡能解释单位，前两项还需另两个概念。"
   },
   {
     "id": "tb-3B07-3",
@@ -14463,9 +14509,10 @@
   {
     "id": "tb-3B07-4",
     "links": [
+      147,
       155
     ],
-    "method": "chapter-scoped text match",
+    "method": "reviewed",
     "score": 15.13,
     "evidenceTerms": [
       "interference",
@@ -14489,14 +14536,16 @@
         5.46
       ]
     ],
-    "question": "Which of the following phenomena serve as strong evidence that sound is a wave? (1) Reflection of sound (2) Refraction of sound (3) Diffraction of sound (4) Interference of sound A (1) and (2) only B (1) and (3) only C (2) and (3) only D (3) and (4) only"
+    "question": "Which of the following phenomena serve as strong evidence that sound is a wave? (1) Reflection of sound (2) Refraction of sound (3) Diffraction of sound (4) Interference of sound A (1) and (2) only B (1) and (3) only C (2) and (3) only D (3) and (4) only",
+    "evidence": "要区分哪些现象能确证波动性。衍射和干涉是本题选择 (3)、(4) 的依据。"
   },
   {
     "id": "tb-3B07-5",
     "links": [
-      155
+      154,
+      138
     ],
-    "method": "chapter-scoped text match",
+    "method": "reviewed",
     "score": 7.5,
     "evidenceTerms": [
       "bend",
@@ -14518,7 +14567,8 @@
         4.97
       ]
     ],
-    "question": "A wave travels from region P to region Q . Figure c shows the wavefronts of the wave. Which of the following combinations is not possible? Option Type of wave Region P Region Q A EM waves water air B water waves shallow water deep water C sound waves wood air D light waves glass air"
+    "question": "A wave travels from region P to region Q . Figure c shows the wavefronts of the wave. Which of the following combinations is not possible? Option Type of wave Region P Region Q A EM waves water air B water waves shallow water deep water C sound waves wood air D light waves glass air",
+    "evidence": "要从波阵面间距判断传播速度。声音从木材传到空气会变慢，水波由浅到深则变快。"
   },
   {
     "id": "tb-3B07-6",
@@ -14558,9 +14608,11 @@
   {
     "id": "tb-3B07-7",
     "links": [
-      155
+      155,
+      145,
+      133
     ],
-    "method": "chapter-scoped text match",
+    "method": "reviewed",
     "score": 12.01,
     "evidenceTerms": [
       "interference",
@@ -14582,7 +14634,8 @@
         5
       ]
     ],
-    "question": "In an experiment studying the interference of sound, two loudspeakers S 1 and S 2 emit sound waves in phase. Constructive interference occurs at P where S 1 P = 2.4 m and S 2 P = 4.4 m. Given that the speed of sound in air is 340 m s −1 , which of the following is not a possible frequency of the sound waves produced by the loudspeakers? A 85 Hz B 170 Hz C 34"
+    "question": "In an experiment studying the interference of sound, two loudspeakers S 1 and S 2 emit sound waves in phase. Constructive interference occurs at P where S 1 P = 2.4 m and S 2 P = 4.4 m. Given that the speed of sound in air is 340 m s −1 , which of the following is not a possible frequency of the sound waves produced by the loudspeakers? A 85 Hz B 170 Hz C 34",
+    "evidence": "须比较 2 m 程差与各选项波长的比值。85 Hz 时波长为 4 m，程差为半个波长。"
   },
   {
     "id": "tb-3B07-8",
@@ -14965,9 +15018,11 @@
   {
     "id": "tb-3B07-25",
     "links": [
-      155
+      155,
+      145,
+      141
     ],
-    "method": "chapter-scoped text match",
+    "method": "reviewed",
     "score": 18.05,
     "evidenceTerms": [
       "diffract",
@@ -14993,7 +15048,8 @@
         10.6
       ]
     ],
-    "question": "Two loudspeakers S 1 and S 2 are connected to a signal generator (Fig ab). The signal generator is set to 1.4 kHz. O is a point at equidistance from S 1 and S 2 . As a student walks from O to Q , he hears a loud sound at O , then a soft sound at P and another loud sound at Q . The speed of sound in air is 340 m s −1 . (a) Name the wave phenomenon that causes"
+    "question": "Two loudspeakers S 1 and S 2 are connected to a signal generator (Fig ab). The signal generator is set to 1.4 kHz. O is a point at equidistance from S 1 and S 2 . As a student walks from O to Q , he hears a loud sound at O , then a soft sound at P and another loud sound at Q . The speed of sound in air is 340 m s −1 . (a) Name the wave phenomenon that causes",
+    "evidence": "两个扬声器造成响度交替变化，须求极弱与极强点的程差。移走一个声源后的问题还涉及衍射。"
   },
   {
     "id": "tb-3B07-26",
@@ -15106,7 +15162,8 @@
     "id": "tb-3B07-29",
     "links": [
       155,
-      375
+      145,
+      133
     ],
     "method": "reviewed",
     "score": 14.08,
@@ -15132,7 +15189,8 @@
         10.52
       ]
     ],
-    "question": "Two loudspeakers X and Y are connected to a signal generator set at 850 Hz (Fig ag). Point O is the mid-point of XY . At first, only loudspeaker X is turned on. (a) The speed of sound in air is 340 m s −1 . Find the wavelength of the sound wave emitted by loudspeaker X . (2 marks) (b) A sound intensity level meter is placed at Q to measure the loudness of so"
+    "question": "Two loudspeakers X and Y are connected to a signal generator set at 850 Hz (Fig ag). Point O is the mid-point of XY . At first, only loudspeaker X is turned on. (a) The speed of sound in air is 340 m s −1 . Find the wavelength of the sound wave emitted by loudspeaker X . (2 marks) (b) A sound intensity level meter is placed at Q to measure the loudness of so",
+    "evidence": "波长为 340/850 = 0.40 m。由程差求出 SY = 1.70 m。可将日常声级量级降为次要参考。"
   },
   {
     "id": "tb-3B07-30",
@@ -19912,7 +19970,8 @@
     "id": "tb-407-22",
     "links": [
       212,
-      220
+      220,
+      191
     ],
     "method": "reviewed",
     "score": 7.2,
@@ -19943,7 +20002,8 @@
         5.6
       ]
     ],
-    "question": "A residual current circuit breaker (RCCB) (the one with blue switch in Fig s) is a device installed in the consumer unit. It would break the circuit when the currents in the live and neutral wire are different in size. Figure t shows schematically the structure of an RCCB. The live (L) and neutral (N) wires are very close to each other. If an e.m.f. is induc"
+    "question": "A residual current circuit breaker (RCCB) (the one with blue switch in Fig s) is a device installed in the consumer unit. It would break the circuit when the currents in the live and neutral wire are different in size. Figure t shows schematically the structure of an RCCB. The live (L) and neutral (N) wires are very close to each other. If an e.m.f. is induc",
+    "evidence": "第 (b) 问要求说明为什么在活线断开电路。电磁感应机制只解释了检测部分。"
   },
   {
     "id": "tb-407-23",
@@ -20816,7 +20876,8 @@
     "id": "tb-408-24",
     "links": [
       225,
-      193
+      193,
+      222
     ],
     "method": "reviewed",
     "score": 39.22,
@@ -20846,7 +20907,8 @@
         25.09
       ]
     ],
-    "question": "(a) State one difference between a.c. and d.c. (1 mark) (b) Transformers are used in a.c. transmission. (i) What is the main function of a transformer? (1 mark) (ii) Describe how transformers are used in the transmission of electrical power from a power station in a remote district to the city. (2 marks) (c) Figure t (p.347) shows the graph of I p against I "
+    "question": "(a) State one difference between a.c. and d.c. (1 mark) (b) Transformers are used in a.c. transmission. (i) What is the main function of a transformer? (1 mark) (ii) Describe how transformers are used in the transmission of electrical power from a power station in a remote district to the city. (2 marks) (c) Figure t (p.347) shows the graph of I p against I ",
+    "evidence": "第 (c) 问由原、副线圈电流关系求匝数比并分析能量损耗。变压器卡也包含功率与效率。"
   },
   {
     "id": "tb-501-1",
@@ -21253,7 +21315,8 @@
   {
     "id": "tb-501-17",
     "links": [
-      377
+      377,
+      230
     ],
     "method": "reviewed",
     "score": 22.48,
@@ -21277,7 +21340,8 @@
         9.68
       ]
     ],
-    "question": "In a physics lesson, your teacher gives you a pure β source and asks you to verify that β particles are negatively charged by using the apparatus shown in Figure h. Describe the procedures of the experiment with the aid of suitable diagrams and state the expected results. (7 marks)"
+    "question": "In a physics lesson, your teacher gives you a pure β source and asks you to verify that β particles are negatively charged by using the apparatus shown in Figure h. Describe the procedures of the experiment with the aid of suitable diagrams and state the expected results. (7 marks)",
+    "evidence": "读数须和本底计数率比较，才能识别偏转后的 β 辐射信号。可作辅助链接。"
   },
   {
     "id": "tb-501-18",
@@ -21554,7 +21618,7 @@
         0
       ]
     ],
-    "question": "Which of the following objects is suitable for using carbon-14 dating to estimate its age? A Coal B Rock C Ancient copper cooking utensil D Ancient ceramic vase"
+    "question": "Which of the following objects is suitable for using carbon-14 dating to estimate its age? A Charcoal from an ancient hearth B Rock C Ancient copper cooking utensil D Ancient ceramic vase"
   },
   {
     "id": "tb-502-5",
@@ -21737,9 +21801,10 @@
   {
     "id": "tb-502-11",
     "links": [
-      236
+      236,
+      230
     ],
-    "method": "chapter-scoped text match",
+    "method": "reviewed",
     "score": 20.87,
     "evidenceTerms": [
       "radioactive",
@@ -21762,7 +21827,8 @@
         15.62
       ]
     ],
-    "question": "An initial count rate of R is recorded when a radioactive sample is placed near a GM counter. After one half-life, the count rate drops to 493 counts per minute. After another half-life, the count rate becomes 268 counts per minute. Suppose the background count rate is not negligible. Estimate the value of R (measured in counts per minute). A 720 B 940 C 990"
+    "question": "An initial count rate of R is recorded when a radioactive sample is placed near a GM counter. After one half-life, the count rate drops to 493 counts per minute. After another half-life, the count rate becomes 268 counts per minute. Suppose the background count rate is not negligible. Estimate the value of R (measured in counts per minute). A 720 B 940 C 990",
+    "evidence": "由 493 与 268 两次读数求出本底 43 min⁻¹，扣除本底后才能反推初始读数约 940 min⁻¹。"
   },
   {
     "id": "tb-502-17",
@@ -21795,7 +21861,9 @@
   {
     "id": "tb-502-18",
     "links": [
-      236
+      236,
+      228,
+      231
     ],
     "method": "reviewed",
     "score": 15.56,
@@ -21823,7 +21891,8 @@
         10.03
       ]
     ],
-    "question": "Some smoke detectors contain two metal plates and an α source (Fig e). Under normal conditions, the α particles emitted ionize the air molecules between the metal plates and allow a current to flow between them. When smoke particles enter the detector, the current drops. This triggers the alarm to sound. (a) Explain why the current drops when smoke particles"
+    "question": "Some smoke detectors contain two metal plates and an α source (Fig e). Under normal conditions, the α particles emitted ionize the air molecules between the metal plates and allow a current to flow between them. When smoke particles enter the detector, the current drops. This triggers the alarm to sound. (a) Explain why the current drops when smoke particles",
+    "evidence": "烟雾探测器需要足够的电离能力，并需限制辐射外泄。半衰期只解释最后一问。"
   },
   {
     "id": "tb-502-19",
@@ -21858,7 +21927,8 @@
     "id": "tb-502-20",
     "links": [
       233,
-      236
+      236,
+      378
     ],
     "method": "reviewed",
     "score": 18.42,
@@ -21887,12 +21957,14 @@
         16.92
       ]
     ],
-    "question": "Radioactive nuclide A undergoes a number of decays to form a stable nuclide D (Fig f ). The half-life of A is 14 billion years. (a) How many neutrons does A have? (1 mark) (b) How many α particles are emitted during the part of the decay series from C to D ? (1 mark) (c) Are B and C isotopes of the same element? Explain your answer. (2 marks) (d) A sample of"
+    "question": "Radioactive nuclide A undergoes a number of decays to form a stable nuclide D (Fig f ). The half-life of A is 14 billion years. (a) How many neutrons does A have? (1 mark) (b) How many α particles are emitted during the part of the decay series from C to D ? (1 mark) (c) Are B and C isotopes of the same element? Explain your answer. (2 marks) (d) A sample of",
+    "evidence": "题给半衰期长达 140 亿年，短时测量中读数的差异要用放射性衰变的随机性解释。"
   },
   {
     "id": "tb-502-21",
     "links": [
-      236
+      236,
+      231
     ],
     "method": "reviewed",
     "score": 23.13,
@@ -21920,12 +21992,13 @@
         16.96
       ]
     ],
-    "question": "In a dairy factory, a radioactive source is used to monitor the volume of milk in a box (Fig g). Normally, a box of milk should be filled to a certain level. When it passes between the source and the detector, the detector is just below the level of the milk. (a) How would this set-up identify the boxes with insufficient volume of milk? (2 marks) (b) Two rad"
+    "question": "In a dairy factory, a radioactive source is used to monitor the volume of milk in a box (Fig g). Normally, a box of milk should be filled to a certain level. When it passes between the source and the detector, the detector is just below the level of the milk. (a) How would this set-up identify the boxes with insufficient volume of milk? (2 marks) (b) Two rad",
+    "evidence": "牛奶不足时透射辐射增多，探测计数率上升。后半题比较两种放射源时再用半衰期。"
   },
   {
     "id": "tb-502-22",
     "links": [
-      236
+      231
     ],
     "method": "reviewed",
     "score": 3.04,
@@ -21946,13 +22019,14 @@
         1.46
       ]
     ],
-    "question": "In radiotherapy treatment, a radioactive source emitting γ rays is made to rotate around a patient’s body to kill cancer cells (Fig i). (a) Explain why α radiation and β radiation are not suitable for this therapy. (1 mark) (b) What will happen if the radioactive source is fixed in position instead of rotating around the patient’s body? (2 marks)"
+    "question": "In radiotherapy treatment, a radioactive source emitting γ rays is made to rotate around a patient’s body to kill cancer cells (Fig i). (a) Explain why α radiation and β radiation are not suitable for this therapy. (1 mark) (b) What will happen if the radioactive source is fixed in position instead of rotating around the patient’s body? (2 marks)",
+    "evidence": "题目比较 α、β、γ 穿过人体组织的能力，并问旋转照射的作用。两问都不需要计算放射源的半衰期。"
   },
   {
     "id": "tb-502-23",
     "links": [
-      381,
-      236
+      231,
+      378
     ],
     "method": "reviewed",
     "score": 7.81,
@@ -21981,7 +22055,8 @@
         2.57
       ]
     ],
-    "question": "A radioactive source is used in a factory to monitor the thickness of aluminium sheets produced (Fig j). The standard thickness should be 2 mm. (a) Suggest which type of radioactive source ( α , β or γ ) should be used. Explain briefly. (4 marks) (b) When an aluminium sheet of standard thickness passes the detector, the count rate recorded is about 60 counts"
+    "question": "A radioactive source is used in a factory to monitor the thickness of aluminium sheets produced (Fig j). The standard thickness should be 2 mm. (a) Suggest which type of radioactive source ( α , β or γ ) should be used. Explain briefly. (4 marks) (b) When an aluminium sheet of standard thickness passes the detector, the count rate recorded is about 60 counts",
+    "evidence": "铝片部分吸收 β 辐射，变厚时计数率下降。厚度恒定时仍有随机涨落。探测计数率不能直接当作源的活度，题中也没有半衰期计算。"
   },
   {
     "id": "tb-502-24",
@@ -22330,9 +22405,10 @@
   {
     "id": "tb-503-7",
     "links": [
+      241,
       240
     ],
-    "method": "chapter-scoped text match",
+    "method": "reviewed",
     "score": 20.2,
     "evidenceTerms": [
       "fission",
@@ -22358,7 +22434,8 @@
         5.93
       ]
     ],
-    "question": "Uranium-235 only makes up 0.7% of the natural uranium. The concentration of uranium-235 is enriched to above 3% in the fuel used in nuclear power plants. Having a higher concentration of uranium-235, A neutrons in the fuel travel at a higher speed. B a neutron is more likely to trigger further fission when being released. C more neutrons are produced when a "
+    "question": "Uranium-235 only makes up 0.7% of the natural uranium. The concentration of uranium-235 is enriched to above 3% in the fuel used in nuclear power plants. Having a higher concentration of uranium-235, A neutrons in the fuel travel at a higher speed. B a neutron is more likely to trigger further fission when being released. C more neutrons are produced when a ",
+    "evidence": "提高铀 235 丰度会提高中子引发下一次裂变的机会，考查维持链式反应的条件。"
   },
   {
     "id": "tb-503-9",
@@ -22464,7 +22541,10 @@
   {
     "id": "tb-503-12",
     "links": [
-      240
+      240,
+      241,
+      243,
+      246
     ],
     "method": "reviewed",
     "score": 22.39,
@@ -22493,7 +22573,8 @@
         12.35
       ]
     ],
-    "question": "In March 2011, a nuclear accident happened at the Fukushima Nuclear Power Station in Japan. Some radioactive substances leaked into the surrounding areas. One of the leaking substances was iodine-131. It is produced from the following reaction: U 92 235 + n 0 1 → I 53 131 + Y 39 102 + x n 0 1 (a) Find the value of x . (1 mark) (b) Explain the importance of t"
+    "question": "In March 2011, a nuclear accident happened at the Fukushima Nuclear Power Station in Japan. Some radioactive substances leaked into the surrounding areas. One of the leaking substances was iodine-131. It is produced from the following reaction: U 92 235 + n 0 1 → I 53 131 + Y 39 102 + x n 0 1 (a) Find the value of x . (1 mark) (b) Explain the importance of t",
+    "evidence": "第 (b) 问考中子维持链式反应。第 (c) 问由质量亏损 0.186146 u 换算释放的能量约 173 MeV。"
   },
   {
     "id": "tb-503-13",
@@ -23960,7 +24041,8 @@
     "id": "tb-E102-30",
     "links": [
       252,
-      253
+      253,
+      255
     ],
     "method": "reviewed",
     "score": 15.86,
@@ -23992,7 +24074,8 @@
         12.91
       ]
     ],
-    "question": "Figure m shows the orbits of two objects X and Y around the Sun. The orbits of X and Y are circular and elliptical respectively, and the two orbits intersect at P . O is the mid-point of the two foci of the elliptical orbit. OP is the diameter of the orbit of X . (a) Indicate the position of the Sun in Figure m. Hence, state where Y attains its maximum speed"
+    "question": "Figure m shows the orbits of two objects X and Y around the Sun. The orbits of X and Y are circular and elliptical respectively, and the two orbits intersect at P . O is the mid-point of the two foci of the elliptical orbit. OP is the diameter of the orbit of X . (a) Indicate the position of the Sun in Figure m. Hence, state where Y attains its maximum speed",
+    "evidence": "轨道焦点和面积定律已覆盖。比较两天体的公转周期还需要 T² 与半长轴三次方成正比。"
   },
   {
     "id": "tb-E103-1",
@@ -24388,6 +24471,7 @@
   {
     "id": "tb-E103-13",
     "links": [
+      266,
       264
     ],
     "method": "reviewed",
@@ -24412,11 +24496,13 @@
         15.73
       ]
     ],
-    "question": "(For Q13–14.) Apparent brightness is plotted against distance from the Earth for stars with luminosities L 1 and L 2 (Fig e). Consider stars P , Q and R on the curves. Which star(s) has/have the largest value of apparent magnitude? A Q B R C P and R D P and Q"
+    "question": "(For Q13–14.) Apparent brightness is plotted against distance from the Earth for stars with luminosities L 1 and L 2 (Fig e). Consider stars P , Q and R on the curves. Which star(s) has/have the largest value of apparent magnitude? A Q B R C P and R D P and Q",
+    "evidence": "从图中找到视亮度最小的恒星后，须知道视亮度越小，视星等越大。"
   },
   {
     "id": "tb-E103-14",
     "links": [
+      268,
       264
     ],
     "method": "reviewed",
@@ -24442,7 +24528,8 @@
         17.26
       ]
     ],
-    "question": "(For Q13–14.) Apparent brightness is plotted against distance from the Earth for stars with luminosities L 1 and L 2 (Fig e). Consider stars P , Q and R on the curves. Which star(s) has/have the smallest value of absolute magnitude? A Q B R C P and R D P and Q"
+    "question": "(For Q13–14.) Apparent brightness is plotted against distance from the Earth for stars with luminosities L 1 and L 2 (Fig e). Consider stars P , Q and R on the curves. Which star(s) has/have the smallest value of absolute magnitude? A Q B R C P and R D P and Q",
+    "evidence": "题目比较绝对星等。须把恒星放到统一的 10 pc 距离，再按光度比较星等。"
   },
   {
     "id": "tb-E103-15",
@@ -26384,7 +26471,7 @@
         0.45
       ]
     ],
-    "question": "The minimum angular separation between two point sources of violet light which can be resolved by John’s eyes is θ . Which of the following could be the angular separation between two point sources of red light which can be resolved by his eyes? (1) 0.6 θ (2) 1.5 θ (3) 2 θ A (3) only B (1) and (2) only C (2) and (3) only D (1), (2) and (3)"
+    "question": "John can just resolve two point sources of violet light (400 nm) separated by an angle θ. With the same pupil diameter, at which of the following angular separations can he resolve two point sources of red light (700 nm)? (1) 0.6 θ (2) 1.5 θ (3) 2 θ A (3) only B (1) and (2) only C (2) and (3) only D (1), (2) and (3)"
   },
   {
     "id": "tb-E203-5",
@@ -28845,7 +28932,7 @@
         2.74
       ]
     ],
-    "question": "Which of the following statements about non-renewable energy sources are correct? (1) Greenhouse gases are produced when using these energy sources to generate electricity. (2) They will be depleted. (3) They are the main energy sources used to generate electricity globally. A (1) and (2) only B (1) and (3) only C (2) and (3) only D (1), (2) and (3)"
+    "question": "Which statements about non-renewable energy sources are correct? (1) Burning fossil fuels to generate electricity releases carbon dioxide. (2) The reserves of non-renewable energy sources are finite. (3) Coal, natural gas and nuclear fuels are non-renewable energy sources. A (1) and (2) only B (1) and (3) only C (2) and (3) only D (1), (2) and (3)"
   },
   {
     "id": "tb-E304-3",
@@ -29641,7 +29728,7 @@
         5.53
       ]
     ],
-    "question": "Which of the following statements about a lens with a power of –10 D is/are correct? (1) It is a concave lens. (2) Its focal length is 10 cm. (3) It bends light more than a lens with a power of –5 D. A (2) only B (1) and (2) only C (1) and (3) only D (1), (2) and (3)"
+    "question": "Which of the following statements about a lens with a power of –10 D is/are correct? (1) It is a concave lens. (2) The magnitude of its focal length is 10 cm. (3) It bends light more than a lens with a power of –5 D. A (2) only B (1) and (2) only C (1) and (3) only D (1), (2) and (3)"
   },
   {
     "id": "tb-E401-7",

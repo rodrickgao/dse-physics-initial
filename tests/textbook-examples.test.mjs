@@ -37,9 +37,28 @@ test('both editions give the recalculated collision energies and resistance erro
   for (const language of ['eng', 'chn']) {
     const collision = read(`${base}/${language}/207.json`)['ex-207-3'].answer;
     assert.match(collision, /= 1\.00 J/);
-    assert.match(collision, /\(0\.5 \+ 2\.0\) × 0\.4<sup>2<\/sup> = 0\.200 J/);
+    assert.match(collision, /\(0\.5 \+ 1\.5\) × 0\.5<sup>2<\/sup> = 0\.250 J/);
     const resistance = read(`${base}/${language}/403.json`)['ex-403-7'].answer;
     assert.match(resistance, /≈ 0\.0200%/);
     assert.match(resistance, /≈ 16\.7%/);
+  }
+});
+
+test('worked examples agree with both diagrams and the stated data', () => {
+  for (const language of ['eng','chn']) {
+    const example = key => read(`${base}/${language}/${key.split('-')[1]}.json`)[key];
+    const steam = example('ex-104-7');
+    assert.match(steam.answer, /0\.0664 kg/);
+    assert.match(steam.answer, /88\.8 °C/);
+    assert.match(example('ex-203-6').answer, /600\.6 N ≈ 601 N/);
+    assert.match(example('ex-207-1').answer.split('<p>').at(-1), /1\.6 kg/);
+    assert.match(example('ex-207-3').question, /0\.5 m s/);
+    assert.match(example('ex-207-3').answer, /m = 1\.5 kg/);
+    assert.match(example('ex-402-13').answer, /V<sup>2<\/sup>\/R = 12/);
+    const cables = example('ex-408-5');
+    assert.match(cables.question, /\(a\) 400 V/);
+    assert.match(cables.answer, /12\.5%/);
+    for (const key of ['104-7','203-6','207-1','207-3','402-13','408-5'])
+      assert.doesNotMatch(example('ex-'+key).tips, /Editorial check|編輯核對/);
   }
 });

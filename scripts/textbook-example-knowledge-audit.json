@@ -131,7 +131,7 @@
       20,
       21
     ],
-    "contentSha256": "2c9b16f67c22b9a51d3f1aa39c7acee27d1912cd35353c5cf51d718263cdb760"
+    "contentSha256": "a4c006c1de3508f73386feb37b6a4c5b7570ef7011c600345cf2ce665239733f"
   },
   "ex-104-8": {
     "title": "Heating water",
@@ -419,7 +419,7 @@
       60,
       62
     ],
-    "contentSha256": "e25a9fe63ba0cbf4ffaa1c73093659ad28b9bf2d9766cd9b494fecd44b4bf801"
+    "contentSha256": "01d88df86ba5a91655001881a6e744401922a030148b47b80cab047c25bf430a"
   },
   "ex-203-7": {
     "title": "Feeling of weight in a lift",
@@ -709,7 +709,7 @@
     "knowledge": [
       89
     ],
-    "contentSha256": "8511c451b7488a0107dcc2ea8c2a82bef8e801b3a30e64ce09852cfd81ac3bec"
+    "contentSha256": "4891e79a89aa6389f5251ec63e9e149629db088015d0eac01c3821c05e2989f1"
   },
   "ex-207-2": {
     "title": "Skaters pushing each other",
@@ -724,7 +724,7 @@
       91,
       92
     ],
-    "contentSha256": "387702c4272f78c3706b85a462b144e16f9aeb837058a41cb891fbdbe80976ff"
+    "contentSha256": "6702df0199af8e6852d80fa727d7fc0f46cd73bbcfa50e3ca9b1c5a1dbe21f9c"
   },
   "ex-207-4": {
     "title": "Trolleys moving in opposite directions",
@@ -1239,7 +1239,8 @@
   "ex-3B05-1": {
     "title": "Wave pattern produced in a ripple tank",
     "knowledge": [
-      136
+      136,
+      133
     ],
     "contentSha256": "46b246fd72e28897f167e5e9bd58c74e1292645b67d8f107e17445b9ff8420ff"
   },
@@ -1323,7 +1324,7 @@
   "ex-3B06-3": {
     "title": "Multi-coloured interference pattern",
     "knowledge": [
-      150
+      152
     ],
     "contentSha256": "09e22ade9a18941fea4258e158ce589e76f646959a747a21dfb120865c599e9e"
   },
@@ -1621,7 +1622,7 @@
       185,
       186
     ],
-    "contentSha256": "ac75a3c907ac50706aae04a0317ff1f9d9ee2af94cbde1dee24314c58e3b1b9a"
+    "contentSha256": "ba32506cd12e9f589dde6ee1002f2b53a2d98d126e27dcf0fe74b15145dd2751"
   },
   "ex-403-1": {
     "title": "Short circuit",
@@ -1979,9 +1980,7 @@
     "knowledge": [
       417
     ],
-    "contentSha256": "7a092ef2d8f16c34f386ceee7e7a8630dfd5ca2404ac751dd6af00de1fc6c7e5",
-    "review": "2026-10-10-generator-split",
-    "evidence": "Question explicitly states that the current is produced by a simple a.c. generator."
+    "contentSha256": "7a092ef2d8f16c34f386ceee7e7a8630dfd5ca2404ac751dd6af00de1fc6c7e5"
   },
   "ex-407-7": {
     "title": "Calculation of flux linkage",
@@ -2044,7 +2043,7 @@
       186,
       225
     ],
-    "contentSha256": "c50897f5d5ab74473a9d7955e7385f404c70ee5fcf7bb31fdb5d519e5f12874c"
+    "contentSha256": "fce823a138f374c47f2ca4f0ecd5f3ecdb3de53b0cfb90d898ea6310cf17d055"
   },
   "ex-408-6": {
     "title": "A power transmission system",
@@ -2682,7 +2681,8 @@
   "ex-E303-5": {
     "title": "Radiation through different windows",
     "knowledge": [
-      402
+      402,
+      290
     ],
     "contentSha256": "673995029f6f3694d586a19ec15c126fa8ce549fc2264c846bee701cfc6c5eb0"
   },

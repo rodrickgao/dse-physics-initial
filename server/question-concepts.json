@@ -1,0 +1,122 @@
+{
+ "2014|paper-1a|23": {
+  "chn": [
+   "點電荷的電勢",
+   "以無限遠為零電勢時，孤立點電荷在距離 r 處產生的電勢為 V = kQ/r。比較兩點電勢時，先量出它們到電荷的距離。"
+  ],
+  "eng": [
+   "Potential of a point charge",
+   "With zero potential at infinity, an isolated point charge produces a potential V = kQ/r. Compare distances from the charge using the inverse first power of r."
+  ]
+ },
+ "2014|paper-2|1.2": {
+  "chn": [
+   "恆星的平均間距",
+   "把星系近似為圓柱體，先用體積除以恆星數目。每顆恆星平均佔有的體積取立方根，便可估算間距。"
+  ],
+  "eng": [
+   "Mean stellar separation",
+   "Approximate the galaxy as a cylinder. Divide its volume by the number of stars, then take the cube root to estimate a typical separation."
+  ]
+ },
+ "2018|paper-2|3.6": {
+  "chn": [
+   "外牆的反射與吸熱",
+   "受相同陽光照射時，反射率較高的不透明牆面吸收較少輻射。牆面顏色本身不足以確定材料的熱導率。"
+  ],
+  "eng": [
+   "Reflection from an external wall",
+   "An opaque wall that reflects a larger fraction of incident sunlight absorbs less of it. Colour alone does not determine the thermal conductivity of the wall."
+  ]
+ },
+ "2019|paper-2|2.1": {
+  "chn": [
+   "吸收光譜",
+   "連續光譜通過較冷氣體時，原子吸收特定波長的光。這些波長的光強下降，觀察者便看見暗線。"
+  ],
+  "eng": [
+   "Absorption spectra",
+   "When a continuous spectrum passes through cooler gas, atoms absorb light at specific wavelengths. The reduced intensity at those wavelengths produces dark lines."
+  ]
+ },
+ "2021|paper-1a|8": {
+  "chn": [
+   "衰變與反沖",
+   "靜止原子核衰變為兩個產物時，兩者的動量大小相等、方向相反。由 K = p²/(2m) 可比較它們在非相對論近似下的動能。"
+  ],
+  "eng": [
+   "Recoil in a two-body decay",
+   "If a nucleus initially at rest decays into two products, their momenta are equal in magnitude and opposite in direction. Compare their non-relativistic kinetic energies using K = p²/(2m)."
+  ]
+ },
+ "2022|paper-2|1.2": {
+  "chn": [
+   "三顆恆星的圓周運動",
+   "先把另外兩顆恆星施加的引力作矢量相加。合力指向軌道中心，大小等於 mω²r。半徑 r 是恆星至軌道中心的距離。"
+  ],
+  "eng": [
+   "Circular motion of three stars",
+   "Add the gravitational forces due to the other two stars as vectors. The resultant points towards the centre and has magnitude mω²r, where r is the distance from the star to the centre of its orbit."
+  ]
+ },
+ "2025|paper-2|2.3": {
+  "chn": [
+   "類氫原子的激發態",
+   "基態的主量子數為 1，每升高一個激發級別，主量子數便增加 1。把相應的 n 代入題目指定的能級公式。"
+  ],
+  "eng": [
+   "Excited states of a hydrogen-like atom",
+   "The ground state has n = 1. Increase n by one for each successive excited state, then use the energy formula given for the ion in the question."
+  ]
+ },
+ "2026|paper-1a|32": {
+  "chn": [
+   "有效劑量與放射強度",
+   "有效劑量考慮輻射種類和不同組織的敏感度，單位是希沃特（Sv）。放射強度表示每秒衰變的次數，單位是貝克（Bq）。"
+  ],
+  "eng": [
+   "Effective dose and activity",
+   "Effective dose accounts for radiation type and the sensitivities of exposed tissues. It is measured in sieverts (Sv). Activity counts decays per second and is measured in becquerels (Bq)."
+  ]
+ },
+ "2026|paper-2|4.8": {
+  "chn": [
+   "放射性核素成像的輻射防護",
+   "本題的示蹤劑會發出致電離輻射。判斷注射前的安全措施時，要考慮胎兒可能受到的輻射照射。"
+  ],
+  "eng": [
+   "Radiation protection in radionuclide imaging",
+   "The tracer in this question emits ionising radiation. When comparing the precautions before injection, consider potential exposure of a developing fetus."
+  ]
+ },
+ "ex-204-6": {
+  "chn": [
+   "力的矢量合成",
+   "用同一比例尺，按各力的方向把力矢量首尾相接。從第一個矢量的起點指向最後一個矢量終點的箭嘴代表合力。"
+  ],
+  "eng": [
+   "Adding forces graphically",
+   "Draw each force to the same scale, placing the tail of each arrow at the head of the previous one. The resultant runs from the first tail to the last head."
+  ]
+ },
+ "ex-E303-7": {
+  "chn": [
+   "電池的充電時間",
+   "在電壓和電流不變且忽略損耗時，充電功率 P = VI，充電時間 t = ΔE/P。能量用 kW h、功率用 kW 時，時間以小時計。"
+  ],
+  "eng": [
+   "Battery charging time",
+   "At constant voltage and current with negligible losses, P = VI and t = ΔE/P. Use the energy added in kWh and the charging power in kW to obtain the time in hours."
+  ]
+ },
+ "ex-E303-11": {
+  "chn": [
+   "每客公里的能耗與排放",
+   "先比較兩種交通工具每位乘客每公里的能耗或排放量，再把差值乘以乘客人數和行程距離。"
+  ],
+  "eng": [
+   "Energy use and emissions per passenger-kilometre",
+   "Compare energy use or emissions per passenger-kilometre for the two modes of transport. Multiply the difference by the passenger count and the distance travelled."
+  ]
+ }
+}

@@ -2,6 +2,7 @@ import { isSupervision } from '../lib/supervision';
 import { studyApiUrl } from '../lib/supervision';
 import { QuestionMarks } from '../components/QuestionMarks';
 import { NavigatorToggle } from '../components/NavigatorToggle';
+import { QuestionConcept } from '../components/QuestionConcept';
 import { SearchReturn } from '../components/SearchReturn';
 import { useMembership, MemberNotice } from '../components/Membership';
 import { track } from '../lib/activity';
@@ -174,6 +175,7 @@ export function PapersView({ mastered = {}, setProgress, saving, directoryVersio
             {paperIndex < 3 ? <StudyQuestion key={key} year={year} language={language} questionKey={key} question={question} ScanImages={ScanImages}/> : <ReportPage year={year.year} language={editionLanguage} page={questionIndex}/>}
             {!membership.active && !network.linksAvailable && <MemberNotice/>}{(membership.active||network.linksAvailable) && !!network.links?.length && <section className="related-panel"><div><BookOpen /><strong>{"关联知识点"}</strong></div><div>{sortKnowledge(network.links,language).map((link) => <button key={`${link.sequence}-${link.type}`} onClick={() => openKnowledge(link.sequence)}><span>{knowledgeNumber(link.sequence, language)}</span> · {knowledgeTitle(link.sequence, language)}</button>)}</div></section>}
             {(membership.active||network.linksAvailable) && !!network.relatedLinks?.length && <section className="related-panel"><div><BookOpen /><strong>定律／前置背景（不计直接题频）</strong></div><div>{sortKnowledge(network.relatedLinks,language).map(link => <button key={link.sequence} onClick={() => openKnowledge(link.sequence)}><span>{knowledgeNumber(link.sequence, language)}</span> · {knowledgeTitle(link.sequence, language)}</button>)}</div></section>}
+            <QuestionConcept concept={network.concept} language={editionLanguage}/>
             {membership.active && !network.links?.length && !!network.chapters?.length && <section className="related-panel"><div><BookOpen /><strong>{'相关章节'}</strong></div><div>{network.chapters.map(code => <span className="related-chapter" key={code}>{code} · {chapterLabel(code, language)}</span>)}</div></section>}
           </div>
           <footer className="question-footer"><Button variant="outline" disabled={questionIndex === 0} onClick={previous}><ArrowLeft/>{'上一题'}</Button><span>{questionIndex + 1} / {paper.questions.length}</span><Button variant="outline" disabled={questionIndex === paper.questions.length - 1} onClick={next}>{'下一题'}<ArrowRight/></Button></footer>

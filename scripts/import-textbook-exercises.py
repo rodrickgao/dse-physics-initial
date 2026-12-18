@@ -179,4 +179,5 @@ def main():
  import runpy
  runpy.run_path(str(ROOT/'scripts/apply-exercise-reasoning.py'))['apply']()
  runpy.run_path(str(ROOT/'scripts/apply-exercise-figure-review.py'))['apply']()
+ runpy.run_path(str(ROOT/'scripts/apply-reviewed-choices.py'))['apply']()
 if __name__=='__main__':main()

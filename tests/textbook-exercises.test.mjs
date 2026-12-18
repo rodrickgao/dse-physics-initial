@@ -73,11 +73,13 @@ test('all knowledge links resolve within the correct textbook and appear only in
   assert.equal(readRoute('#exercises?question=../../private').question,'');
   assert.equal(readRoute('#papers?question=tb-101-1').question,'');
 });
-test('source corrections and bilingual differences remain explicit instead of silently copying English answers',()=>{
+test('corrected bilingual choices give a unique answer and preserve the original discrepancy in the explanation',()=>{
   const en=read(`${base}/eng/3A03.json`),zh=read(`${base}/chn/3A03.json`);
   assert.match(zh['tb-3A03-8'].answer,/C.*更正/);
-  assert.match(zh['tb-3A03-9'].answer,/沒有正確選項/);
-  assert.notEqual(en['tb-3A03-9'].answer,zh['tb-3A03-9'].answer);
+  assert.match(zh['tb-3A03-9'].question,/像距的量值大於物距/);
+  assert.match(zh['tb-3A03-9'].reasoning,/編校註.*焦距/);
+  assert.equal(zh['tb-3A03-9'].answer,'<p>B</p>');
+  assert.equal(en['tb-3A03-9'].answer,zh['tb-3A03-9'].answer);
   assert.deepEqual(indices.eng.questions.find(q=>q.id==='tb-403-5').knowledge,[181,182]);
 });
 

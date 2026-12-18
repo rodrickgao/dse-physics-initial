@@ -1,0 +1,150 @@
+[
+ {
+  "id": "tb-207-16",
+  "language": "chn",
+  "changes": {
+   "question": {
+    "before": "6e7af47c940fe1585d440332309154594aaca5b2d71e03603e25481be9b302a3",
+    "value": "<p><b>載着水缸的小車（圖</b><i><b>m</b></i><b>）在光滑的水平面</b><b>上被推了一下，便沿直線移動。雨水以</b><i><b> </b></i><i><b>100 g min</b></i><i><b><sup>−</sup></b></i><i><b><sup>1</sup></b></i><i><b> </b></i><b>的率垂直落入水缸。在時間</b><i><b> </b></i><i><b>t</b></i><i><b> = 0</b></i><b>，小車和水缸的總質量是</b><i><b>500 g</b></i><b>，速</b><b>率是</b><i><b>2 m s</b></i><i><b><sup>−</sup></b></i><i><b><sup>1</sup></b></i><b>。在</b><i><b>t</b></i><i><b> = 90 s</b></i><b>，它們的速率是</b><i><b> </b></i><b>多少？</b></p><p class=\"study-figure\"><img src=\"assets/textbook-exercises/media/e6c5d8aa94a5abbfb175dbee.png\" alt=\"\" style=\"width:297.7px\"/></p><p><i><b> </b></i><i><b>A 1.54 m s</b></i><i><b><sup>−</sup></b></i><i><b><sup>1</sup></b></i><i><b> </b></i></p><p><i><b>B 1.67 m s</b></i><i><b><sup>−</sup></b></i><i><b><sup>1</sup></b></i></p><p><i><b> </b></i><i><b>C 2 m s</b></i><i><b><sup>−</sup></b></i><i><b><sup>1</sup></b></i><i><b> </b></i></p><p><i><b>D 6.67 m s</b></i><i><b><sup>−</sup></b></i><i><b><sup>1</sup></b></i></p>"
+   },
+   "answer": {
+    "before": "3317c230d7d65b69a7f37d343ffd3755eec64c28d4785e791c9bb046558dc700",
+    "value": "<p>A</p>"
+   },
+   "reasoning": {
+    "before": "ae370b75cadc7824a4b83f3c13ed012a8d37ad1e81ed536b6e983a180e53032e",
+    "value": "<p>90 s = 1.5 min，落入水缸的雨水質量為 100 × 1.5 = 150 g = 0.15 kg。</p><p>雨水垂直落下，初始水平動量為零。小車、水缸和雨水組成的系統在水平方向不受外力，故水平動量守恆。</p><p>0.50 × 2 = (0.50 + 0.15)<i>v</i></p><p><i>v</i> = 1.00 / 0.65 ≈ 1.54 m s<sup>−1</sup>，故選 A。</p><p>編校註：中文原題的 10 g min<sup>−1</sup> 會得出約 1.94 m s<sup>−1</sup>，與選項不符。此處按英文版訂正為 100 g min<sup>−1</sup>。</p>"
+   }
+  }
+ },
+ {
+  "id": "tb-3A03-9",
+  "language": "chn",
+  "changes": {
+   "question": {
+    "before": "8d2d7cee2326ed641d697ceb776e22c4127f249d1a6023d4796c521258cef38b",
+    "value": "<p><b>像</b><i><b>I</b></i><b> 是一塊凸透鏡的成像。如果</b><i><b>I</b></i><b> 的線性放大率</b><b>大於</b><i><b>1</b></i><b>，下列哪項敍述必然正確？</b></p><p><i><b> </b></i><i><b>(1) </b></i><i><b>I</b></i><i><b> </b></i><b>是實像。</b></p><p><i><b> </b></i><i><b>(2) </b></i><i><b>I</b></i><i><b> </b></i><b>是倒立的。</b></p><p><i><b> </b></i><i><b>(3) </b></i><b>像距的量值大於物距。</b></p><p><i><b> </b></i><i><b>A </b></i><b>只有</b><i><b>(1)</b></i></p><p><i><b> </b></i><i><b>B </b></i><b>只有</b><i><b>(3)</b></i></p><p><i><b> </b></i><i><b>C </b></i><b>只有</b><i><b>(1)</b></i><i><b> </b></i><b>和</b><i><b>(2)</b></i></p><p><i><b> </b></i><i><b>D (1)</b></i><i><b>、</b></i><i><b>(2)</b></i><i><b> </b></i><b>和</b><i><b>(3)</b></i></p>"
+   },
+   "answer": {
+    "before": "32530840899bfc698995991e764f332de522fd75a280a771a600ba76fbced925",
+    "value": "<p>B</p>"
+   },
+   "reasoning": {
+    "before": "6fad96b4d39d7f629a250cf1bb0cc60d24bd28d82d14f582148b213bd57a5480",
+    "value": "<p>凸透鏡既可形成倒立的放大實像，也可形成正立的放大虛像。因此，(1) 和 (2) 都不一定成立。</p><p>線性放大率的量值為 |<i>v</i>| / <i>u</i>。放大率大於 1 時，|<i>v</i>| &gt; <i>u</i>，故只有 (3) 必然正確，選 B。</p><p>編校註：原中文版把「物距」寫成「焦距」。此處按英文版訂正。</p>"
+   }
+  }
+ },
+ {
+  "id": "tb-502-4",
+  "language": "eng",
+  "changes": {
+   "question": {
+    "before": "4886073fdf3e098e027be0f79ab23c7ea98fae705a280b46c8ecac3633493ea4",
+    "value": "<p><i><b>Which of the following objects is suitable for </b></i><i><b>using carbon-14 dating to estimate its age?</b></i></p><p><i><b> </b></i><i><b>A </b></i><i><b>Charcoal from an ancient hearth</b></i></p><p><i><b> </b></i><i><b>B </b></i><i><b>Rock</b></i></p><p><i><b> </b></i><i><b>C Ancient copper cooking utensil</b></i></p><p><i><b> </b></i><i><b>D Ancient ceramic vase</b></i></p>"
+   },
+   "reasoning": {
+    "before": "9f855673b2d7165ae9d72a48807c17f37bd8f5873a71f8a5b35259db379ea759",
+    "value": "<p>The wood that formed the charcoal once exchanged carbon with the atmosphere. After the tree died, its carbon-14 decayed without being replenished. The fraction remaining can be used to estimate the age of the wood, so A is correct.</p><p>Rock, copper and fired clay cannot themselves be dated directly by this method.</p>"
+   }
+  }
+ },
+ {
+  "id": "tb-502-4",
+  "language": "chn",
+  "changes": {
+   "question": {
+    "before": "9257c2edb0ca289024fb406b1b8ed9a3feaae136c48813bff42147f875dae8ba",
+    "value": "<p><b>碳</b><i><b> </b></i><i><b>-14</b></i><b> 年代測定法適合用來估算以下哪種物件</b><b>的年齡？</b></p><p><i><b> </b></i><i><b>A </b></i><b>出土的古代木炭</b></p><p><i><b> </b></i><i><b>B </b></i><b>岩石</b></p><p><i><b> </b></i><i><b>C </b></i><b>古代銅製廚具</b></p><p><i><b> </b></i><i><b>D </b></i><b>古代陶瓷花瓶</b></p>"
+   },
+   "reasoning": {
+    "before": "c58a75b67a7a030854af32ca20b952eb68a5b672bc9535ac9656dd27f37cb856",
+    "value": "<p>木炭來自曾經存活的植物。植物死亡後不再吸收碳，所含的碳-14 便隨時間衰變。量度剩餘的碳-14 比例，可以估算木材的年代，故選 A。</p><p>岩石、銅器及陶瓷本身不適合用這種方法直接定年。</p>"
+   }
+  }
+ },
+ {
+  "id": "tb-E203-4",
+  "language": "eng",
+  "changes": {
+   "question": {
+    "before": "e75778a74f45e84c9f3bb9e66aa999990e4f27b0a6625c0a98bc6da7472aa4aa",
+    "value": "<p>John can just resolve two point sources of violet light (400 nm) separated by an angle θ. With the same pupil diameter, at which of the following angular separations can he resolve two point sources of red light (700 nm)?</p><p><i><b> </b></i><i><b>(1) 0.6</b></i><i><b>θ</b></i><i><b> </b></i></p><p><i><b> </b></i><i><b>(2) 1.5</b></i><i><b>θ</b></i><i><b> </b></i></p><p><i><b> </b></i><i><b>(3) 2</b></i><i><b>θ</b></i></p><p><i><b> </b></i><i><b>A (3) only </b></i></p><p><i><b>B (1) and (2) only</b></i></p><p><i><b> </b></i><i><b>C (2) and (3) only </b></i></p><p><i><b>D (1), (2) and (3)</b></i></p>"
+   },
+   "reasoning": {
+    "before": "d15361b03b89b50dba69b00af8e04cdccfd9a74a1b9dba95fb88c6e2807b77c8",
+    "value": "<p>By the Rayleigh criterion, θ<sub>R</sub> ≈ 1.22λ / <i>d</i>. With the pupil diameter fixed, the minimum resolvable angle is proportional to wavelength.</p><p>For red light this angle is (700 / 400)θ = 1.75θ. Only (3), 2θ, exceeds this value. The answer is A.</p>"
+   }
+  }
+ },
+ {
+  "id": "tb-E203-4",
+  "language": "chn",
+  "changes": {
+   "question": {
+    "before": "71de2a8d8e87c1d5d1d84cf35a5b32b6f1c53b7b37427fe7f802393ceb8a5ca4",
+    "value": "<p>志剛剛能分辨兩個發出 400 nm 紫光的點光源，兩者的角間距為 θ。若瞳孔直徑不變，以下哪些角間距可讓他分辨兩個發出 700 nm 紅光的點光源？</p><p><i><b> </b></i><i><b>(1) 0.6</b></i><i><b>θ</b></i><i><b> </b></i></p><p><i><b> </b></i><i><b>(2) 1.5</b></i><i><b>θ</b></i><i><b> </b></i></p><p><i><b> </b></i><i><b>(3) 2</b></i><i><b>θ</b></i></p><p><i><b> </b></i><i><b>A </b></i><b>只有</b><i><b>(3)</b></i></p><p><i><b> </b></i><i><b>B </b></i><b>只有</b><i><b>(1)</b></i><i><b> </b></i><b>和</b><i><b>(2)</b></i></p><p><i><b> </b></i><i><b>C </b></i><b>只有</b><i><b>(2)</b></i><i><b> </b></i><b>和</b><i><b>(3)</b></i></p><p><i><b> </b></i><i><b>D (1)</b></i><i><b>、</b></i><i><b>(2)</b></i><i><b> </b></i><b>和</b><i><b>(3)</b></i></p>"
+   },
+   "reasoning": {
+    "before": "1e05cc34c25adccd43ef90ebe6e4c8640d09ff753f09ab5b28f75515a8b24bee",
+    "value": "<p>根據瑞利判據，最小可分辨角 θ<sub>R</sub> ≈ 1.22λ / <i>d</i>。瞳孔直徑不變時，θ<sub>R</sub> 與波長成正比。</p><p>紅光所需的最小角間距為 (700 / 400)θ = 1.75θ。只有 (3) 的 2θ 達到要求，故選 A。</p>"
+   }
+  }
+ },
+ {
+  "id": "tb-E401-6",
+  "language": "eng",
+  "changes": {
+   "question": {
+    "before": "641cba892f780726241f4f497a8833c98bfea5f1863ac4ff0a9e8e8afc386b9a",
+    "value": "<p><i><b>Which of the following statements about a lens </b></i><i><b>with a power of –10 D is/are correct?</b></i></p><p><i><b> </b></i><i><b>(1) It is a concave lens.</b></i></p><p><i><b> </b></i><i><b>(2) The magnitude of its focal length is 10 cm.</b></i></p><p><i><b> </b></i><i><b>(3) It bends light more than a lens with a power </b></i><i><b>of –5 D.</b></i></p><p><i><b> </b></i><i><b>A (2) only</b></i></p><p><i><b> </b></i><i><b>B (1) and (2) only</b></i></p><p><i><b> </b></i><i><b>C (1) and (3) only</b></i></p><p><i><b> </b></i><i><b>D (1), (2) and (3)</b></i></p>"
+   },
+   "reasoning": {
+    "before": "bbae9466f310c17793280b51a2593dfe9e586dd71e6eedf3dfc1085868b42bf5",
+    "value": "<p>The negative power indicates a diverging (concave) lens, so (1) is correct.</p><p><i>f</i> = 1 / <i>P</i> = −0.10 m = −10 cm. Its magnitude is 10 cm, so (2) is correct.</p><p>The magnitude of the power is greater than 5 D, so the lens diverges the same incident beam more strongly. Statement (3) is also correct. The answer is D.</p>"
+   }
+  }
+ },
+ {
+  "id": "tb-E401-6",
+  "language": "chn",
+  "changes": {
+   "question": {
+    "before": "9485b050dc5c9be31294983d40fc8cd301584cd14c730d1a9ee474d5074b7109",
+    "value": "<p><b>下列哪項有關焦強為</b><i><b>−10 D </b></i><b>的透鏡的敍述正</b><b>確？</b></p><p><i><b> </b></i><i><b>(1) </b></i><b>它是凹透鏡。</b></p><p><i><b> </b></i><i><b>(2) </b></i><b>它的焦距的量值是</b><i><b>10 cm</b></i><i><b>。</b></i></p><p><i><b> </b></i><i><b>(3) </b></i><b>它比焦強為</b><i><b>–5 D </b></i><b>的透鏡具有更強的屈光</b><b>能力。</b></p><p><i><b> </b></i><i><b>A </b></i><b>只有</b><i><b>(2)</b></i></p><p><i><b> </b></i><i><b>B </b></i><b>只有</b><i><b>(1)</b></i><i><b> </b></i><b>和</b><i><b>(2)</b></i></p><p><i><b> </b></i><i><b>C </b></i><b>只有</b><i><b>(1)</b></i><i><b> </b></i><b>和</b><i><b>(3)</b></i></p><p><i><b> </b></i><i><b>D (1)</b></i><i><b>、</b></i><i><b>(2)</b></i><i><b> </b></i><b>和</b><i><b>(3)</b></i></p>"
+   },
+   "reasoning": {
+    "before": "3e1eeb90b7ed93ce0aae14b355e4fe8171f0c0a0872c81d11888364b74ea6db9",
+    "value": "<p>焦強為負，這是凹透鏡。(1) 正確。</p><p><i>f</i> = 1 / <i>P</i> = −0.10 m = −10 cm，故焦距的量值為 10 cm。(2) 正確。</p><p>−10 D 的焦強量值大於 −5 D 的，對同一入射光束的發散作用較強。(3) 正確，故選 D。</p>"
+   }
+  }
+ },
+ {
+  "id": "tb-E304-2",
+  "language": "eng",
+  "changes": {
+   "question": {
+    "before": "81d509954d5fe7617bc1eb0eb8a7047756e00b8499c5b4fa12ff99d2df92cf4f",
+    "value": "<p>Which statements about non-renewable energy sources are correct?</p><p>(1) Burning fossil fuels to generate electricity releases carbon dioxide.</p><p>(2) The reserves of non-renewable energy sources are finite.</p><p>(3) Coal, natural gas and nuclear fuels are non-renewable energy sources.</p><p><i><b> </b></i><i><b>A (1) and (2) only</b></i></p><p><i><b> </b></i><i><b>B (1) and (3) only</b></i></p><p><i><b> </b></i><i><b>C (2) and (3) only</b></i></p><p><i><b> </b></i><i><b>D (1), (2) and (3)</b></i></p>"
+   },
+   "reasoning": {
+    "before": "618a7c53ac851ca7ee6f0c338c04d5388bcb1097211895bdf44268ff41b14a47",
+    "value": "<p>Carbon in fossil fuels combines with oxygen during combustion, producing carbon dioxide. Statement (1) is correct.</p><p>Coal, natural gas and nuclear fuels have finite reserves that cannot be replenished on the timescale of human use. Statements (2) and (3) are also correct. The answer is D.</p>"
+   }
+  }
+ },
+ {
+  "id": "tb-E304-2",
+  "language": "chn",
+  "changes": {
+   "question": {
+    "before": "4a9ad7c9ae10c7356ce0fd2e526de48f512f12efe1cb72c9a3f38bbb1268903c",
+    "value": "<p>下列哪些有關不可再生能源的敍述正確？</p><p>(1) 燃燒化石燃料發電會釋出二氧化碳。</p><p>(2) 這些能源的儲量有限。</p><p>(3) 煤、天然氣和核燃料都屬於不可再生能源。</p><p><i><b> </b></i><i><b>A </b></i><b>只有</b><i><b>(1)</b></i><i><b> </b></i><b>和</b><i><b>(2)</b></i></p><p><i><b> </b></i><i><b>B </b></i><b>只有</b><i><b>(1)</b></i><i><b> </b></i><b>和</b><i><b>(3)</b></i></p><p><i><b> </b></i><i><b>C </b></i><b>只有</b><i><b>(2)</b></i><i><b> </b></i><b>和</b><i><b>(3)</b></i></p><p><i><b> </b></i><i><b>D (1)</b></i><i><b>、</b></i><i><b>(2)</b></i><i><b> </b></i><b>和</b><i><b>(3)</b></i></p>"
+   },
+   "reasoning": {
+    "before": "2e60713983f11896134a886d6aa0daf07b24b306a2865ec2be15f2c4e1564b53",
+    "value": "<p>燃燒化石燃料時，燃料中的碳與氧結合，產生二氧化碳。(1) 正確。</p><p>煤、天然氣和核燃料的儲量有限，消耗後不能在人類使用的時間尺度內補充。(2) 和 (3) 也正確，故選 D。</p>"
+   }
+  }
+ }
+]

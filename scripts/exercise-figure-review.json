@@ -239,5 +239,174 @@
       "Fig o"
     ],
     "optionCorrections": []
+  },
+  {
+    "id": "tb-203-17",
+    "field": "question",
+    "language": "eng",
+    "original": "<p><i><b>A man of weight </b></i><i><b>W</b></i><i><b> paints the ceiling with a </b></i><i><b>paint roller of weight </b></i><i><b>w</b></i><i><b> (Fig k).</b></i></p><p class=\"study-figure\"><img src=\"assets/textbook-exercises/media/41e8230785eb41e03b35a9a7.png\" alt=\"\" style=\"width:227.3px\"/></p><p><i><b> </b></i><i><b> </b></i><i><b>Fig k</b></i></p><p><i><b> </b></i><i><b> </b></i><i><b> </b></i><i><b>At a certain instant, he holds the roller vertically </b></i><i><b>and exerts an upward force </b></i><i><b>F</b></i><i><b> on it to press it </b></i><i><b>against the ceiling. He and the roller remain </b></i><i><b>stationary. What is the normal force acting on </b></i><i><b>the man by the ground?</b></i></p><p><i><b>A </b></i><i><b>W</b></i><i><b> − </b></i><i><b>w</b></i><i><b> + </b></i><i><b>F</b></i><i><b> </b></i></p><p><i><b>B </b></i><i><b> </b></i><i><b>W</b></i><i><b> + </b></i><i><b>w</b></i><i><b> + </b></i><i><b>F</b></i></p><p><i><b>C </b></i><i><b> </b></i><i><b>W</b></i><i><b> − </b></i><i><b>F</b></i><i><b> </b></i></p><p><i><b>D </b></i><i><b> </b></i><i><b>W</b></i><i><b> + </b></i><i><b>F</b></i></p>",
+    "replacement": "<p><i><b>A man of weight </b></i><i><b>W</b></i><i><b> paints the ceiling with a </b></i><i><b>paint roller of weight </b></i><i><b>w</b></i><i><b> (Fig k).</b></i></p><p class=\"study-figure\"><img src=\"assets/textbook-exercises/media/203-17-complete-labels.png\" alt=\"Painter, suspended platform and supporting rope\" style=\"width:227.3px\"></p><p><i><b> </b></i><i><b> </b></i><i><b> </b></i><i><b>At a certain instant, he holds the roller vertically </b></i><i><b>and exerts an upward force </b></i><i><b>F</b></i><i><b> on it to press it </b></i><i><b>against the ceiling. He and the roller remain </b></i><i><b>stationary. What is the normal force acting on </b></i><i><b>the man by the ground?</b></i></p><p><i><b>A </b></i><i><b>W</b></i><i><b> − </b></i><i><b>w</b></i><i><b> + </b></i><i><b>F</b></i><i><b> </b></i></p><p><i><b>B </b></i><i><b> </b></i><i><b>W</b></i><i><b> + </b></i><i><b>w</b></i><i><b> + </b></i><i><b>F</b></i></p><p><i><b>C </b></i><i><b> </b></i><i><b>W</b></i><i><b> − </b></i><i><b>F</b></i><i><b> </b></i></p><p><i><b>D </b></i><i><b> </b></i><i><b>W</b></i><i><b> + </b></i><i><b>F</b></i></p>",
+    "source": {
+      "pdf": "DSEPHY_TE_203_TN_.pdf",
+      "sha256": "1b42d5fc3cfc9ecd8f617105e599a971df40278cdd9c9364922a972310124dbb",
+      "page": 55,
+      "rect": [
+        72.0,
+        81.32398986816406,
+        231.0,
+        224.99066162109375
+      ]
+    },
+    "image": "assets/textbook-exercises/media/203-17-complete-labels.png",
+    "imageSha256": "cc8e403994c72c23eab905003800c195e613f8bd9bd693dc512a52a209268492",
+    "removedLabels": [
+      "Fig k"
+    ],
+    "optionCorrections": []
+  },
+  {
+    "id": "tb-203-32",
+    "field": "question",
+    "language": "eng",
+    "original": "<p><i><b>A man takes a lift to go up from the ground floor </b></i><i><b>(Fig y).</b></i></p><p class=\"study-figure\"><img src=\"assets/textbook-exercises/media/9c227dc696a3be744a4e37fb.png\" alt=\"\" style=\"width:294.3px\"/></p><p><i><b> </b></i><i><b> </b></i><i><b>Fig y</b></i></p><p><i><b> </b></i><i><b>(a) </b></i><i><b> </b></i><i><b>Draw the free-body diagrams for the man </b></i><i><b>and the lift separately. </b></i><i><b>(4 marks)</b></i></p><p><i><b> </b></i><i><b>(b) </b></i><i><b> </b></i><i><b>Write down an action-and-reaction pair in </b></i><i><b>this situation. </b></i><i><b>(1 mark)</b></i></p><p><i><b> </b></i><i><b>(c) </b></i><i><b> </b></i><i><b>The masses of the man and the lift are  </b></i><i><b>65 kg and 900 kg respectively. What is  </b></i><i><b>the normal force acting on the man by the </b></i><i><b>lift floor when the lift accelerates upwards at </b></i><i><b>0.6 m s</b></i><i><b><sup>−2</sup></b></i><i><b>? </b></i><i><b>(2 marks)</b></i></p>",
+    "replacement": "<p><i><b>A man takes a lift to go up from the ground floor </b></i><i><b>(Fig y).</b></i></p><p class=\"study-figure\"><img src=\"assets/textbook-exercises/media/203-32-complete-labels.png\" alt=\"Passenger in a lift\" style=\"width:294.3px\"></p><p><i><b> </b></i><i><b>(a) </b></i><i><b> </b></i><i><b>Draw the free-body diagrams for the man </b></i><i><b>and the lift separately. </b></i><i><b>(4 marks)</b></i></p><p><i><b> </b></i><i><b>(b) </b></i><i><b> </b></i><i><b>Write down an action-and-reaction pair in </b></i><i><b>this situation. </b></i><i><b>(1 mark)</b></i></p><p><i><b> </b></i><i><b>(c) </b></i><i><b> </b></i><i><b>The masses of the man and the lift are  </b></i><i><b>65 kg and 900 kg respectively. What is  </b></i><i><b>the normal force acting on the man by the </b></i><i><b>lift floor when the lift accelerates upwards at </b></i><i><b>0.6 m s</b></i><i><b><sup>−2</sup></b></i><i><b>? </b></i><i><b>(2 marks)</b></i></p>",
+    "source": {
+      "pdf": "DSEPHY_TE_203_TN_.pdf",
+      "sha256": "1b42d5fc3cfc9ecd8f617105e599a971df40278cdd9c9364922a972310124dbb",
+      "page": 58,
+      "rect": [
+        96.33333587646484,
+        361.5818786621094,
+        301.0,
+        571.9152221679688
+      ]
+    },
+    "image": "assets/textbook-exercises/media/203-32-complete-labels.png",
+    "imageSha256": "1fe1e95130d44fff31a69ed2fd1439e1c93cae79fb5d844714cb2f3e4b2eeff2",
+    "removedLabels": [
+      "Fig y"
+    ],
+    "optionCorrections": []
+  },
+  {
+    "id": "tb-205-10",
+    "field": "question",
+    "language": "eng",
+    "original": "<p><i><b>(For Q9−10).</b></i><i><b> A uniform gangplank of weight 200 N  </b></i><i><b>is hinged smoothly to a ferry at point </b></i><i><b>O</b></i><i><b>. It is held </b></i><i><b>stationary by a string attached to its c.g. (Fig i).</b></i></p><p class=\"study-figure\"><img src=\"assets/textbook-exercises/media/3ff8c9a851f8896619717fc8.png\" alt=\"\" style=\"width:294.8px\"/></p><p><i><b>In which direction does the force acting on the </b></i><i><b>gangplank by the ferry at </b></i><i><b>O</b></i><i><b> point (Fig j)?</b></i></p><p><i><b>A </b></i><i><b> </b></i><i><b>P</b></i></p><p class=\"study-figure\"><img src=\"assets/textbook-exercises/media/36206b430897e18236341219.png\" alt=\"\" style=\"width:144.7px\"/></p><p><i><b>B </b></i><i><b>Q</b></i></p><p><i><b>C </b></i><i><b> </b></i><i><b>R</b></i></p><p><i><b>D </b></i><i><b> </b></i><i><b>S</b></i><i><b>Fig j</b></i><i><b><sup>S</sup></b></i></p>",
+    "replacement": "<p><i><b>(For Q9−10).</b></i><i><b> A uniform gangplank of weight 200 N  </b></i><i><b>is hinged smoothly to a ferry at point </b></i><i><b>O</b></i><i><b>. It is held </b></i><i><b>stationary by a string attached to its c.g. (Fig i).</b></i></p><p class=\"study-figure\"><img src=\"assets/textbook-exercises/media/3ff8c9a851f8896619717fc8.png\" alt=\"\" style=\"width:294.8px\"></p><p><i><b>In which direction does the force acting on the </b></i><i><b>gangplank by the ferry at </b></i><i><b>O</b></i><i><b> point (Fig j)?</b></i></p><p class=\"study-figure\"><img src=\"assets/textbook-exercises/media/205-10-complete-labels.png\" alt=\"Possible force directions P, Q, R and S at the hinge O\" style=\"width:144.7px\"></p><p><i><b>A </b></i><i><b> </b></i><i><b>P</b></i></p><p><i><b>B </b></i><i><b>Q</b></i></p><p><i><b>C </b></i><i><b> </b></i><i><b>R</b></i></p><p>D S</p>",
+    "source": {
+      "pdf": "DSEPHY_TE_205_TN_.pdf",
+      "sha256": "baab07a9b2020d15cbf3254a93a1d1e0671e09d1854d3329618b3d3796fbc073",
+      "page": 26,
+      "rect": [
+        429.09161376953125,
+        686.0106811523438,
+        563.3333129882812,
+        746.3440551757812
+      ]
+    },
+    "image": "assets/textbook-exercises/media/205-10-complete-labels.png",
+    "imageSha256": "4de8f4530d192ebea12bda59652373cd0c45e08146c2460230824d0f9da8446b",
+    "removedLabels": [],
+    "optionCorrections": [
+      "D SFig jS"
+    ]
+  },
+  {
+    "id": "tb-205-12",
+    "field": "question",
+    "language": "eng",
+    "original": "<p><i><b>A pot holder is hung on a vertical fence (Fig l). </b></i><i><b>P</b></i><i><b> and </b></i><i><b>Q</b></i><i><b> are the two contact points between the </b></i><i><b>holder and the fence. The force acting on the </b></i><i><b>holder at </b></i><i><b>Q</b></i><i><b> by the fence is along the horizontal </b></i><i><b>direction. The common c.g. of the pot and the </b></i><i><b>holder is at </b></i><i><b>C</b></i><i><b>. Which arrow best shows the </b></i><i><b>direction of the force acting on the holder at </b></i><i><b>P</b></i><i><b> </b></i><i><b>by the fence?</b></i></p><p><i><b>A </b></i><i><b>W</b></i><i><b>X</b></i></p><p class=\"study-figure\"><img src=\"assets/textbook-exercises/media/f97db5aef70e9b0c8e008d99.png\" alt=\"\" style=\"width:264.5px\"/></p><p><i><b>B </b></i><i><b>X</b></i><i><b>Z</b></i></p><p><i><b>C </b></i><i><b> </b></i><i><b>Y</b></i></p><p><i><b>D </b></i><i><b> </b></i><i><b>Z</b></i></p>",
+    "replacement": "<p><i><b>A pot holder is hung on a vertical fence (Fig l). </b></i><i><b>P</b></i><i><b> and </b></i><i><b>Q</b></i><i><b> are the two contact points between the </b></i><i><b>holder and the fence. The force acting on the </b></i><i><b>holder at </b></i><i><b>Q</b></i><i><b> by the fence is along the horizontal </b></i><i><b>direction. The common c.g. of the pot and the </b></i><i><b>holder is at </b></i><i><b>C</b></i><i><b>. Which arrow best shows the </b></i><i><b>direction of the force acting on the holder at </b></i><i><b>P</b></i><i><b> </b></i><i><b>by the fence?</b></i></p><p class=\"study-figure\"><img src=\"assets/textbook-exercises/media/205-12-complete-labels.png\" alt=\"Pot holder on the fence with arrows W, X, Y and Z at P\" style=\"width:264.5px\"></p><p>A W</p><p>B X</p><p><i><b>C </b></i><i><b> </b></i><i><b>Y</b></i></p><p><i><b>D </b></i><i><b> </b></i><i><b>Z</b></i></p>",
+    "source": {
+      "pdf": "DSEPHY_TE_205_TN_.pdf",
+      "sha256": "baab07a9b2020d15cbf3254a93a1d1e0671e09d1854d3329618b3d3796fbc073",
+      "page": 27,
+      "rect": [
+        96.33333587646484,
+        577.803955078125,
+        284.0852966308594,
+        743.0440673828125
+      ]
+    },
+    "image": "assets/textbook-exercises/media/205-12-complete-labels.png",
+    "imageSha256": "271cb8db1a10c88af15aa7f95f6a22c0fcf333480d1e1e57a7ff468570c3663a",
+    "removedLabels": [],
+    "optionCorrections": [
+      "A WX",
+      "B XZ"
+    ]
+  },
+  {
+    "id": "tb-207-9",
+    "field": "question",
+    "language": "eng",
+    "original": "<p><i><b>An egg falls on some cotton wool and stops. The </b></i><i><b>graph below shows how the net force </b></i><i><b>F</b></i><i><b> acting on </b></i><i><b>it changes with time </b></i><i><b>t</b></i><i><b> (Fig h).</b></i></p><p class=\"study-figure\"><img src=\"assets/textbook-exercises/media/a123eaf2bce8c50f74219226.png\" alt=\"\" style=\"width:271.3px\"/></p><p><i><b>  </b></i><i><b> </b></i><i><b> </b></i><i><b>Fig h</b></i></p><p><i><b> </b></i><i><b>Which of the following graphs in green best </b></i><i><b>shows how </b></i><i><b>F</b></i><i><b> varies with </b></i><i><b>t</b></i><i><b> if the egg falls on the </b></i><i><b>hard floor instead of the cotton wool?</b></i></p><p class=\"study-figure\"><img src=\"assets/textbook-exercises/media/3ac093693e5ecc793b7249b6.png\" alt=\"\" style=\"width:364.0px\"/></p>",
+    "replacement": "<p><i><b>An egg falls on some cotton wool and stops. The </b></i><i><b>graph below shows how the net force </b></i><i><b>F</b></i><i><b> acting on </b></i><i><b>it changes with time </b></i><i><b>t</b></i><i><b> (Fig h).</b></i></p><p class=\"study-figure\"><img src=\"assets/textbook-exercises/media/207-9-complete-labels.png\" alt=\"Net force on an egg falling onto cotton wool\" style=\"width:271.3px\"></p><p><i><b> </b></i><i><b>Which of the following graphs in green best </b></i><i><b>shows how </b></i><i><b>F</b></i><i><b> varies with </b></i><i><b>t</b></i><i><b> if the egg falls on the </b></i><i><b>hard floor instead of the cotton wool?</b></i></p><p class=\"study-figure\"><img src=\"assets/textbook-exercises/media/3ac093693e5ecc793b7249b6.png\" alt=\"\" style=\"width:364.0px\"></p>",
+    "source": {
+      "pdf": "DSEPHY_TE_207_TN_.pdf",
+      "sha256": "ae54b7606391d6298236c3ec7af7fc9878e7ff14d5a5f628b8bcb3d2632c025e",
+      "page": 44,
+      "rect": [
+        112.0,
+        86.34539031982422,
+        301.0,
+        241.67872619628906
+      ]
+    },
+    "image": "assets/textbook-exercises/media/207-9-complete-labels.png",
+    "imageSha256": "92b244d5918295aea934b4249c60fdc0ca331b9b3883847325777ecdf5ca40db",
+    "removedLabels": [
+      "Fig h"
+    ],
+    "optionCorrections": []
+  },
+  {
+    "id": "tb-207-35",
+    "field": "question",
+    "language": "eng",
+    "original": "<p><i><b>A water wheel turns when a stream of water hits </b></i><i><b>the paddles (Fig ah).</b></i></p><p class=\"study-figure\"><img src=\"assets/textbook-exercises/media/333bf4d52ef09518b6924511.png\" alt=\"\" style=\"width:294.3px\"/></p><p><i><b> </b></i><i><b> </b></i><i><b>Fig ah</b></i></p><p><i><b> </b></i><i><b>(a) </b></i><i><b> </b></i><i><b>A force acts on the paddle when it is hit by a </b></i><i><b>stream of water. Explain this by considering </b></i><i><b>the momentum of the water. </b></i><i><b>(3 marks)</b></i></p><p><i><b> </b></i><i><b>(b) </b></i><i><b> </b></i><i><b>If curved paddles are used, water can leave </b></i><i><b>the paddle in the opposite direction (Fig ai).</b></i></p><p class=\"study-figure\"><img src=\"assets/textbook-exercises/media/42c6faacd8079d152b924b1a.png\" alt=\"\" style=\"width:334.9px\"/></p><p><i><b> </b></i><i><b> </b></i><i><b> </b></i><i><b> </b></i><i><b>(i) </b></i><i><b> </b></i><i><b>Explain why the curved paddle results in </b></i><i><b>a larger force when it is hit by the same </b></i><i><b>stream of water. </b></i><i><b>(1 mark)</b></i></p><p><i><b> </b></i><i><b> </b></i><i><b> </b></i><i><b> </b></i><i><b>(ii)  Suppose water flows at a rate of 5 kg s</b></i><i><b><sup>−1</sup></b></i><i><b> </b></i><i><b>into a fixed curved paddle. The water </b></i><i><b>enters the paddle at 10 m s</b></i><i><b><sup>−1</sup></b></i><i><b> towards </b></i><i><b>the right and leaves at the same speed </b></i><i><b>towards the left. Find the force acting on </b></i><i><b>the paddle by the water. </b></i><i><b>(2 marks)</b></i> <i><b> </b></i></p>",
+    "replacement": "<p><i><b>A water wheel turns when a stream of water hits </b></i><i><b>the paddles (Fig ah).</b></i></p><p class=\"study-figure\"><img src=\"assets/textbook-exercises/media/207-35-complete-labels.png\" alt=\"Water jet striking a paddle\" style=\"width:294.3px\"></p><p><i><b> </b></i><i><b>(a) </b></i><i><b> </b></i><i><b>A force acts on the paddle when it is hit by a </b></i><i><b>stream of water. Explain this by considering </b></i><i><b>the momentum of the water. </b></i><i><b>(3 marks)</b></i></p><p><i><b> </b></i><i><b>(b) </b></i><i><b> </b></i><i><b>If curved paddles are used, water can leave </b></i><i><b>the paddle in the opposite direction (Fig ai).</b></i></p><p class=\"study-figure\"><img src=\"assets/textbook-exercises/media/42c6faacd8079d152b924b1a.png\" alt=\"\" style=\"width:334.9px\"></p><p><i><b> </b></i><i><b> </b></i><i><b> </b></i><i><b> </b></i><i><b>(i) </b></i><i><b> </b></i><i><b>Explain why the curved paddle results in </b></i><i><b>a larger force when it is hit by the same </b></i><i><b>stream of water. </b></i><i><b>(1 mark)</b></i></p><p><i><b> </b></i><i><b> </b></i><i><b> </b></i><i><b> </b></i><i><b>(ii)  Suppose water flows at a rate of 5 kg s</b></i><i><b><sup>−1</sup></b></i><i><b> </b></i><i><b>into a fixed curved paddle. The water </b></i><i><b>enters the paddle at 10 m s</b></i><i><b><sup>−1</sup></b></i><i><b> towards </b></i><i><b>the right and leaves at the same speed </b></i><i><b>towards the left. Find the force acting on </b></i><i><b>the paddle by the water. </b></i><i><b>(2 marks)</b></i> <i><b> </b></i></p>",
+    "source": {
+      "pdf": "DSEPHY_TE_207_TN_.pdf",
+      "sha256": "ae54b7606391d6298236c3ec7af7fc9878e7ff14d5a5f628b8bcb3d2632c025e",
+      "page": 50,
+      "rect": [
+        96.33333587646484,
+        576.0728149414062,
+        301.0,
+        742.9819946289062
+      ]
+    },
+    "image": "assets/textbook-exercises/media/207-35-complete-labels.png",
+    "imageSha256": "400dec75547cb365c61533d2532fd55a3b8ff502a5fee386b73d2268428a8cdb",
+    "removedLabels": [
+      "Fig ah"
+    ],
+    "optionCorrections": []
+  },
+  {
+    "id": "tb-208-1",
+    "field": "question",
+    "language": "eng",
+    "original": "<p><i><b>A man throws a hammer at a sports event (Fig a). </b></i><i><b>When the hammer leaves his hands at point </b></i><i><b>X</b></i><i><b>, it </b></i><i><b>moves at an angle of 40° above the horizontal. It </b></i><i><b>reaches the maximum height after 1.5 s. Find its </b></i><i><b>speed at </b></i><i><b>X</b></i><i><b>.</b></i></p><p class=\"study-figure\"><img src=\"assets/textbook-exercises/media/c1ca5266555c3bbf8d1c1713.png\" alt=\"\" style=\"width:320.7px\"/></p><p><i><b>  </b></i><i><b>Fig a</b></i></p><p><i><b>A </b></i><i><b> </b></i><i><b>14.4 m s</b></i><i><b><sup>−1</sup></b></i><i><b> </b></i></p><p><i><b>B </b></i><i><b> </b></i><i><b>17.2 m s</b></i><i><b><sup>−1</sup></b></i></p><p><i><b>C </b></i><i><b> </b></i><i><b>19.2 m s</b></i><i><b><sup>−1</sup></b></i><i><b> </b></i></p><p><i><b>D </b></i><i><b> </b></i><i><b>22.9 m s</b></i><i><b><sup>−1</sup></b></i></p>",
+    "replacement": "<p><i><b>A man throws a hammer at a sports event (Fig a). </b></i><i><b>When the hammer leaves his hands at point </b></i><i><b>X</b></i><i><b>, it </b></i><i><b>moves at an angle of 40° above the horizontal. It </b></i><i><b>reaches the maximum height after 1.5 s. Find its </b></i><i><b>speed at </b></i><i><b>X</b></i><i><b>.</b></i></p><p class=\"study-figure\"><img src=\"assets/textbook-exercises/media/208-1-complete-labels.png\" alt=\"Hammer launched at an angle\" style=\"width:320.7px\"></p><p><i><b>A </b></i><i><b> </b></i><i><b>14.4 m s</b></i><i><b><sup>−1</sup></b></i><i><b> </b></i></p><p><i><b>B </b></i><i><b> </b></i><i><b>17.2 m s</b></i><i><b><sup>−1</sup></b></i></p><p><i><b>C </b></i><i><b> </b></i><i><b>19.2 m s</b></i><i><b><sup>−1</sup></b></i><i><b> </b></i></p><p><i><b>D </b></i><i><b> </b></i><i><b>22.9 m s</b></i><i><b><sup>−1</sup></b></i></p>",
+    "source": {
+      "pdf": "DSEPHY_TE_208_TN_.pdf",
+      "sha256": "d8905fc3a84b27c826a3f6ff4f7fcc9616affd8357a1e065a2672bcf383b19ca",
+      "page": 30,
+      "rect": [
+        78.33333587646484,
+        209.19398498535156,
+        301.0,
+        369.86065673828125
+      ]
+    },
+    "image": "assets/textbook-exercises/media/208-1-complete-labels.png",
+    "imageSha256": "d4375e15eafaac8860fd8729df89dd4285cd6fd82a0e8fde26e17e0f6d8d9662",
+    "removedLabels": [
+      "Fig a"
+    ],
+    "optionCorrections": []
   }
 ]

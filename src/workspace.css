@@ -94,3 +94,6 @@ body :focus-visible { outline:3px solid #3974ce; outline-offset:3px; }
 }
 
 .source-download{display:inline-flex;align-items:center;justify-content:center;padding:8px 12px;border:1px solid var(--border,#ddd);border-radius:8px;font-size:13px;font-weight:600;color:inherit;text-decoration:none;white-space:normal;text-align:center}.source-download:hover{background:var(--muted,#eee)}
+
+.question-concept summary {cursor:pointer;font-weight:600;line-height:1.55}
+.question-concept p {margin:10px 0 0;line-height:1.75;overflow-wrap:anywhere}
