@@ -10,23 +10,37 @@ export function latestWeeklySlot(now) {
 }
 export function nextWeeklySlot(now) {return latestWeeklySlot(now)+WEEK;}
 
-export function createWeeklyReportScheduler({db,clock=Date.now,buildReport,prepareReport=(_id,report)=>report,sendMail,from}) {
+export function createWeeklyReportScheduler({db,clock=Date.now,buildReport,prepareReport=(_id,report)=>report,sendMail,from,
+ enabled=process.env.DSE_WEEKLY_REPORT_EMAILS==='true'}) {
  db.exec(`CREATE TABLE IF NOT EXISTS weekly_report_schedule(key TEXT PRIMARY KEY,value INTEGER NOT NULL);
  CREATE TABLE IF NOT EXISTS weekly_report_deliveries (
   user_id INTEGER NOT NULL REFERENCES users(id), week_end INTEGER NOT NULL,
   recipient TEXT NOT NULL, report TEXT NOT NULL, created_at INTEGER NOT NULL,
   sent_at INTEGER, attempts INTEGER NOT NULL DEFAULT 0, next_at INTEGER NOT NULL,
   PRIMARY KEY(user_id,week_end));`);
- if(sendMail&&!from)throw new Error('Weekly report sender is required.');
- db.prepare('INSERT OR IGNORE INTO weekly_report_schedule VALUES(?,?)').run('next_at',nextWeeklySlot(clock()));
+ const active=enabled && Boolean(sendMail);
+ if(active&&!from)throw new Error('Weekly report sender is required.');
+ const nextSlot=nextWeeklySlot(clock());
+ db.prepare('INSERT OR IGNORE INTO weekly_report_schedule VALUES(?,?)').run('next_at',nextSlot);
+ // Zero marks an explicit pause. A missing transport alone (maintenance) must not cancel retries.
+ let resumeFrom=db.prepare("SELECT value FROM weekly_report_schedule WHERE key='resume_from'").get()?.value;
+ if(!enabled && sendMail) {
+   db.prepare("INSERT OR REPLACE INTO weekly_report_schedule VALUES('resume_from',0)").run();
+   console.log('Weekly report email delivery paused.');
+ } else if(active && resumeFrom===0) {
+   // Keep delivery history intact, but never send a stale report after resuming.
+   resumeFrom=nextSlot;
+   db.prepare("INSERT OR REPLACE INTO weekly_report_schedule VALUES('resume_from',?),('next_at',?)").run(nextSlot,nextSlot);
+ }
+ const firstWeek=resumeFrom ?? 0;
  let busy=false,closed=false;
  function status() {
-  return {enabled:Boolean(sendMail),timezone:'Asia/Hong_Kong',day:'Sunday',hour:19,
+  return {enabled:active,timezone:'Asia/Hong_Kong',day:'Sunday',hour:19,
    nextAt:db.prepare('SELECT value FROM weekly_report_schedule WHERE key=?').get('next_at').value,
-   pending:db.prepare('SELECT COUNT(*) n FROM weekly_report_deliveries WHERE sent_at IS NULL').get().n};
+   pending:db.prepare('SELECT COUNT(*) n FROM weekly_report_deliveries WHERE sent_at IS NULL AND week_end>=?').get(firstWeek).n};
  }
  async function tick() {
-  if(!sendMail||closed||busy)return;
+  if(!active||closed||busy)return;
   busy=true;
   try {
    const now=clock(), next=status().nextAt;
@@ -42,7 +56,7 @@ export function createWeeklyReportScheduler({db,clock=Date.now,buildReport,prepa
      db.exec('COMMIT');
     }catch(error){db.exec('ROLLBACK');throw error;}
    }
-   const rows=db.prepare('SELECT * FROM weekly_report_deliveries WHERE sent_at IS NULL AND next_at<=? ORDER BY week_end,user_id LIMIT 50').all(clock());
+   const rows=db.prepare('SELECT * FROM weekly_report_deliveries WHERE sent_at IS NULL AND week_end>=? AND next_at<=? ORDER BY week_end,user_id LIMIT 50').all(firstWeek,clock());
    for(const row of rows) {
     if(closed)break;
     try {
@@ -57,9 +71,9 @@ export function createWeeklyReportScheduler({db,clock=Date.now,buildReport,prepa
   }catch(error){console.error('Weekly report scheduler failed:',error.name);}
   finally{busy=false;}
  }
- const timer=sendMail?setInterval(()=>{void tick();},30000):null;
+ const timer=active?setInterval(()=>{void tick();},30000):null;
  timer?.unref();
  // On restart, resume persisted due deliveries; first activation never sends old weeks.
- if(sendMail)void tick();
+ if(active)void tick();
  return {tick,status,close(){closed=true;if(timer)clearInterval(timer);}};
 }
